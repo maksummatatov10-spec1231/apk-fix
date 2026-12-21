@@ -1,0 +1,65 @@
+name: Verify APK
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verify-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download published asset
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p verify
+          gh release download v1.5.1-mod-menu -R "${{ github.repository }}" \
+            -p 'Hello-Zombie-mod-menu.apk' -D verify
+          ls -l verify
+          md5sum verify/Hello-Zombie-mod-menu.apk
+
+      - name: Download Android build-tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd verify
+          ok=0
+          for v in r34 r35 r33 r31; do
+            url="https://dl.google.com/android/repository/build-tools_${v}-linux.zip"
+            echo "== ${url}"
+            if curl -fSL --connect-timeout 20 "$url" -o bt.zip; then ok=1; echo "got ${v}"; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "BUILD_TOOLS_DOWNLOAD_FAILED"; exit 1; }
+          unzip -q bt.zip
+          ls -d */
+
+      - name: Run aapt2 / zipalign / apksigner checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=verify/Hello-Zombie-mod-menu.apk
+          BT="$(ls -d verify/android-* | head -n1)"
+          echo "build-tools: $BT"
+          "$BT/aapt2" dump badging "$APK" | head -25
+          echo "--- zipalign check (-c -p 4) ---"
+          "$BT/zipalign" -c -p 4 "$APK" && echo "zipalign OK"
+          echo "--- apksigner verify ---"
+          "$BT/apksigner" verify --verbose --print-certs "$APK" && echo "apksigner OK"
+          echo "--- badging summary ---"
+          "$BT/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdkVersion|native-code"

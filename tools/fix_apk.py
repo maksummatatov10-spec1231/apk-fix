@@ -33,6 +33,28 @@ V2_PAIR_ID = 0x7109871a
 SIG_ALGO_RSA_PKCS1_SHA256 = 0x0103
 
 
+def alignment_for(name):
+    """ZIP data alignment Android expects for an entry.
+
+    Native libraries must be page-aligned (zipalign -p) because the app uses
+    android:extractNativeLibs="false" and the linker mmaps them straight from
+    the APK.  Everything else only needs 4-byte alignment.
+    """
+    if name.startswith("lib/") and name.endswith(".so"):
+        return 4096
+    return 4
+
+
+def pad_extra(base, align):
+    """Extra-field bytes that make the entry data start `align`-byte aligned."""
+    rem = (-base) % align
+    if rem == 0:
+        return b""
+    # an extra field needs a 4-byte header; keep the same residue mod `align`
+    elen = rem if rem >= 4 else rem + align
+    return struct.pack("<HH", 0x0000, elen - 4) + b"\x00" * (elen - 4)
+
+
 # ---------------------------------------------------------------------------
 # ZIP helpers
 # ---------------------------------------------------------------------------
@@ -253,15 +275,12 @@ def main():
             crc, usize, csize = entry["crc"], entry["usize"], entry["csize"]
             if len(blob) != csize:
                 raise RuntimeError("short read for %s" % entry["name"])
-        # 4-byte align the entry data using a padding extra field
+        # align the entry data (page-aligned for native libs) with a padding extra field
+        align = alignment_for(entry["name"])
         base = len(out) + 30 + nlen
-        elen = (-base) % 4
-        if elen:
-            elen += 4
-            extra = struct.pack("<HH", 0x0000, elen - 4) + b"\x00" * (elen - 4)
-        else:
-            extra = b""
-        assert len(extra) == elen and (base + elen) % 4 == 0
+        extra = pad_extra(base, align)
+        elen = len(extra)
+        assert (base + elen) % align == 0
         lh = struct.pack(
             "<IHHHHHIIIHH", 0x04034B50, entry["vneed"], entry["flags"], method,
             entry["mtime"], entry["mdate"], crc, csize, usize, nlen, elen,

@@ -67,14 +67,11 @@ def main():
             crc, usize, csize = entry["crc"], entry["usize"], entry["csize"]
             if len(blob) != csize:
                 raise RuntimeError("short read for %s" % entry["name"])
+        align = F.alignment_for(entry["name"])
         base = len(out) + 30 + nlen
-        elen = (-base) % 4
-        if elen:
-            elen += 4
-            extra = struct.pack("<HH", 0x0000, elen - 4) + b"\x00" * (elen - 4)
-        else:
-            extra = b""
-        assert len(extra) == elen and (base + elen) % 4 == 0
+        extra = F.pad_extra(base, align)
+        elen = len(extra)
+        assert (base + elen) % align == 0
         lh = struct.pack(
             "<IHHHHHIIIHH", 0x04034B50, entry["vneed"], entry["flags"], method,
             entry["mtime"], entry["mdate"], crc, csize, usize, nlen, elen,
@@ -173,7 +170,18 @@ def main():
     td = F.chunked_digest([flocal, fcd, bytes(feocd_d)])
     assert td == dig, "content digest mismatch"
     assert zf2.read("classes.dex") == new_dex
-    print("verification: ZIP OK, v2 signature OK, content digest OK, classes.dex OK")
+    # ---- alignment check (Android needs page-aligned native libs) ----
+    pos = 0
+    for ne in new_entries:
+        (lsig, lvneed, lflags, lmethod, lmtime, lmdate, lcrc, lcsize, lusize,
+         lnlen, lelen2) = struct.unpack_from("<IHHHHHIIIHH", fd, pos)
+        assert lsig == 0x04034B50, (ne["name"], hex(lsig))
+        data_off = pos + 30 + lnlen + lelen2
+        need = F.alignment_for(ne["name"])
+        assert data_off % need == 0, (ne["name"], data_off, need)
+        pos = data_off + lcsize
+    assert pos == len(local)
+    print("verification: ZIP OK, v2 signature OK, content digest OK, classes.dex OK, alignment OK")
     print("md5:    %s" % hashlib.md5(final).hexdigest())
     print("sha1:   %s" % hashlib.sha1(final).hexdigest())
     print("sha256: %s" % hashlib.sha256(final).hexdigest())
