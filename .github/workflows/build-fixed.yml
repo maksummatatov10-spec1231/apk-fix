@@ -93,6 +93,13 @@ jobs:
           SHA1: ${SHA1}
           SHA256: ${SHA256}
           EOF
-          gh release create v1.6.416-mod-minsdk31 Brain-It-On-fixed.apk \
-            --title "Brain It On! v1.6.416 MOD — minSdk 31 (Android 12)" \
-            --notes-file notes.md
+          if gh release view v1.6.416-mod-minsdk31 >/dev/null 2>&1; then
+            gh release upload v1.6.416-mod-minsdk31 Brain-It-On-fixed.apk --clobber
+            gh release edit v1.6.416-mod-minsdk31 \
+              --title "Brain It On! v1.6.416 MOD — minSdk 31 (Android 12)" \
+              --notes-file notes.md
+          else
+            gh release create v1.6.416-mod-minsdk31 Brain-It-On-fixed.apk \
+              --title "Brain It On! v1.6.416 MOD — minSdk 31 (Android 12)" \
+              --notes-file notes.md
+          fi

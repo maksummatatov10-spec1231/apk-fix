@@ -63,3 +63,42 @@ jobs:
           "$BT/apksigner" verify --verbose --print-certs "$APK" && echo "apksigner OK"
           echo "--- badging summary ---"
           "$BT/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
+
+      - name: Commit verification report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APK=verify/Hello-Zombie-mod-menu.apk
+          BT="$(ls -d verify/android-* | head -n1)"
+          mkdir -p verify-out
+          {
+            echo "# Hello Zombie mod APK — verification ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            echo
+            echo "asset: Hello-Zombie-mod-menu.apk"
+            echo "size: $(stat -c%s "$APK")"
+            echo "md5:  $(md5sum "$APK" | awk '{print $1}')"
+            echo "sha256: $(sha256sum "$APK" | awk '{print $1}')"
+            echo
+            echo '## aapt2 dump badging'
+            echo '```'
+            "$BT/aapt2" dump badging "$APK" | head -25
+            echo '```'
+            echo
+            echo '## zipalign -c -p 4'
+            echo '```'
+            "$BT/zipalign" -c -p 4 "$APK" && echo OK
+            echo '```'
+            echo
+            echo '## apksigner verify --verbose --print-certs'
+            echo '```'
+            "$BT/apksigner" verify --verbose --print-certs "$APK"
+            echo '```'
+          } > verify-out/hello-zombie.md
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f verify-out
+          git commit -m "Verify Hello Zombie mod APK (aapt2/zipalign/apksigner)" || true
+          git push origin HEAD
