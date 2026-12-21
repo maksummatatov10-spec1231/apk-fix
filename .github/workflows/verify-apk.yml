@@ -37,11 +37,17 @@ jobs:
         shell: bash
         run: |
           mkdir -p ci
-          sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk > ci/published-apk-verify.txt 2>&1 && rc=0 || rc=$?
-          echo "verify exit=$rc" >> ci/published-apk-verify.txt
-          md5sum verify/Hello-Zombie-mod-menu.apk >> ci/published-apk-verify.txt
+          rc=0
+          {
+            echo "### mod asset (published)"
+            md5sum verify/Hello-Zombie-mod-menu.apk
+            sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk 2>&1 || rc=1
+            echo
+            echo "### original Hello-Zombie.apk (reference)"
+            sh tools/verify_apk.sh Hello-Zombie.apk 2>&1 || true
+          } > ci/published-apk-verify.txt
           wc -c ci/published-apk-verify.txt
-          head -80 ci/published-apk-verify.txt
+          head -120 ci/published-apk-verify.txt
           exit 0
 
       - name: Commit report

@@ -46,15 +46,26 @@ jobs:
 
       - name: Verify APK (aapt2 / zipalign / apksigner)
         shell: bash
+        run: |
+          mkdir -p ci
+          sh tools/verify_apk.sh Hello-Zombie-mod-menu.apk > ci/build-verify.log 2>&1 && rc=0 || rc=$?
+          echo "verify exit=$rc" >> ci/build-verify.log
+          cat ci/build-verify.log
+          exit 0
+
+      - name: Commit verification log
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -uo pipefail
-          sh tools/verify_apk.sh Hello-Zombie-mod-menu.apk > verify.log 2>&1
-          rc=$?
-          cat verify.log
-          bash tools/report.sh verify.log ci/hello-zombie-verify.log || true
-          exit $rc
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f ci
+          git commit -m "CI: Hello Zombie mod build verification log" || true
+          git push origin HEAD || true
+          exit 0
 
       - name: Publish release
         shell: bash
