@@ -2,35 +2,48 @@
 # Static installability checks for an APK using the official Android tools.
 #   verify_apk.sh APK [build-tools-dir]
 # Downloads build-tools (aapt2, zipalign, apksigner) if no directory is given.
-set -e
+# Exits non-zero if any check fails.
 APK="$1"
 BT="$2"
+fail=0
 
 if [ -z "$BT" ] || [ ! -x "$BT/aapt2" ]; then
   TMP="$(mktemp -d)"
-  got=""
+  ok=""
   for v in r34 r35 r33 r31 r30; do
     echo "== build-tools ${v}"
     if curl -fSL --connect-timeout 20 \
         "https://dl.google.com/android/repository/build-tools_${v}-linux.zip" \
         -o "$TMP/bt.zip"; then
-      got="$v"; break
+      ok="$v"; break
     fi
   done
-  [ -n "$got" ] || { echo "BUILD_TOOLS_DOWNLOAD_FAILED"; exit 1; }
-  echo "downloaded build-tools ${got}"
-  unzip -q "$TMP/bt.zip" -d "$TMP"
-  BT="$(ls -d "$TMP"/android-* | head -n1)"
+  if [ -z "$ok" ]; then echo "BUILD_TOOLS_DOWNLOAD_FAILED"; exit 1; fi
+  echo "downloaded build-tools ${ok}"
+  unzip -q "$TMP/bt.zip" -d "$TMP" || { echo "UNZIP_FAILED"; exit 1; }
+  echo "extracted top level:"
+  ls -1 "$TMP"
+  BT="$(find "$TMP" -maxdepth 1 -mindepth 1 -type d -name 'android*' | head -n1)"
+  if [ -z "$BT" ]; then
+    A="$(find "$TMP" -maxdepth 3 -type f -name aapt2 | head -n1)"
+    [ -n "$A" ] && BT="$(dirname "$A")"
+  fi
 fi
 
 echo "build-tools: $BT"
+if [ ! -x "$BT/aapt2" ]; then echo "AAPT2_NOT_FOUND"; exit 1; fi
+
 echo "--- aapt2 dump badging ---"
-"$BT/aapt2" dump badging "$APK" | head -25
+"$BT/aapt2" dump badging "$APK" > /tmp/badging.txt 2>&1 || { echo "AAPT2_BADGING_FAILED"; fail=1; }
+head -25 /tmp/badging.txt
+
 echo "--- zipalign -c -p 4 ---"
-"$BT/zipalign" -c -p 4 "$APK"
-echo "zipalign OK"
+"$BT/zipalign" -c -p 4 "$APK" && echo "zipalign OK" || { echo "ZIPALIGN_FAILED"; fail=1; }
+
 echo "--- apksigner verify ---"
-"$BT/apksigner" verify --verbose --print-certs "$APK"
-echo "apksigner OK"
+"$BT/apksigner" verify --verbose --print-certs "$APK" && echo "apksigner OK" || { echo "APKSIGNER_FAILED"; fail=1; }
+
 echo "--- summary ---"
-"$BT/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
+grep -E "^package|sdkVersion|targetSdkVersion|native-code" /tmp/badging.txt || true
+
+exit $fail

@@ -46,9 +46,15 @@ jobs:
 
       - name: Verify APK (aapt2 / zipalign / apksigner)
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          sh tools/verify_apk.sh Hello-Zombie-mod-menu.apk | tee -a build.log
+          set -uo pipefail
+          sh tools/verify_apk.sh Hello-Zombie-mod-menu.apk > verify.log 2>&1
+          rc=$?
+          cat verify.log
+          bash tools/report.sh verify.log ci/hello-zombie-verify.log || true
+          exit $rc
 
       - name: Publish release
         shell: bash

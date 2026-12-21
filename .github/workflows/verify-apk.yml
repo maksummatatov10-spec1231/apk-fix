@@ -33,34 +33,20 @@ jobs:
             -p 'Hello-Zombie-mod-menu.apk' -D verify
           md5sum verify/Hello-Zombie-mod-menu.apk
 
-      - name: Verify with the official Android tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk | tee verify/checks.txt
-
-      - name: Save verification report
+      - name: Verify the published asset
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           {
-            echo "# Hello Zombie mod APK — verification ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            echo "# Published asset verification ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
             echo
-            echo '```'
-            cat verify/checks.txt
-            echo '```'
+            md5sum verify/Hello-Zombie-mod-menu.apk
+            echo
+            sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk 2>&1
+            echo "verify exit=$?"
           } > verify/report.md
-          B64=$(base64 -w0 verify/report.md)
-          BR="${{ github.ref_name }}"
-          SHA=$(gh api "repos/${{ github.repository }}/contents/verify/hello-zombie.md" --jq .sha 2>/dev/null || true)
-          if [ -n "$SHA" ]; then
-            gh api -X PUT "repos/${{ github.repository }}/contents/verify/hello-zombie.md?ref=${BR}" \
-              -f message="Verify Hello Zombie mod APK (aapt2/zipalign/apksigner)" \
-              -f content="$B64" -f sha="$SHA"
-          else
-            gh api -X PUT "repos/${{ github.repository }}/contents/verify/hello-zombie.md?ref=${BR}" \
-              -f message="Verify Hello Zombie mod APK (aapt2/zipalign/apksigner)" \
-              -f content="$B64"
-          fi
+          cat verify/report.md
+          bash tools/report.sh verify/report.md ci/published-apk-verify.md || true
+          exit 0

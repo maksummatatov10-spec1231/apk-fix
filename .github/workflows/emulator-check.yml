@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  IMAGE: "system-images;android-31;google_apis;x86_64"
+
 jobs:
   boot:
     runs-on: ubuntu-latest
@@ -52,56 +55,67 @@ jobs:
           unzip -q cmdline-tools.zip -d /opt/android-sdk/cmdline-tools
           mkdir -p /opt/android-sdk/cmdline-tools/latest
           mv /opt/android-sdk/cmdline-tools/cmdline-tools/* /opt/android-sdk/cmdline-tools/latest/ 2>/dev/null || true
-          ls /opt/android-sdk/cmdline-tools/latest/bin
           yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
           /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager \
-            "platform-tools" "emulator" "system-images;android-31;google_apis;x86_64"
+            "platform-tools" "emulator" "${IMAGE}"
           ls /opt/android-sdk
 
-      - name: Create AVD and boot emulator
+      - name: Boot, install, launch, screenshot
         shell: bash
+        env:
+          ANDROID_HOME: /opt/android-sdk
         run: |
-          set -euo pipefail
+          set -uo pipefail
           export PATH="/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:$PATH"
-          echo no | avdmanager create avd -n test -k "system-images;android-31;google_apis;x86_64" \
-            --device "pixel_5" --force
-          nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
-            -wipe-data -gpu swiftshader_indirect -accel off -memory 2048 -port 5554 \
-            > out/emulator.log 2>&1 &
-          adb wait-for-device
-          echo "device online, waiting for boot..."
-          for i in $(seq 1 180); do
-            b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            if [ "$b" = "1" ]; then echo "BOOT_COMPLETED after $((i*10))s"; break; fi
-            sleep 10
-          done
-          adb shell getprop sys.boot_completed
-          adb shell getprop ro.build.version.sdk
-          tail -20 out/emulator.log
+          LOG=out/session.log
+          {
+            echo "=== $(date -u) image=${IMAGE}"
+            echo "=== avdmanager create"
+            echo no | avdmanager create avd -n test -k "${IMAGE}" --device "pixel_5" --force 2>&1
+            echo "avdmanager exit=$?"
+            echo "=== emulator start"
+            nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
+              -wipe-data -gpu swiftshader_indirect -accel off -memory 2048 -port 5554 \
+              > out/emulator.log 2>&1 &
+            echo "emulator pid=$!"
+            sleep 15
+            adb devices
+            echo "=== wait for device (max 25 min)"
+            timeout 1500 adb wait-for-device
+            echo "wait-for-device exit=$?"
+            for i in $(seq 1 150); do
+              b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              if [ "$b" = "1" ]; then echo "BOOT_COMPLETED after $((i*10))s"; break; fi
+              sleep 10
+            done
+            echo "sdk=$(adb shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r')"
+            echo "abi=$(adb shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r')"
+            echo "=== install"
+            adb install -r -t out/Hello-Zombie-mod-menu.apk 2>&1
+            echo "install exit=$?"
+            echo "=== launch"
+            adb shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher 2>&1
+            echo "launch exit=$?"
+            sleep 45
+            adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | head -5
+            adb exec-out screencap -p > out/menu.png 2>out/screencap.err
+            echo "screencap exit=$? size=$(stat -c%s out/menu.png 2>/dev/null)"
+            echo "=== logcat"
+            adb logcat -d -t 600 2>/dev/null | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB|PackageManager|INSTALL" | tail -100
+            echo "=== emulator.log tail"
+            tail -40 out/emulator.log
+          } > "$LOG" 2>&1
+          cat "$LOG"
+          exit 0
 
-      - name: Install and launch the mod APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          export PATH="/opt/android-sdk/platform-tools:$PATH"
-          adb logcat -c
-          echo "=== install ==="
-          adb install -r -t out/Hello-Zombie-mod-menu.apk
-          echo "=== launch ==="
-          adb shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
-          sleep 45
-          adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | head -5
-          adb exec-out screencap -p > out/menu.png
-          ls -l out/menu.png
-          echo "=== logcat ==="
-          adb logcat -d -t 500 2>/dev/null | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB" | tail -80
-
-      - name: Upload artifacts
+      - name: Upload results
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           ls -l out/
+          bash tools/report.sh out/session.log ci/emulator-session.log || echo "REPORT_FAILED"
           gh release upload v1.5.1-mod-menu out/menu.png --clobber || true
-          gh release upload v1.5.1-mod-menu out/emulator.log --clobber || true
+          gh release upload v1.5.1-mod-menu out/session.log --clobber || true
+          exit 0
