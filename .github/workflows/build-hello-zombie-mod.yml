@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -28,27 +28,23 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install cryptography androguard
+          pip install cryptography
           mkdir -p tools/bin
-          curl -fSL -o tools/bin/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.4.1/apktool_2.4.1.jar
-          curl -fSL -o tools/bin/apktool https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
-          chmod +x tools/bin/apktool
+          curl -fSL -o tools/bin/apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.4.1/apktool_2.4.1.jar
           ls -l tools/bin
 
-      - name: Mod the game (generate smali, decode, patch, rebuild)
+      - name: Mod the game (decode, patch smali, rebuild, sign)
         shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          rm -rf /tmp/hz
           mkdir -p /tmp/hz
-          # decompiled Java notes + the mod generator come from the repo
-          cp -r decomp /tmp/hz/decomp
+          java -jar tools/bin/apktool.jar d -f -r Hello-Zombie.apk -o /tmp/hz/apktool_out
           python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
+          java -jar tools/bin/apktool.jar b /tmp/hz/mod_out -o /tmp/hz/mod.apk
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys | tee build.log
-          echo "---"; grep -E '^(md5|sha1|sha256|size):' build.log
 
       - name: Publish release
         shell: bash
@@ -61,17 +57,17 @@ jobs:
           SHA256=$(awk '/^sha256:/{print $2}' build.log)
           SIZE=$(awk '/^size:/{print $2}' build.log)
           cat > notes.md <<EOF
-          Hello Zombie v1.5.1 MOD — меню модов (ads off / монеты / бесконечные подсказки / звёзды).
+          Hello Zombie v1.5.1 MOD — плавающее меню модов.
 
           Что добавлено:
-          - плавающее мод-меню (кнопка «МОД» на экране), перетаскивается;
-          - кнопка «+10000» — прибавить 10000 монет;
-          - кнопка «Макс. монеты» — 9 999 999 монет;
-          - поле + кнопка «Установить монеты» — произвольное число;
-          - кнопка «Бесконечные подсказки» — подсказки бесплатны и не требуют рекламы;
-          - кнопка «Реклама выкл» — отключить баннеры, интерстишл и риварды;
-          - кнопка «Все звёзды» — все уровни на 3 звезды;
-          - кнопка «Скрыть».
+          - плавающее мод-меню (заголовок панели перетаскивается), кнопка «МОД» возвращает панель;
+          - «+10000» — прибавить 10000 монет;
+          - «Макс. монеты» — 9 999 999 монет;
+          - поле + «Установить монеты» — произвольное число монет;
+          - «Подсказки: вкл (бесплатно)» — подсказки бесплатны и не требуют просмотра рекламы;
+          - «Реклама: выкл» — отключить баннеры, интерстишл и ривард-рекламу;
+          - «Все звёзды» — все уровни на 3 звезды;
+          - «Скрыть» — убрать панель.
 
           Перед установкой удалите оригинальную игру (подпись отличается).
 
