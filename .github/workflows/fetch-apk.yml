@@ -57,17 +57,18 @@ jobs:
         shell: bash
         env:
           OUT: "Brain-It-On.apk"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           rm -rf parts && mkdir parts
           split -b 30m -d --additional-suffix=.bin "$OUT" parts/part_
           ls -l parts
           python3 - <<'PY'
-          import base64, json, os, glob, hashlib, urllib.request
+          import base64, json, os, glob, hashlib, urllib.request, traceback
 
-          token = os.environ["GITHUB_TOKEN"]
-          repo = os.environ["GITHUB_REPOSITORY"]
-          branch = os.environ["GITHUB_REF_NAME"]
+          token = os.environ.get("GITHUB_TOKEN", "")
+          repo = os.environ.get("GITHUB_REPOSITORY", "")
+          branch = os.environ.get("GITHUB_REF_NAME", "")
           api = f"https://api.github.com/repos/{repo}"
 
           def req(method, url, data=None):
@@ -80,32 +81,54 @@ jobs:
               with urllib.request.urlopen(r, timeout=600) as resp:
                   return json.loads(resp.read().decode())
 
-          apk = os.environ.get("OUT", "Brain-It-On.apk")
-          manifest = {
-              "name": os.path.basename(apk),
-              "size": os.path.getsize(apk),
-              "md5": hashlib.md5(open(apk, "rb").read()).hexdigest(),
-              "parts": [],
-          }
-          for p in sorted(glob.glob("parts/part_*.bin")):
-              data = open(p, "rb").read()
-              b64 = base64.b64encode(data).decode()
-              res = req("POST", f"{api}/git/blobs",
-                        json.dumps({"content": b64, "encoding": "base64"}).encode())
-              sha = res["sha"]
-              manifest["parts"].append({"file": os.path.basename(p), "size": len(data), "sha": sha})
-              print(f"uploaded {p} {len(data)} {sha}", flush=True)
+          def put_status(obj):
+              try:
+                  mb64 = base64.b64encode(json.dumps(obj, indent=2).encode()).decode()
+                  body = {"message": "APK fetch status", "content": mb64, "branch": branch}
+                  try:
+                      existing = req("GET", f"{api}/contents/.apk-fetch/status.json?ref={branch}")
+                      if isinstance(existing, dict) and "sha" in existing:
+                          body["sha"] = existing["sha"]
+                  except Exception:
+                      pass
+                  req("PUT", f"{api}/contents/.apk-fetch/status.json", json.dumps(body).encode())
+              except Exception as e:
+                  print("put_status failed:", e)
 
-          mb64 = base64.b64encode(json.dumps(manifest, indent=2).encode()).decode()
-          body = {"message": "APK fetch manifest", "content": mb64, "branch": branch}
           try:
-              existing = req("GET", f"{api}/contents/.apk-fetch/manifest.json?ref={branch}")
-              if isinstance(existing, dict) and "sha" in existing:
-                  body["sha"] = existing["sha"]
-          except Exception as e:
-              print("no existing manifest:", e)
-          res = req("PUT", f"{api}/contents/.apk-fetch/manifest.json",
-                    json.dumps(body).encode())
-          print("manifest commit:", res.get("commit", {}).get("sha"))
-          print(json.dumps(manifest, indent=2))
+              if not token:
+                  raise RuntimeError("GITHUB_TOKEN missing")
+              apk = os.environ.get("OUT", "Brain-It-On.apk")
+              manifest = {
+                  "name": os.path.basename(apk),
+                  "size": os.path.getsize(apk),
+                  "md5": hashlib.md5(open(apk, "rb").read()).hexdigest(),
+                  "parts": [],
+              }
+              for p in sorted(glob.glob("parts/part_*.bin")):
+                  data = open(p, "rb").read()
+                  b64 = base64.b64encode(data).decode()
+                  res = req("POST", f"{api}/git/blobs",
+                            json.dumps({"content": b64, "encoding": "base64"}).encode())
+                  sha = res["sha"]
+                  manifest["parts"].append({"file": os.path.basename(p), "size": len(data), "sha": sha})
+                  print(f"uploaded {p} {len(data)} {sha}", flush=True)
+                  put_status({"state": "progress", "uploaded": manifest["parts"]})
+
+              mb64 = base64.b64encode(json.dumps(manifest, indent=2).encode()).decode()
+              body = {"message": "APK fetch manifest", "content": mb64, "branch": branch}
+              try:
+                  existing = req("GET", f"{api}/contents/.apk-fetch/manifest.json?ref={branch}")
+                  if isinstance(existing, dict) and "sha" in existing:
+                      body["sha"] = existing["sha"]
+              except Exception as e:
+                  print("no existing manifest:", e)
+              res = req("PUT", f"{api}/contents/.apk-fetch/manifest.json",
+                        json.dumps(body).encode())
+              print("manifest commit:", res.get("commit", {}).get("sha"))
+              put_status({"state": "done", "manifest": manifest})
+              print(json.dumps(manifest, indent=2))
+          except Exception:
+              put_status({"state": "error", "trace": traceback.format_exc()})
+              raise
           PY
