@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -32,7 +32,7 @@ jobs:
           chmod +x tools/apktool
           tools/apktool --version
 
-      - name: Mod the game (decode, patch smali, rebuild, sign)
+      - name: Mod the game (decode, patch smali, rebuild)
         shell: bash
         run: |
           set -euo pipefail
@@ -42,30 +42,37 @@ jobs:
           python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
           tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
-            --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys | tee build.log
+            --output work.apk --key-dir /tmp/hz/keys | tee build.log
 
-      - name: Verify APK (aapt2 / zipalign / apksigner)
+      - name: Align and sign with the official Android tools
         shell: bash
-        run: |
-          mkdir -p ci
-          sh tools/verify_apk.sh Hello-Zombie-mod-menu.apk > ci/build-verify.log 2>&1 && rc=0 || rc=$?
-          echo "verify exit=$rc" >> ci/build-verify.log
-          cat ci/build-verify.log
-          exit 0
-
-      - name: Commit verification log
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add -f ci
-          git commit -m "CI: Hello Zombie mod build verification log" || true
-          git push origin HEAD || true
-          exit 0
+          mkdir -p bt
+          ok=""
+          for v in r34 r35 r33 r31; do
+            if curl -fSL --connect-timeout 20 \
+                "https://dl.google.com/android/repository/build-tools_${v}-linux.zip" \
+                -o bt/bt.zip; then ok="$v"; break; fi
+          done
+          [ -n "$ok" ] || { echo "BUILD_TOOLS_DOWNLOAD_FAILED"; exit 1; }
+          unzip -q bt/bt.zip -d bt
+          BT="$(find bt -maxdepth 1 -mindepth 1 -type d -name 'android*' | head -n1)"
+          echo "build-tools: $BT"
+          keytool -genkeypair -keystore mod.ks -storetype PKCS12 -alias mod \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass modpass -keypass modpass \
+            -dname "CN=APK-FIX, OU=APK-FIX, O=APK-FIX, L=Paris, ST=Ile-de-France, C=FR"
+          "$BT/zipalign" -p 4 -f work.apk aligned.apk
+          "$BT/apksigner" sign --ks mod.ks --ks-pass pass:modpass --key-pass pass:modpass \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out Hello-Zombie-mod-menu.apk aligned.apk
+          echo "=== verify ==="
+          "$BT/apksigner" verify --verbose --print-certs Hello-Zombie-mod-menu.apk
+          "$BT/zipalign" -c -p 4 Hello-Zombie-mod-menu.apk && echo "zipalign OK"
+          "$BT/aapt2" dump badging Hello-Zombie-mod-menu.apk | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
+          ls -l Hello-Zombie-mod-menu.apk
+          md5sum Hello-Zombie-mod-menu.apk | tee -a build.log
 
       - name: Publish release
         shell: bash
@@ -73,12 +80,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          MD5=$(awk '/^md5:/{print $2}' build.log)
-          SHA1=$(awk '/^sha1:/{print $2}' build.log)
-          SHA256=$(awk '/^sha256:/{print $2}' build.log)
-          SIZE=$(awk '/^size:/{print $2}' build.log)
+          MD5=$(md5sum Hello-Zombie-mod-menu.apk | awk '{print $1}')
+          SHA1=$(sha1sum Hello-Zombie-mod-menu.apk | awk '{print $1}')
+          SHA256=$(sha256sum Hello-Zombie-mod-menu.apk | awk '{print $1}')
+          SIZE=$(stat -c%s Hello-Zombie-mod-menu.apk)
           cat > notes.md <<EOF
           Hello Zombie v1.5.1 MOD — плавающее меню модов.
+
+          Подпись: v1 (JAR) + v2 + v3, выровнено zipalign -p 4 (нативные библиотеки
+          выровнены по странице, как в оригинале) — устанавливается на Android 12.
 
           Что добавлено:
           - плавающее мод-меню (заголовок панели перетаскивается), кнопка «МОД» возвращает панель;
