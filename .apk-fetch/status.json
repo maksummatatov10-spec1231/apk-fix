@@ -15,6 +15,11 @@
       "file": "part_02.bin",
       "size": 31457280,
       "sha": "6da526336fde7230a8ab63debdabafc2ae0b5cf2"
+    },
+    {
+      "file": "part_03.bin",
+      "size": 20372125,
+      "sha": "eeff08adbf15bb98ae4f6839d21a89fea5a42c17"
     }
   ]
 }
