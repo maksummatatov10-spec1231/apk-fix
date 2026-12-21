@@ -1,0 +1,86 @@
+name: Build Hello Zombie mod
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-hello-zombie-mod.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install tools
+        run: |
+          pip install cryptography androguard
+          mkdir -p tools/bin
+          curl -fSL -o tools/bin/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.4.1/apktool_2.4.1.jar
+          curl -fSL -o tools/bin/apktool https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
+          chmod +x tools/bin/apktool
+          ls -l tools/bin
+
+      - name: Mod the game (generate smali, decode, patch, rebuild)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hz
+          # decompiled Java notes + the mod generator come from the repo
+          cp -r decomp /tmp/hz/decomp
+          python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
+          python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
+            --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys | tee build.log
+          echo "---"; grep -E '^(md5|sha1|sha256|size):' build.log
+
+      - name: Publish release
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          MD5=$(awk '/^md5:/{print $2}' build.log)
+          SHA1=$(awk '/^sha1:/{print $2}' build.log)
+          SHA256=$(awk '/^sha256:/{print $2}' build.log)
+          SIZE=$(awk '/^size:/{print $2}' build.log)
+          cat > notes.md <<EOF
+          Hello Zombie v1.5.1 MOD — меню модов (ads off / монеты / бесконечные подсказки / звёзды).
+
+          Что добавлено:
+          - плавающее мод-меню (кнопка «МОД» на экране), перетаскивается;
+          - кнопка «+10000» — прибавить 10000 монет;
+          - кнопка «Макс. монеты» — 9 999 999 монет;
+          - поле + кнопка «Установить монеты» — произвольное число;
+          - кнопка «Бесконечные подсказки» — подсказки бесплатны и не требуют рекламы;
+          - кнопка «Реклама выкл» — отключить баннеры, интерстишл и риварды;
+          - кнопка «Все звёзды» — все уровни на 3 звезды;
+          - кнопка «Скрыть».
+
+          Перед установкой удалите оригинальную игру (подпись отличается).
+
+          Файл: Hello-Zombie-mod-menu.apk
+          Размер: ${SIZE} байт
+          MD5: ${MD5}
+          SHA1: ${SHA1}
+          SHA256: ${SHA256}
+          EOF
+          gh release create v1.5.1-mod-menu Hello-Zombie-mod-menu.apk \
+            --title "Hello Zombie v1.5.1 MOD — меню модов" \
+            --notes-file notes.md

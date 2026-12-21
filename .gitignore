@@ -1,3 +1,5 @@
 # Local APK artifacts and signing keys
 *.apk
 .keys/
+decomp/*.log
+decomp/*.py
