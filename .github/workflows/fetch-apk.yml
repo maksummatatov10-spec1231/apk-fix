@@ -1,16 +1,9 @@
 name: Fetch APK
 
 on:
-  workflow_dispatch:
-    inputs:
-      file_id:
-        description: Google Drive file ID
-        required: true
-        default: "1a79i8EBXdu44h2afV0FdsKDNxyCTBkNK"
-      out_name:
-        description: Output file name
-        required: true
-        default: "Brain-It-On.apk"
+  push:
+    paths:
+      - ".github/workflows/fetch-apk.yml"
 
 jobs:
   fetch:
@@ -20,8 +13,8 @@ jobs:
       - name: Download APK from Google Drive
         shell: bash
         env:
-          ID: ${{ github.event.inputs.file_id }}
-          OUT: ${{ github.event.inputs.out_name }}
+          ID: "1a79i8EBXdu44h2afV0FdsKDNxyCTBkNK"
+          OUT: "Brain-It-On.apk"
         run: |
           set -uo pipefail
           EXPECTED_MD5="2357543cbccb50c2099a24e00cc1e9f1"
@@ -68,6 +61,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: ${{ github.event.inputs.out_name }}
+          path: Brain-It-On.apk
           if-no-files-found: error
           retention-days: 5
