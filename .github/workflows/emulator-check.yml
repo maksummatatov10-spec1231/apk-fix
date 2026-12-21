@@ -57,17 +57,22 @@ jobs:
           /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager \
             "platform-tools" "emulator" "${IMAGE}"
           ls /opt/android-sdk
+          ls -l /opt/android-sdk/emulator/emulator /opt/android-sdk/platform-tools/adb || true
+          /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager --list_installed 2>/dev/null | head -20
 
       - name: Boot, install, launch, screenshot
         shell: bash
         env:
           ANDROID_HOME: /opt/android-sdk
         run: |
-          set -uo pipefail
+          set -u
           export PATH="/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:$PATH"
           LOG=out/session.log
           {
             echo "=== $(date -u) image=${IMAGE}"
+            echo "=== binaries"
+            which adb avdmanager emulator sdkmanager || true
+            ls /opt/android-sdk || true
             echo "=== avdmanager create"
             echo no | avdmanager create avd -n test -k "${IMAGE}" --device "pixel_5" --force 2>&1
             echo "avdmanager exit=$?"
@@ -107,11 +112,12 @@ jobs:
           exit 0
 
       - name: Upload results
+        if: always()
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -uo pipefail
+          set -u
           ls -l out/
           bash tools/report.sh out/session.log ci/emulator-session.log || echo "REPORT_FAILED"
           gh release upload v1.5.1-mod-menu out/menu.png --clobber || true

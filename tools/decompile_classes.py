@@ -25,7 +25,10 @@ def main():
 
     from androguard.core.dex import DEX
     from androguard.decompiler.decompiler import DecompilerDAD
-    from androguard.analysis.analysis import Analysis
+    try:
+        from androguard.core.analysis.analysis import Analysis
+    except ImportError:  # androguard < 4
+        from androguard.analysis.analysis import Analysis
 
     zf = zipfile.ZipFile(a.apk)
     dex_names = sorted(n for n in zf.namelist() if n.endswith(".dex"))
