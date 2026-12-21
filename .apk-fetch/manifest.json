@@ -1,0 +1,27 @@
+{
+  "name": "Brain-It-On.apk",
+  "size": 114743965,
+  "md5": "2357543cbccb50c2099a24e00cc1e9f1",
+  "parts": [
+    {
+      "file": "part_00.bin",
+      "size": 31457280,
+      "sha": "23265c5594895318da4cdcff179e2a720a4647d5"
+    },
+    {
+      "file": "part_01.bin",
+      "size": 31457280,
+      "sha": "0b5bb0574ae69d2909dafc3bed56304cd6dde3cd"
+    },
+    {
+      "file": "part_02.bin",
+      "size": 31457280,
+      "sha": "6da526336fde7230a8ab63debdabafc2ae0b5cf2"
+    },
+    {
+      "file": "part_03.bin",
+      "size": 20372125,
+      "sha": "eeff08adbf15bb98ae4f6839d21a89fea5a42c17"
+    }
+  ]
+}
