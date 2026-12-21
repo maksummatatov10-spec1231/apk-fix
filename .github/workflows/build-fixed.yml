@@ -1,0 +1,98 @@
+name: Build fixed APK
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-fixed.yml"
+      - "tools/fix_apk.py"
+      - ".apk-fetch/manifest.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reassemble original APK from git blobs
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, json, os, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GH_REPO"]
+          m = json.load(open(".apk-fetch/manifest.json"))
+          data = b""
+          for p in m["parts"]:
+              url = f"https://api.github.com/repos/{repo}/git/blobs/{p['sha']}"
+              req = urllib.request.Request(url, headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+              })
+              with urllib.request.urlopen(req, timeout=600) as r:
+                  obj = json.loads(r.read().decode())
+              blob = base64.b64decode(obj["content"])
+              assert len(blob) == p["size"], (p["file"], len(blob), p["size"])
+              data += blob
+              print("part", p["file"], len(blob), flush=True)
+          assert len(data) == m["size"], (len(data), m["size"])
+          assert hashlib.md5(data).hexdigest() == m["md5"], "md5 mismatch"
+          open("Brain-It-On.apk", "wb").write(data)
+          print("reassembled", len(data), hashlib.md5(data).hexdigest())
+          PY
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install cryptography
+        run: pip install cryptography
+
+      - name: Build fixed APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/fix_apk.py --input Brain-It-On.apk --output Brain-It-On-fixed.apk --min-sdk 31 | tee build.log
+
+      - name: Publish release
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          MD5=$(awk '/^md5:/{print $2}' build.log)
+          SHA1=$(awk '/^sha1:/{print $2}' build.log)
+          SHA256=$(awk '/^sha256:/{print $2}' build.log)
+          SIZE=$(awk '/^size:/{print $2}' build.log)
+          cat > notes.md <<EOF
+          Brain It On! v1.6.416 MOD (Getmodsapk) — исправлен minSdkVersion под Android 12.
+
+          Причина ошибки «не удалось обработать пакет»:
+          в манифесте стоял minSdkVersion=32 (Android 12L), а на устройстве Android 12 (API 31) установка отклонялась как INSTALL_PARSE_FAILED_OLDER_SDK.
+
+          Что сделано:
+          - minSdkVersion понижен 32 -> 31;
+          - APK переподписан по схеме APK Signature Scheme v2 (RSA-2048, SHA-256);
+          - ZIP/структура и содержимое (DEX, нативные библиотеки, ресурсы) не менялись.
+
+          Важно перед установкой:
+          - удалите оригинальную версию Brain It On! (подпись отличается, иначе INSTALL_FAILED_UPDATE_INCOMPATIBLE);
+          - меню модов (LGL) на месте.
+
+          Файл: Brain-It-On-fixed.apk
+          Размер: ${SIZE} байт
+          MD5: ${MD5}
+          SHA1: ${SHA1}
+          SHA256: ${SHA256}
+          EOF
+          gh release create v1.6.416-mod-minsdk31 Brain-It-On-fixed.apk \
+            --title "Brain It On! v1.6.416 MOD — minSdk 31 (Android 12)" \
+            --notes-file notes.md
