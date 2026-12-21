@@ -37,6 +37,14 @@ jobs:
           rm -rf deltarune
           python3 tools/inspect_apk.py --apk deltarune.apk --out deltarune
 
+      - name: Decompile app classes
+        shell: bash
+        run: |
+          python3 tools/decompile_classes.py --apk deltarune.apk \
+            --prefix org/hndteam/deltarune \
+            --prefix com/yoyogames/runner/RunnerActivity \
+            --out deltarune/java
+
       - name: Commit report
         shell: bash
         env:
