@@ -1,0 +1,218 @@
+{
+  "apk": "deltarune.apk",
+  "size": 582125891,
+  "md5": "1671b583acd2ef51a337bbe088c86738",
+  "entries": 847,
+  "package": "org.hndteam.deltarune",
+  "app_name": "Deltarune",
+  "version_name": "2.0.4",
+  "version_code": "2000004",
+  "min_sdk": "16",
+  "target_sdk": "34",
+  "permissions": [
+    "android.permission.BLUETOOTH",
+    "android.permission.INTERNET",
+    "android.permission.RECORD_AUDIO"
+  ],
+  "launchable": "org.hndteam.deltarune.RunnerActivity",
+  "manifest_error": "AttributeError(\"'APK' object has no attribute 'activities'\")",
+  "dex": [
+    {
+      "name": "classes.dex",
+      "size": 2824468,
+      "classes": 2481
+    }
+  ],
+  "native_libs": [
+    "lib/arm64-v8a/libc++_shared.so",
+    "lib/arm64-v8a/libyoyo.so",
+    "lib/arm64-v8a/libyoyo_0.so",
+    "lib/arm64-v8a/libyoyo_1.so",
+    "lib/arm64-v8a/libyoyo_2.so",
+    "lib/arm64-v8a/libyoyo_3.so",
+    "lib/arm64-v8a/libyoyo_4.so",
+    "lib/armeabi-v7a/libc++_shared.so",
+    "lib/armeabi-v7a/libyoyo.so",
+    "lib/armeabi-v7a/libyoyo_0.so",
+    "lib/armeabi-v7a/libyoyo_1.so",
+    "lib/armeabi-v7a/libyoyo_2.so",
+    "lib/armeabi-v7a/libyoyo_3.so",
+    "lib/armeabi-v7a/libyoyo_4.so",
+    "lib/x86_64/libc++_shared.so",
+    "lib/x86_64/libyoyo.so",
+    "lib/x86_64/libyoyo_0.so",
+    "lib/x86_64/libyoyo_1.so",
+    "lib/x86_64/libyoyo_2.so",
+    "lib/x86_64/libyoyo_3.so",
+    "lib/x86_64/libyoyo_4.so"
+  ],
+  "assets_count": 369,
+  "assets_total_size": 666693977,
+  "assets_top": [
+    "lang",
+    "mus",
+    "vid"
+  ],
+  "biggest": [
+    {
+      "size": 162161704,
+      "name": "assets/data4.win"
+    },
+    {
+      "size": 143945086,
+      "name": "assets/data3.win"
+    },
+    {
+      "size": 71845206,
+      "name": "assets/data2.win"
+    },
+    {
+      "size": 20064638,
+      "name": "assets/data1.win"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo_4.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo_3.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo_2.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo_1.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo_0.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo_4.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo_3.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo_2.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo_1.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo_0.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo.so"
+    },
+    {
+      "size": 8648200,
+      "name": "assets/audiogr_1_1.dat"
+    },
+    {
+      "size": 8058286,
+      "name": "assets/vid/tenna_ru.mp4"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo_4.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo_3.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo_2.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo_1.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo_0.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo.so"
+    },
+    {
+      "size": 7444716,
+      "name": "assets/audiogr_3_1.dat"
+    },
+    {
+      "size": 7325422,
+      "name": "assets/data0.win"
+    },
+    {
+      "size": 7048232,
+      "name": "assets/audiogr_2_1.dat"
+    },
+    {
+      "size": 7025372,
+      "name": "assets/audiogr_4_1.dat"
+    },
+    {
+      "size": 5509107,
+      "name": "assets/mus/titan_battle.ogg"
+    },
+    {
+      "size": 4015406,
+      "name": "assets/mus/church_zone3.ogg"
+    },
+    {
+      "size": 3433581,
+      "name": "assets/vid/tennaintrof1_compressed_28.mp4"
+    },
+    {
+      "size": 3349206,
+      "name": "assets/mus/pumpkin_boss.ogg"
+    },
+    {
+      "size": 3241909,
+      "name": "assets/mus/ch4_extra_boss.ogg"
+    },
+    {
+      "size": 2880251,
+      "name": "assets/mus/kingboss.ogg"
+    },
+    {
+      "size": 2824468,
+      "name": "classes.dex"
+    },
+    {
+      "size": 2750649,
+      "name": "assets/mus/town.ogg"
+    },
+    {
+      "size": 2631955,
+      "name": "assets/mus/legend.ogg"
+    },
+    {
+      "size": 2626672,
+      "name": "assets/mus/field_of_hopes.ogg"
+    },
+    {
+      "size": 2568750,
+      "name": "assets/mus/dontforget_ru.ogg"
+    },
+    {
+      "size": 2457357,
+      "name": "assets/mus/joker.ogg"
+    }
+  ]
+}

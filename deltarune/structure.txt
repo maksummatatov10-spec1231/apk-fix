@@ -1,0 +1,88 @@
+apk: deltarune.apk
+size: 582125891
+md5: 1671b583acd2ef51a337bbe088c86738
+entries: 847
+package: org.hndteam.deltarune
+app_name: Deltarune
+version_name: 2.0.4
+version_code: 2000004
+min_sdk: 16
+target_sdk: 34
+permissions: ['android.permission.BLUETOOTH', 'android.permission.INTERNET', 'android.permission.RECORD_AUDIO']
+launchable: org.hndteam.deltarune.RunnerActivity
+manifest_error: AttributeError("'APK' object has no attribute 'activities'")
+assets_count: 369
+assets_total_size: 666693977
+
+== dex ==
+  classes.dex                                 2824468 bytes  classes=2481
+
+== assets top-level ==
+  lang
+  mus
+  vid
+
+== biggest entries ==
+     162161704  assets/data4.win
+     143945086  assets/data3.win
+      71845206  assets/data2.win
+      20064638  assets/data1.win
+       9701520  lib/x86_64/libyoyo_4.so
+       9701520  lib/x86_64/libyoyo_3.so
+       9701520  lib/x86_64/libyoyo_2.so
+       9701520  lib/x86_64/libyoyo_1.so
+       9701520  lib/x86_64/libyoyo_0.so
+       9701520  lib/x86_64/libyoyo.so
+       9415864  lib/arm64-v8a/libyoyo_4.so
+       9415864  lib/arm64-v8a/libyoyo_3.so
+       9415864  lib/arm64-v8a/libyoyo_2.so
+       9415864  lib/arm64-v8a/libyoyo_1.so
+       9415864  lib/arm64-v8a/libyoyo_0.so
+       9415864  lib/arm64-v8a/libyoyo.so
+       8648200  assets/audiogr_1_1.dat
+       8058286  assets/vid/tenna_ru.mp4
+       7974580  lib/armeabi-v7a/libyoyo_4.so
+       7974580  lib/armeabi-v7a/libyoyo_3.so
+       7974580  lib/armeabi-v7a/libyoyo_2.so
+       7974580  lib/armeabi-v7a/libyoyo_1.so
+       7974580  lib/armeabi-v7a/libyoyo_0.so
+       7974580  lib/armeabi-v7a/libyoyo.so
+       7444716  assets/audiogr_3_1.dat
+       7325422  assets/data0.win
+       7048232  assets/audiogr_2_1.dat
+       7025372  assets/audiogr_4_1.dat
+       5509107  assets/mus/titan_battle.ogg
+       4015406  assets/mus/church_zone3.ogg
+       3433581  assets/vid/tennaintrof1_compressed_28.mp4
+       3349206  assets/mus/pumpkin_boss.ogg
+       3241909  assets/mus/ch4_extra_boss.ogg
+       2880251  assets/mus/kingboss.ogg
+       2824468  classes.dex
+       2750649  assets/mus/town.ogg
+       2631955  assets/mus/legend.ogg
+       2626672  assets/mus/field_of_hopes.ogg
+       2568750  assets/mus/dontforget_ru.ogg
+       2457357  assets/mus/joker.ogg
+
+== native libs ==
+  lib/arm64-v8a/libc++_shared.so
+  lib/arm64-v8a/libyoyo.so
+  lib/arm64-v8a/libyoyo_0.so
+  lib/arm64-v8a/libyoyo_1.so
+  lib/arm64-v8a/libyoyo_2.so
+  lib/arm64-v8a/libyoyo_3.so
+  lib/arm64-v8a/libyoyo_4.so
+  lib/armeabi-v7a/libc++_shared.so
+  lib/armeabi-v7a/libyoyo.so
+  lib/armeabi-v7a/libyoyo_0.so
+  lib/armeabi-v7a/libyoyo_1.so
+  lib/armeabi-v7a/libyoyo_2.so
+  lib/armeabi-v7a/libyoyo_3.so
+  lib/armeabi-v7a/libyoyo_4.so
+  lib/x86_64/libc++_shared.so
+  lib/x86_64/libyoyo.so
+  lib/x86_64/libyoyo_0.so
+  lib/x86_64/libyoyo_1.so
+  lib/x86_64/libyoyo_2.so
+  lib/x86_64/libyoyo_3.so
+  lib/x86_64/libyoyo_4.so
