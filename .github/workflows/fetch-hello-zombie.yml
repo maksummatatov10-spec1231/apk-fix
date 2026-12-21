@@ -1,0 +1,67 @@
+name: Fetch Hello Zombie APK
+
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-hello-zombie.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download APK from Google Drive
+        shell: bash
+        env:
+          ID: "1ge8_cAIUXwC6OPrbzGU31ky8SWr-kZR_"
+          OUT: "Hello-Zombie.apk"
+          MD5: "2f4acd63ed8f5d7685d2c91b1eeda60d"
+        run: |
+          set -uo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          try_url() {
+            local url="$1"
+            echo "== trying: ${url}"
+            rm -f "$OUT"
+            curl -fSL --retry 3 --retry-delay 3 --connect-timeout 20 \
+              -A "$UA" -c /tmp/gcookies.txt -b /tmp/gcookies.txt \
+              "$url" -o "$OUT" 2>&1 | tail -n 3 || true
+            if [ -f "$OUT" ]; then
+              local sz magic
+              sz=$(stat -c%s "$OUT" 2>/dev/null || echo 0)
+              magic=$(head -c 2 "$OUT" | od -A n -t x1 | tr -d ' \n')
+              echo "   size=${sz} magic=${magic}"
+              if [ "$magic" = "504b" ] && [ "$sz" -gt 1000000 ]; then
+                return 0
+              fi
+            fi
+            return 1
+          }
+          ok=0
+          try_url "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" && ok=1
+          [ "$ok" = 0 ] && try_url "https://drive.google.com/uc?export=download&id=${ID}&confirm=t" && ok=1
+          [ "$ok" = 0 ] && try_url "https://drive.google.com/uc?export=download&id=${ID}" && ok=1
+          if [ "$ok" = 0 ]; then
+            echo "DOWNLOAD_FAILED"
+            exit 1
+          fi
+          echo "size=$(stat -c%s "$OUT")"
+          echo "${MD5}  ${OUT}" | md5sum -c -
+
+      - name: Commit APK
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f Hello-Zombie.apk
+          git commit -m "Add Hello Zombie APK (original)"
+          git push origin HEAD
