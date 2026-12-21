@@ -1,0 +1,11 @@
+=== Mon Dec 21 23:08:09 UTC 2026 image=system-images;android-31;google_apis;x86_64
+=== binaries
+/opt/android-sdk/platform-tools/adb
+/opt/android-sdk/emulator/emulator
+cmdline-tools
+emulator
+licenses
+platform-tools
+system-images
+=== avdmanager create
+/home/runner/work/_temp/dd7eb3ca-5cd0-490a-8804-3a962700da43.sh: line 10: avdmanager: command not found
