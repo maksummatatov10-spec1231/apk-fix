@@ -5,6 +5,11 @@
       "file": "part_00.bin",
       "size": 31457280,
       "sha": "23265c5594895318da4cdcff179e2a720a4647d5"
+    },
+    {
+      "file": "part_01.bin",
+      "size": 31457280,
+      "sha": "0b5bb0574ae69d2909dafc3bed56304cd6dde3cd"
     }
   ]
 }
