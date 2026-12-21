@@ -1,0 +1,6 @@
+#!/bin/sh
+# apktool wrapper: uses the bundled 2.4.1 jar.
+# Requires a JRE/JDK on PATH (or $JAVA). Install one with tools/setup.sh.
+JAVA_BIN="${JAVA:-java}"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$JAVA_BIN" -jar "$DIR/apktool_2.4.1.jar" "$@"

@@ -1,0 +1,51 @@
+name: Inspect Deltarune APK
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-deltarune.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install analysis tools
+        run: |
+          pip install androguard pyaxmlparser
+
+      - name: Download Deltarune APK
+        shell: bash
+        run: |
+          chmod +x tools/fetch_drive.sh
+          tools/fetch_drive.sh "1HIozByfAAWHF7fWysbJs3FKvfaq2EOZb" deltarune.apk \
+            "1671b583acd2ef51a337bbe088c86738"
+
+      - name: Inspect
+        shell: bash
+        run: |
+          rm -rf deltarune
+          python3 tools/inspect_apk.py --apk deltarune.apk --out deltarune
+
+      - name: Commit report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f deltarune
+          git commit -m "Add Deltarune APK structural report" || true
+          git push origin HEAD

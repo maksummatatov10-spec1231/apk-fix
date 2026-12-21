@@ -29,10 +29,8 @@ jobs:
       - name: Install tools
         run: |
           pip install cryptography
-          mkdir -p tools/bin
-          curl -fSL -o tools/bin/apktool.jar \
-            https://github.com/iBotPeaches/Apktool/releases/download/v2.4.1/apktool_2.4.1.jar
-          ls -l tools/bin
+          chmod +x tools/apktool
+          tools/apktool --version
 
       - name: Mod the game (decode, patch smali, rebuild, sign)
         shell: bash
@@ -40,9 +38,9 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/hz
           mkdir -p /tmp/hz
-          java -jar tools/bin/apktool.jar d -f -r Hello-Zombie.apk -o /tmp/hz/apktool_out
+          tools/apktool d -f -r Hello-Zombie.apk -o /tmp/hz/apktool_out
           python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
-          java -jar tools/bin/apktool.jar b /tmp/hz/mod_out -o /tmp/hz/mod.apk
+          tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys | tee build.log
 
