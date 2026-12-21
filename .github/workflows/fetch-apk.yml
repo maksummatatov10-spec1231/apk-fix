@@ -5,10 +5,13 @@ on:
     paths:
       - ".github/workflows/fetch-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Download APK from Google Drive
         shell: bash
@@ -17,8 +20,6 @@ jobs:
           OUT: "Brain-It-On.apk"
         run: |
           set -uo pipefail
-          EXPECTED_MD5="2357543cbccb50c2099a24e00cc1e9f1"
-          EXPECTED_SIZE="114743965"
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
           try_url() {
@@ -34,7 +35,6 @@ jobs:
               magic=$(head -c 2 "$OUT" | od -A n -t x1 | tr -d ' \n')
               echo "   size=${sz} magic=${magic}"
               if [ "$magic" = "504b" ] && [ "$sz" -gt 1000000 ]; then
-                echo "   -> looks like a ZIP/APK"
                 return 0
               fi
             fi
@@ -46,21 +46,66 @@ jobs:
           [ "$ok" = 0 ] && try_url "https://drive.google.com/uc?export=download&id=${ID}&confirm=t" && ok=1
           [ "$ok" = 0 ] && try_url "https://drive.google.com/uc?export=download&id=${ID}" && ok=1
 
-          echo "== result"
-          ls -l "$OUT" 2>/dev/null || true
-          file "$OUT" 2>/dev/null || true
-          md5sum "$OUT" 2>/dev/null || true
-          echo "expected size: ${EXPECTED_SIZE}"
-          echo "expected md5:  ${EXPECTED_MD5}"
           if [ "$ok" = 0 ]; then
             echo "DOWNLOAD_FAILED"
             exit 1
           fi
+          echo "size=$(stat -c%s "$OUT")"
+          md5sum "$OUT"
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: Brain-It-On.apk
-          if-no-files-found: error
-          retention-days: 5
+      - name: Split into parts and upload git blobs
+        shell: bash
+        env:
+          OUT: "Brain-It-On.apk"
+        run: |
+          set -euo pipefail
+          rm -rf parts && mkdir parts
+          split -b 30m -d --additional-suffix=.bin "$OUT" parts/part_
+          ls -l parts
+          python3 - <<'PY'
+          import base64, json, os, glob, hashlib, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          api = f"https://api.github.com/repos/{repo}"
+
+          def req(method, url, data=None):
+              h = {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              }
+              r = urllib.request.Request(url, data=data, headers=h, method=method)
+              with urllib.request.urlopen(r, timeout=600) as resp:
+                  return json.loads(resp.read().decode())
+
+          apk = os.environ.get("OUT", "Brain-It-On.apk")
+          manifest = {
+              "name": os.path.basename(apk),
+              "size": os.path.getsize(apk),
+              "md5": hashlib.md5(open(apk, "rb").read()).hexdigest(),
+              "parts": [],
+          }
+          for p in sorted(glob.glob("parts/part_*.bin")):
+              data = open(p, "rb").read()
+              b64 = base64.b64encode(data).decode()
+              res = req("POST", f"{api}/git/blobs",
+                        json.dumps({"content": b64, "encoding": "base64"}).encode())
+              sha = res["sha"]
+              manifest["parts"].append({"file": os.path.basename(p), "size": len(data), "sha": sha})
+              print(f"uploaded {p} {len(data)} {sha}", flush=True)
+
+          mb64 = base64.b64encode(json.dumps(manifest, indent=2).encode()).decode()
+          body = {"message": "APK fetch manifest", "content": mb64, "branch": branch}
+          try:
+              existing = req("GET", f"{api}/contents/.apk-fetch/manifest.json?ref={branch}")
+              if isinstance(existing, dict) and "sha" in existing:
+                  body["sha"] = existing["sha"]
+          except Exception as e:
+              print("no existing manifest:", e)
+          res = req("PUT", f"{api}/contents/.apk-fetch/manifest.json",
+                    json.dumps(body).encode())
+          print("manifest commit:", res.get("commit", {}).get("sha"))
+          print(json.dumps(manifest, indent=2))
+          PY
