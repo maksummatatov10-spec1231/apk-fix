@@ -65,8 +65,9 @@ jobs:
         env:
           ANDROID_HOME: /opt/android-sdk
         run: |
+          set +e
           set -u
-          export PATH="/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:$PATH"
+          export PATH="/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/opt/android-sdk/cmdline-tools/latest/bin:$PATH"
           LOG=out/session.log
           {
             echo "=== $(date -u) image=${IMAGE}"
