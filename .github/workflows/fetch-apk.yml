@@ -1,0 +1,73 @@
+name: Fetch APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: Google Drive file ID
+        required: true
+        default: "1a79i8EBXdu44h2afV0FdsKDNxyCTBkNK"
+      out_name:
+        description: Output file name
+        required: true
+        default: "Brain-It-On.apk"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download APK from Google Drive
+        shell: bash
+        env:
+          ID: ${{ github.event.inputs.file_id }}
+          OUT: ${{ github.event.inputs.out_name }}
+        run: |
+          set -uo pipefail
+          EXPECTED_MD5="2357543cbccb50c2099a24e00cc1e9f1"
+          EXPECTED_SIZE="114743965"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+
+          try_url() {
+            local url="$1"
+            echo "== trying: ${url}"
+            rm -f "$OUT"
+            curl -fSL --retry 3 --retry-delay 3 --connect-timeout 20 \
+              -A "$UA" -c /tmp/gcookies.txt -b /tmp/gcookies.txt \
+              "$url" -o "$OUT" 2>&1 | tail -n 3 || true
+            if [ -f "$OUT" ]; then
+              local sz magic
+              sz=$(stat -c%s "$OUT" 2>/dev/null || echo 0)
+              magic=$(head -c 2 "$OUT" | od -A n -t x1 | tr -d ' \n')
+              echo "   size=${sz} magic=${magic}"
+              if [ "$magic" = "504b" ] && [ "$sz" -gt 1000000 ]; then
+                echo "   -> looks like a ZIP/APK"
+                return 0
+              fi
+            fi
+            return 1
+          }
+
+          ok=0
+          try_url "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" && ok=1
+          [ "$ok" = 0 ] && try_url "https://drive.google.com/uc?export=download&id=${ID}&confirm=t" && ok=1
+          [ "$ok" = 0 ] && try_url "https://drive.google.com/uc?export=download&id=${ID}" && ok=1
+
+          echo "== result"
+          ls -l "$OUT" 2>/dev/null || true
+          file "$OUT" 2>/dev/null || true
+          md5sum "$OUT" 2>/dev/null || true
+          echo "expected size: ${EXPECTED_SIZE}"
+          echo "expected md5:  ${EXPECTED_MD5}"
+          if [ "$ok" = 0 ]; then
+            echo "DOWNLOAD_FAILED"
+            exit 1
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: ${{ github.event.inputs.out_name }}
+          if-no-files-found: error
+          retention-days: 5
