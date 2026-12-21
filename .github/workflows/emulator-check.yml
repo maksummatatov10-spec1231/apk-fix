@@ -30,19 +30,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build the mod APK
+      - name: Download published asset
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          pip install cryptography
-          chmod +x tools/apktool
           mkdir -p out
-          tools/apktool d -f -r Hello-Zombie.apk -o /tmp/hz/apktool_out
-          python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
-          tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
-          python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
-            --output out/Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys
+          gh release download v1.5.1-mod-menu -R "${{ github.repository }}" \
+            -p 'Hello-Zombie-mod-menu.apk' -D out
           ls -l out
+          md5sum out/Hello-Zombie-mod-menu.apk
 
       - name: Install Android SDK
         shell: bash
