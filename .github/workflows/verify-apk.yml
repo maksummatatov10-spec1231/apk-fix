@@ -31,22 +31,28 @@ jobs:
           mkdir -p verify
           gh release download v1.5.1-mod-menu -R "${{ github.repository }}" \
             -p 'Hello-Zombie-mod-menu.apk' -D verify
-          md5sum verify/Hello-Zombie-mod-menu.apk
+          ls -l verify
 
-      - name: Verify the published asset
+      - name: Generate verification report
+        shell: bash
+        run: |
+          set -x
+          mkdir -p ci
+          sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk > ci/published-apk-verify.txt 2>&1
+          echo "verify exit=$?" >> ci/published-apk-verify.txt
+          md5sum verify/Hello-Zombie-mod-menu.apk >> ci/published-apk-verify.txt
+          wc -c ci/published-apk-verify.txt
+          head -60 ci/published-apk-verify.txt
+
+      - name: Commit report
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -uo pipefail
-          {
-            echo "# Published asset verification ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-            echo
-            md5sum verify/Hello-Zombie-mod-menu.apk
-            echo
-            sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk 2>&1
-            echo "verify exit=$?"
-          } > verify/report.md
-          cat verify/report.md
-          bash tools/report.sh verify/report.md ci/published-apk-verify.md || true
-          exit 0
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f ci
+          git commit -m "CI: published APK verification report"
+          git push origin HEAD
