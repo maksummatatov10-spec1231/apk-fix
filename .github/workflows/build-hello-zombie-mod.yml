@@ -44,6 +44,12 @@ jobs:
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys | tee build.log
 
+      - name: Verify APK (aapt2 / zipalign / apksigner)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/verify_apk.sh Hello-Zombie-mod-menu.apk | tee -a build.log
+
       - name: Publish release
         shell: bash
         env:

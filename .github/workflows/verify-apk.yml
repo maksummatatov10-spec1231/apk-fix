@@ -31,74 +31,36 @@ jobs:
           mkdir -p verify
           gh release download v1.5.1-mod-menu -R "${{ github.repository }}" \
             -p 'Hello-Zombie-mod-menu.apk' -D verify
-          ls -l verify
           md5sum verify/Hello-Zombie-mod-menu.apk
 
-      - name: Download Android build-tools
+      - name: Verify with the official Android tools
         shell: bash
         run: |
           set -euo pipefail
-          cd verify
-          ok=0
-          for v in r34 r35 r33 r31; do
-            url="https://dl.google.com/android/repository/build-tools_${v}-linux.zip"
-            echo "== ${url}"
-            if curl -fSL --connect-timeout 20 "$url" -o bt.zip; then ok=1; echo "got ${v}"; break; fi
-          done
-          [ "$ok" = 1 ] || { echo "BUILD_TOOLS_DOWNLOAD_FAILED"; exit 1; }
-          unzip -q bt.zip
-          ls -d */
+          sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk | tee verify/checks.txt
 
-      - name: Run aapt2 / zipalign / apksigner checks
-        shell: bash
-        run: |
-          set -euo pipefail
-          APK=verify/Hello-Zombie-mod-menu.apk
-          BT="$(ls -d verify/android-* | head -n1)"
-          echo "build-tools: $BT"
-          "$BT/aapt2" dump badging "$APK" | head -25
-          echo "--- zipalign check (-c -p 4) ---"
-          "$BT/zipalign" -c -p 4 "$APK" && echo "zipalign OK"
-          echo "--- apksigner verify ---"
-          "$BT/apksigner" verify --verbose --print-certs "$APK" && echo "apksigner OK"
-          echo "--- badging summary ---"
-          "$BT/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
-
-      - name: Commit verification report
+      - name: Save verification report
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          APK=verify/Hello-Zombie-mod-menu.apk
-          BT="$(ls -d verify/android-* | head -n1)"
-          mkdir -p verify-out
           {
             echo "# Hello Zombie mod APK — verification ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
             echo
-            echo "asset: Hello-Zombie-mod-menu.apk"
-            echo "size: $(stat -c%s "$APK")"
-            echo "md5:  $(md5sum "$APK" | awk '{print $1}')"
-            echo "sha256: $(sha256sum "$APK" | awk '{print $1}')"
-            echo
-            echo '## aapt2 dump badging'
             echo '```'
-            "$BT/aapt2" dump badging "$APK" | head -25
+            cat verify/checks.txt
             echo '```'
-            echo
-            echo '## zipalign -c -p 4'
-            echo '```'
-            "$BT/zipalign" -c -p 4 "$APK" && echo OK
-            echo '```'
-            echo
-            echo '## apksigner verify --verbose --print-certs'
-            echo '```'
-            "$BT/apksigner" verify --verbose --print-certs "$APK"
-            echo '```'
-          } > verify-out/hello-zombie.md
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add -f verify-out
-          git commit -m "Verify Hello Zombie mod APK (aapt2/zipalign/apksigner)" || true
-          git push origin HEAD
+          } > verify/report.md
+          B64=$(base64 -w0 verify/report.md)
+          BR="${{ github.ref_name }}"
+          SHA=$(gh api "repos/${{ github.repository }}/contents/verify/hello-zombie.md" --jq .sha 2>/dev/null || true)
+          if [ -n "$SHA" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/contents/verify/hello-zombie.md?ref=${BR}" \
+              -f message="Verify Hello Zombie mod APK (aapt2/zipalign/apksigner)" \
+              -f content="$B64" -f sha="$SHA"
+          else
+            gh api -X PUT "repos/${{ github.repository }}/contents/verify/hello-zombie.md?ref=${BR}" \
+              -f message="Verify Hello Zombie mod APK (aapt2/zipalign/apksigner)" \
+              -f content="$B64"
+          fi
