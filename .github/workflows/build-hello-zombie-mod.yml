@@ -77,6 +77,11 @@ jobs:
           SHA1: ${SHA1}
           SHA256: ${SHA256}
           EOF
-          gh release create v1.5.1-mod-menu Hello-Zombie-mod-menu.apk \
-            --title "Hello Zombie v1.5.1 MOD — меню модов" \
-            --notes-file notes.md
+          if gh release view v1.5.1-mod-menu >/dev/null 2>&1; then
+            gh release upload v1.5.1-mod-menu Hello-Zombie-mod-menu.apk --clobber
+            gh release edit v1.5.1-mod-menu --title "Hello Zombie v1.5.1 MOD — меню модов" --notes-file notes.md
+          else
+            gh release create v1.5.1-mod-menu Hello-Zombie-mod-menu.apk \
+              --title "Hello Zombie v1.5.1 MOD — меню модов" \
+              --notes-file notes.md
+          fi

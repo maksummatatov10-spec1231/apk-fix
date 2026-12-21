@@ -931,16 +931,6 @@ patch('smali/com/zyb/loveball/assets/LevelData.smali',
 p = os.path.join(DST, 'smali/com/zyb/loveball/assets/SettingData.smali')
 s = open(p, encoding='utf-8').read()
 s += r'''
-.method public setCoin(I)V
-    .locals 1
-
-    iput p1, p0, Lcom/zyb/loveball/assets/SettingData;->coin:I
-
-    invoke-static {}, Lcom/zyb/loveball/assets/Configuration;->saveData()V
-
-    return-void
-.end method
-
 .method public setAllStars(I)V
     .locals 1
 
@@ -994,6 +984,27 @@ s += r'''
 .end method
 '''
 open(p, 'w', encoding='utf-8').write(s)
+
+# make the existing setCoin() persist the value
+patch('smali/com/zyb/loveball/assets/SettingData.smali',
+'''.method public setCoin(I)V
+    .locals 0
+
+    .line 619
+    iput p1, p0, Lcom/zyb/loveball/assets/SettingData;->coin:I
+
+    return-void
+.end method''',
+'''.method public setCoin(I)V
+    .locals 1
+
+    .line 619
+    iput p1, p0, Lcom/zyb/loveball/assets/SettingData;->coin:I
+
+    invoke-static {}, Lcom/zyb/loveball/assets/Configuration;->saveData()V
+
+    return-void
+.end method''')
 
 # ---------------- patch DoodleAds ----------------
 ADGUARD = '''    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->adsDisabled()Z
