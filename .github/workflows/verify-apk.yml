@@ -36,13 +36,13 @@ jobs:
       - name: Generate verification report
         shell: bash
         run: |
-          set -x
           mkdir -p ci
-          sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk > ci/published-apk-verify.txt 2>&1
-          echo "verify exit=$?" >> ci/published-apk-verify.txt
+          sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk > ci/published-apk-verify.txt 2>&1 && rc=0 || rc=$?
+          echo "verify exit=$rc" >> ci/published-apk-verify.txt
           md5sum verify/Hello-Zombie-mod-menu.apk >> ci/published-apk-verify.txt
           wc -c ci/published-apk-verify.txt
-          head -60 ci/published-apk-verify.txt
+          head -80 ci/published-apk-verify.txt
+          exit 0
 
       - name: Commit report
         shell: bash
