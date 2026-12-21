@@ -40,7 +40,9 @@ jobs:
           rc=0
           {
             echo "### mod asset (published)"
+            ls -l verify/Hello-Zombie-mod-menu.apk
             md5sum verify/Hello-Zombie-mod-menu.apk
+            sha256sum verify/Hello-Zombie-mod-menu.apk
             sh tools/verify_apk.sh verify/Hello-Zombie-mod-menu.apk 2>&1 || rc=1
             echo
             echo "### original Hello-Zombie.apk (reference)"
