@@ -1,0 +1,107 @@
+name: Build Deltarune Mod
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install build tools
+        shell: bash
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install Pillow
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk-headless
+
+      - name: Download Deltarune APK (ch. 1-5)
+        shell: bash
+        run: |
+          TOKEN=$(curl -s -X POST "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t/export?mimeType=application/vnd.android.package-archive" -o /dev/null -w '%{http_code}')
+          if [ "$TOKEN" = "200" ]; then
+            curl -sL "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
+          else
+            curl -s "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t?key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk" > meta.json
+            python3 -c "
+          import json
+          d = json.load(open('meta.json'))
+          print('status:', d.get('error', {}).get('status', 'OK'))
+          for f in d.get('files', []):
+              print(f['id'], f['name'], f['size'])
+          "
+            exit 1
+          fi
+          file deltarune.apk | tee deltarune-info.txt
+          ls -l deltarune.apk
+
+      - name: Decompile and build mod
+        shell: bash
+        run: |
+          set -e
+          java -version 2>&1 | head -1
+          java -jar tools/apktool_2.4.1.jar d -f -r deltarune.apk -o /tmp/dr-apk
+          python3 tools/make_mod_deltarune.py --smali-dir /tmp/dr-apk/smali
+          python3 tools/check_smali.py --smali-dir /tmp/dr-apk/smali --scoped
+          java -jar tools/apktool_2.4.1.jar b /tmp/dr-apk -o /tmp/dr-unsigned.apk
+          python3 tools/build_mod.py --unsigned /tmp/dr-unsigned.apk --output /tmp/Deltarune-mod-menu.apk \
+            --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys
+          python3 tools/patch_manifest.py --apk /tmp/Deltarune-mod-menu.apk \
+            --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys \
+            --service com.zyb.modmenu.ModMenuService \
+            --permission android.permission.SYSTEM_ALERT_WINDOW
+          python3 tools/check_dex_registers.py --apk /tmp/Deltarune-mod-menu.apk
+          ls -l /tmp/Deltarune-mod-menu.apk | tee /tmp/size.txt
+
+      - name: Report to repo
+        shell: bash
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          bash tools/report.sh /tmp/size.txt ci/deltarune-build/size.txt
+          bash tools/report.sh /tmp/deltarune-info.txt ci/deltarune-build/apk-info.txt
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload mod APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deltarune-mod-apk
+          path: /tmp/Deltarune-mod-menu.apk
+          if-no-files-found: error
+
+      - name: Release mod APK
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          rm -f /tmp/Deltarune-mod-menu.apk.idsig
+          gh release create "v1.0-deltarune-mod" --repo "${GITHUB_REPOSITORY}" \
+            --title "Deltarune Mod Menu v1.0 (ch. 1-5)" \
+            --notes "Мод-меню для Deltarune (ch. 1-5). Сохранения редактируются через org.ini4j: HP/GOLD, ручной ввод, клавиатура, drag-кнопка." || true
+          gh release upload "v1.0-deltarune-mod" --repo "${GITHUB_REPOSITORY}" --clobber \
+            /tmp/Deltarune-mod-menu.apk
+
+      - name: Trigger emulator check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          gh workflow run emulator-check.yml --ref "${GITHUB_REF_NAME}" -f apk_path=/tmp/Deltarune-mod-menu.apk || true
