@@ -15,7 +15,7 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f8e24601000 as it is in the protected range from 0x7f8da4600000 to 0x7f8e24800000
+WARNING: cannnot unmap ptr 0x7fc20f801000 as it is in the protected range from 0x7fc18f800000 to 0x7fc20fa00000
 INFO         | Monitoring duration of emulator setup.
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
@@ -25,13 +25,13 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 38884 ms
+INFO         | Boot completed in 33238 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 175
+ERROR        | Failed to find ColorBuffer: 188
 ERROR        | Failed to bind to texture: invalid color buffer.
 
 apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797946739
+время: 1797947173
 
 $ adb install -r -t Hello-Zombie.apk
 Performing Streamed Install
@@ -41,12 +41,12 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 3936)
+процесс жив: true (pid 3859)
 меню найдено: false
 
 ИТОГ: ОК, скриншоты готовы
 apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797946785
+время: 1797947211
 
 $ adb install -r -t out/Hello-Zombie-mod-menu.apk
 Performing Streamed Install
@@ -56,7 +56,7 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 5869)
+процесс жив: true (pid 6392)
 меню найдено: true
 
 ИТОГ: ОК, скриншоты готовы
