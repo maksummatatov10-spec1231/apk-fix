@@ -336,7 +336,7 @@ ACTION_CLICK = (
     '    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->inputVal()Ljava/lang/String;\n\n'
     '    move-result-object v0\n\n'
     '    sput-object v0, Lcom/zyb/modmenu/ModMenu;->inputVal:Ljava/lang/String;\n\n'
-    '    packed-switch p0, :pswitch_data\n\n'
+    '    sparse-switch p0, :pswitch_data\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_hide\n'
     '    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->hideMenu()V\n\n'

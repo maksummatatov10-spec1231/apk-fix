@@ -1,1 +1,1 @@
-build trigger v26 190044
+build trigger v27 190618
