@@ -312,6 +312,9 @@ fn shot(apk: &str, rest: &[String]) {
     report.push_str(&format!("apkmod shot: {} ({} / {})\n", apk, package, activity));
     report.push_str(&format!("время: {}\n", chrono_now()));
 
+    // Подписи мода и оригинала разные: без удаления install вернёт
+    // INSTALL_FAILED_UPDATE_INCOMPATIBLE.
+    let _ = sh(&["uninstall", package.as_str()]);
     let (ok, out) = sh(&["install", "-r", "-t", apk]);
     report.push_str(&format!("\n$ adb install -r -t {}\n{} (exit {})\n", apk, out, ok));
     if !ok {
@@ -332,9 +335,6 @@ fn shot(apk: &str, rest: &[String]) {
     let _ = sh(&["shell", "settings", "put", "secure",
                  "immersive_mode_confirmations", "confirmed"]);
 
-    let bad_markers = ["FATAL EXCEPTION", "VerifyError", "NoSuchMethodError",
-                       "IllegalAccessError", "ClassNotFoundException",
-                       "UnsatisfiedLinkError", "has died"];
     let component = format!("{}/{}", package, activity);
     let mut errors = String::new();
     let mut menu_seen = false;
@@ -344,7 +344,7 @@ fn shot(apk: &str, rest: &[String]) {
         std::thread::sleep(std::time::Duration::from_secs(1));
         let (_ok, pid) = sh(&["shell", "pidof", package.as_str()]);
         let pid = pid.trim().to_string();
-        if pid.is_empty() && sec > 3 {
+        if pid.is_empty() && sec > 8 {
             attempts += 1;
             if attempts > 3 {
                 break;
@@ -357,12 +357,21 @@ fn shot(apk: &str, rest: &[String]) {
         }
         let (_ok, logs) = sh(&["logcat", "-d"]);
         for line in logs.lines() {
-            if bad_markers.iter().any(|m| line.contains(m)) {
-                if !errors.contains(line) {
-                    errors.push_str(line);
-                    errors.push('\n');
-                }
+            // «has died» и прочее ловим только для НАШЕГО процесса:
+            // системный WebViewLoader умирает и так, и это не наша ошибка.
+            let hard = ["VerifyError", "NoSuchMethodError",
+                        "IllegalAccessError", "UnsatisfiedLinkError"];
+            let ctx = ["FATAL EXCEPTION", "ClassNotFoundException", "has died"];
+            let hit = hard.iter().any(|m| line.contains(m))
+                || (ctx.iter().any(|m| line.contains(m)) && line.contains(package.as_str()));
+            if hit && !errors.contains(line) {
+                errors.push_str(line);
+                errors.push('\n');
             }
+        }
+        if logs.contains("FATAL EXCEPTION") && logs.contains(package.as_str())
+            && !errors.contains("FATAL EXCEPTION") {
+            errors.push_str("FATAL EXCEPTION in our process\n");
         }
         if !menu_seen && !menu_marker.is_empty() && logs.contains(menu_marker.as_str()) {
             menu_seen = true;
