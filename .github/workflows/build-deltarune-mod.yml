@@ -38,32 +38,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          set +e
-          set +o pipefail
-          {
-            echo "STEP-START $(date -u)"
-            set -x
-            FILE_ID="1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t"
-            curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
-            ls -l deltarune.apk
-            head -c 64 deltarune.apk | od -c | head -2
-            unzip -l deltarune.apk 2>&1 | head -5
-            if ! unzip -l deltarune.apk 2>/dev/null | grep -q 'assets/ch'; then
-              curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID?alt=media&key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk" -o deltarune.apk
-              ls -l deltarune.apk
-              head -c 64 deltarune.apk | od -c | head -2
-            fi
-            unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win'
-            echo "STEP-END $(date -u)"
-          } > deltarune-info.txt 2>&1
-          cat deltarune-info.txt
-          set +e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt || true
           set -e
-          unzip -l deltarune.apk | grep -qE 'assets/ch[05]\.win'
+          chmod +x tools/fetch_drive.sh
+          tools/fetch_drive.sh "1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t" deltarune.apk
+          md5sum deltarune.apk | tee deltarune-info.txt
+          ls -l deltarune.apk | tee -a deltarune-info.txt
+          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' | tee -a deltarune-info.txt
 
       - name: Validate APK
         shell: bash
