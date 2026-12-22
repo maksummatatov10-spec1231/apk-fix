@@ -71,6 +71,7 @@ jobs:
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out Hello-Zombie-mod-menu-diag.apk aligned.apk
           "$BT/apksigner" verify --verbose Hello-Zombie-mod-menu-diag.apk
+          python3 tools/check_dex_registers.py Hello-Zombie-mod-menu-diag.apk
           "$BT/zipalign" -c -p 4 Hello-Zombie-mod-menu-diag.apk && echo "zipalign OK"
           ls -l Hello-Zombie-mod-menu-diag.apk
           md5sum Hello-Zombie-mod-menu-diag.apk | tee -a build.log

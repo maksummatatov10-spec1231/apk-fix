@@ -72,6 +72,10 @@ jobs:
             --out Hello-Zombie-mod-menu.apk aligned.apk
           echo "=== verify ==="
           "$BT/apksigner" verify --verbose --print-certs Hello-Zombie-mod-menu.apk
+          # Verifier-level gate: the crash we shipped was a register index out
+          # of range, which smali accepts and the device rejects.  Run it on the
+          # compiled dex too, not only on the decoded tree.
+          python3 tools/check_dex_registers.py Hello-Zombie-mod-menu.apk
           "$BT/zipalign" -c -p 4 Hello-Zombie-mod-menu.apk && echo "zipalign OK"
           "$BT/aapt2" dump badging Hello-Zombie-mod-menu.apk | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
           ls -l Hello-Zombie-mod-menu.apk
