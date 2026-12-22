@@ -51,13 +51,16 @@ jobs:
           unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' | tee -a deltarune-info.txt
           true
 
-      - name: Upload download diagnostics
+      - name: Commit download diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deltarune-download-info
-          path: deltarune-info.txt
-          if-no-files-found: ignore
+        shell: bash
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Validate APK
         shell: bash
