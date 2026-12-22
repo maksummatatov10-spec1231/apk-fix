@@ -75,9 +75,9 @@ jobs:
             sleep 20
             adb devices
             echo "=== wait for device"
-            timeout 900 adb wait-for-device
+            timeout 240 adb wait-for-device
             echo "wait-for-device exit=$?"
-            for i in $(seq 1 60); do
+            for i in $(seq 1 45); do
               b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
               if [ "$b" = "1" ]; then echo "BOOT_COMPLETED after $((i*10))s"; break; fi
               sleep 10
@@ -95,7 +95,7 @@ jobs:
               echo "=== [$TAG] launch"
               adb shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher 2>&1
               echo "launch exit=$?"
-              sleep 30
+              sleep 25
               adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | head -5
               adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
               echo "screencap size=$(stat -c%s out/${TAG}.png 2>/dev/null)"
