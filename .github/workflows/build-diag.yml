@@ -43,6 +43,7 @@ jobs:
           python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
           python3 tools/crash_reporter.py --work /tmp/hz/mod_out
           python3 tools/check_smali.py --root /tmp/hz/mod_out --scoped
+          python3 tools/check_smali_access.py --root /tmp/hz/mod_out --scoped
           tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output work.apk --key-dir /tmp/hz/keys | tee build.log

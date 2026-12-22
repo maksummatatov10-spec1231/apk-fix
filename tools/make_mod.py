@@ -37,23 +37,27 @@ MODMENU = r'''.class public Lcom/zyb/modmenu/ModMenu;
 
 
 # static fields
-.field private static adsDisabled:Z
+# public, а не private: внутренние классы ModMenu$1..$4 обращаются к этим
+# полям напрямую. javac сгенерировал бы для этого синтетические методы
+# access$xxx, но у нас smali пишется руками, а Dalvik проверяет доступ строго:
+# private поле из другого класса -> IllegalAccessError на старте.
+.field public static adsDisabled:Z
 
-.field private static freeHints:Z
+.field public static freeHints:Z
 
-.field private static root:Landroid/widget/FrameLayout;
+.field public static root:Landroid/widget/FrameLayout;
 
-.field private static panel:Landroid/widget/LinearLayout;
+.field public static panel:Landroid/widget/LinearLayout;
 
-.field private static reopen:Landroid/widget/TextView;
+.field public static reopen:Landroid/widget/TextView;
 
-.field private static coinText:Landroid/widget/TextView;
+.field public static coinText:Landroid/widget/TextView;
 
-.field private static hintBtn:Landroid/widget/Button;
+.field public static hintBtn:Landroid/widget/Button;
 
-.field private static adsBtn:Landroid/widget/Button;
+.field public static adsBtn:Landroid/widget/Button;
 
-.field private static input:Landroid/widget/EditText;
+.field public static input:Landroid/widget/EditText;
 
 
 # direct methods

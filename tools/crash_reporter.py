@@ -37,7 +37,7 @@ CRASH = r'''.class public Lcom/zyb/modmenu/Crash;
     return-void
 .end method
 
-.method private static showSaved(Landroid/app/Activity;)V
+.method public static showSaved(Landroid/app/Activity;)V
     .locals 5
 
     new-instance v0, Ljava/io/File;
@@ -108,7 +108,7 @@ CRASH = r'''.class public Lcom/zyb/modmenu/Crash;
     return-void
 .end method
 
-.method private static save(Landroid/app/Activity;Ljava/lang/String;)V
+.method public static save(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 3
 
     new-instance v0, Ljava/io/File;

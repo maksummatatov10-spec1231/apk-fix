@@ -43,6 +43,7 @@ jobs:
           # The verifier rejects a class that uses a register it never declared
           # (VerifyError at launch), so gate the build on our own checker.
           python3 tools/check_smali.py --root /tmp/hz/mod_out --scoped
+          python3 tools/check_smali_access.py --root /tmp/hz/mod_out --scoped
           tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output work.apk --key-dir /tmp/hz/keys | tee build.log
