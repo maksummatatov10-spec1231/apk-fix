@@ -58,17 +58,16 @@ jobs:
         shell: bash
         run: |
           set -e
-          mkdir -p ci/deltarune/dex
           python3 - <<'EOF'
           import zipfile
           z = zipfile.ZipFile('deltarune.apk')
-          z.extract('classes.dex', 'ci/deltarune/dex')
+          z.extract('classes.dex', 'out-dex')
           EOF
+          cp out-dex/classes.dex ci-deltarune-classes.dex
           java -jar tools/apktool_2.4.1.jar d -f -r deltarune.apk -o /tmp/dr-out
-          mkdir -p ci/deltarune/smali
-          cp -r /tmp/dr-out/smali/org ci/deltarune/smali/org
-          cp -r /tmp/dr-out/smali/com/yoyogames ci/deltarune/smali/yoyogames 2>/dev/null || true
-          find ci/deltarune/smali -name '*.smali' | wc -l
+          tar czf ci-deltarune-app-smali.tar.gz -C /tmp/dr-out smali/org smali/com/yoyogames 2>/dev/null || \
+            tar czf ci-deltarune-app-smali.tar.gz -C /tmp/dr-out smali/org
+          ls -l ci-deltarune-classes.dex ci-deltarune-app-smali.tar.gz
 
       - name: Report to repo
         if: always()
@@ -84,6 +83,8 @@ jobs:
                    deltarune/gm/save-keys.txt; do
             [ -s "$f" ] && bash tools/report.sh "$f" "ci/deltarune/$(basename "$f")" || true
           done
+          [ -s ci-deltarune-classes.dex ] && bash tools/report.sh ci-deltarune-classes.dex ci/deltarune/classes.dex || true
+          [ -s ci-deltarune-app-smali.tar.gz ] && bash tools/report.sh ci-deltarune-app-smali.tar.gz ci/deltarune/app-smali.tar.gz || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
