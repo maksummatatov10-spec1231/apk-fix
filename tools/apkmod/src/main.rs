@@ -346,6 +346,19 @@ fn shot(apk: &str, rest: &[String]) {
         let pid = pid.trim().to_string();
         if pid.is_empty() && sec > 8 {
             attempts += 1;
+            // СНАЧАЛА вычитываем лог (там может быть FATAL), и только потом
+            // чистим его перед перезапуском — иначе диагностика стирается.
+            let (_ok, logs) = sh(&["logcat", "-d"]);
+            for line in logs.lines() {
+                if line.contains("AndroidRuntime") || line.contains("FATAL")
+                    || line.contains("VerifyError") || line.contains("NoSuchMethod")
+                    || line.contains("modmenu") || line.contains("MODMENU") {
+                    if !errors.contains(line) {
+                        errors.push_str(line);
+                        errors.push('\n');
+                    }
+                }
+            }
             if attempts > 3 {
                 break;
             }
@@ -394,6 +407,10 @@ fn shot(apk: &str, rest: &[String]) {
 
     screencap("final.png");
     let (_ok, pid) = sh(&["shell", "pidof", package.as_str()]);
+    if pid.trim().is_empty() || !menu_marker.is_empty() && !menu_seen {
+        let (_ok, full) = sh(&["logcat", "-d"]);
+        let _ = fs::write(format!("{}/logcat-full.txt", out_dir), &full);
+    }
     let pid = pid.trim().to_string();
     report.push_str(&format!("\nпроцесс жив: {} (pid {})\n", !pid.is_empty(), pid));
     report.push_str(&format!("меню найдено: {}\n", menu_seen));
