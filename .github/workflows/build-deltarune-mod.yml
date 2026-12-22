@@ -48,7 +48,21 @@ jobs:
             ls -l deltarune.apk | tee -a deltarune-info.txt
             head -c 64 deltarune.apk | od -c | head -2 | tee -a deltarune-info.txt
           fi
-          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' | tee -a deltarune-info.txt || exit 1
+          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' | tee -a deltarune-info.txt
+          true
+
+      - name: Upload download diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deltarune-download-info
+          path: deltarune-info.txt
+          if-no-files-found: ignore
+
+      - name: Validate APK
+        shell: bash
+        run: |
+          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' || exit 1
 
       - name: Decompile and build mod
         shell: bash
