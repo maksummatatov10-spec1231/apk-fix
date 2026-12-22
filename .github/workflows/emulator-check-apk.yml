@@ -68,6 +68,7 @@ jobs:
       - name: Create AVD
         shell: bash
         env:
+          ANDROID_HOME: /opt/android-sdk
           ANDROID_SDK_ROOT: /opt/android-sdk
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -75,6 +76,7 @@ jobs:
           set +o pipefail
           {
             set -x
+            export ANDROID_HOME=/opt/android-sdk
             export ANDROID_AVD_HOME="$HOME/.android/avd"
             mkdir -p "$ANDROID_AVD_HOME"
             echo no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
@@ -92,13 +94,14 @@ jobs:
       - name: Boot emulator and test APK
         shell: bash
         env:
-          ANDROID_SDK_ROOT: /opt/android-sdk
+          ANDROID_HOME: /opt/android-sdk
         run: |
           set -uo pipefail
-          export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
+          export PATH="/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/opt/android-sdk/cmdline-tools/latest/bin:$PATH"
+          export ANDROID_HOME=/opt/android-sdk
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"
-          nohup $ANDROID_SDK_ROOT/emulator/emulator -avd test -no-window -no-audio -gpu swiftshader_indirect -accel on > out/emulator.log 2>&1 &
+          nohup /opt/android-sdk/emulator/emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect -port 5554 > out/emulator.log 2>&1 &
           timeout 240 adb wait-for-device
           for i in $(seq 1 80); do
             b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
