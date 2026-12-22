@@ -32,7 +32,7 @@ jobs:
           chmod +x tools/apktool
           tools/apktool --version
 
-      - name: Mod the game (decode, patch smali, rebuild)
+      - name: Mod the game (decode, patch smali, rebuild)  # noqa
         shell: bash
         run: |
           set -euo pipefail
