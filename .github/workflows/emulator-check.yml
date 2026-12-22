@@ -64,6 +64,8 @@ jobs:
           # half-booted state where `adb shell` blocks forever, and an unbounded
           # call would burn the whole job without producing a log.
           A() { timeout 60 adb "$@" 2>&1; }
+          # A 17 MB APK over a software-emulated CPU needs minutes.
+          AI() { timeout 420 adb "$@" 2>&1; }
           LOGIN() { timeout 30 adb logcat -d 2>/dev/null; }
           {
             echo "=== $(date -u) image=${IMAGE}"
@@ -112,12 +114,12 @@ jobs:
               if [ "$TAG" = orig ]; then APK=Hello-Zombie.apk; else APK=out/Hello-Zombie-mod-menu.apk; fi
               echo "=== [$TAG] install $APK"
               A uninstall com.zyb.hello.zombie
-              A install -r -t "$APK"
+              AI install -r -t "$APK"
               echo "install exit=$?"
               echo "=== [$TAG] launch"
               A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
               echo "launch exit=$?"
-              sleep 25
+              sleep 30
               A shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -5
               timeout 60 adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
               echo "screencap size=$(stat -c%s out/${TAG}.png 2>/dev/null)"
@@ -138,7 +140,7 @@ jobs:
           } > "$LOG" 2>&1
           cat "$LOG"
           exit 0
-        timeout-minutes: 40
+        timeout-minutes: 60
 
       - name: Upload results
         if: always()
