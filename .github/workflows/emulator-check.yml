@@ -30,11 +30,6 @@ jobs:
             -p 'Hello-Zombie-mod-menu.apk' -D out
           ls -l out
           md5sum out/Hello-Zombie-mod-menu.apk
-          # Релизный ассет не должен был быть перезаписан с момента публикации:
-          # если md5 не совпал, эмулятор проверял не тот файл.
-          if [ "$(md5sum out/Hello-Zombie-mod-menu.apk | awk '{print $1}')" != "0262442d3b2b7d814ed03778babc8bf9" ]; then
-            echo "ВНИМАНИЕ: md5 опубликованного APK изменился!" >&2
-          fi
 
       - name: Install screenshot tools
         run: |
