@@ -210,7 +210,6 @@ SAVE_COMMON = (
 
 SAVE_DIR = (
     '.method public static saveDir()Ljava/io/File;\n'
-    'saveDir:\n'
     '    .locals 1\n\n'
     '    invoke-static {}, Landroid/os/Environment;->getExternalFilesDirCache()V\n\n'
     '    return-void\n'
@@ -220,14 +219,12 @@ SAVE_DIR = (
 
 SAVE_DIR = (
     '.method public static saveDir()Ljava/io/File;\n'
-    'saveDir:\n'
     '    .locals 1\n\n'
     '    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->appFilesDir()Ljava/io/File;\n\n'
     '    move-result-object v0\n\n'
     '    return-object v0\n'
     '.end method\n\n'
     '.method public static appFilesDir()Ljava/io/File;\n'
-    'appFilesDir:\n'
     '    .locals 2\n\n'
     '    sget-object v0, Lcom/zyb/modmenu/ModMenu;->lastActivity:Landroid/app/Activity;\n\n'
     '    if-nez v0, :cond_gd\n\n'
@@ -245,7 +242,6 @@ SAVE_DIR = (
 
 SAVE_SET = (
     '.method public static saveSet(Ljava/lang/String;Ljava/lang/String;)V\n'
-    'saveSet:\n'
     '    .locals 6\n\n' + SAVE_COMMON +
     '    :try_start_0\n'
     '    new-instance v4, Lorg/ini4j/Ini;\n\n'
@@ -266,7 +262,6 @@ SAVE_SET = (
 
 SAVE_GET = (
     '.method public static saveGet(Ljava/lang/String;)Ljava/lang/String;\n'
-    'saveGet:\n'
     '    .locals 6\n\n' + SAVE_COMMON +
     '    :try_start_0\n'
     '    new-instance v4, Lorg/ini4j/Ini;\n\n'
@@ -293,7 +288,6 @@ SAVE_GET = (
 
 INPUT_VAL = (
     '.method public static inputVal()Ljava/lang/String;\n'
-    'inputVal:\n'
     '    .locals 2\n\n'
     '    sget-object v0, Lcom/zyb/modmenu/ModMenu;->inputField:Landroid/widget/EditText;\n\n'
     '    if-nez v0, :cond_e\n\n'
@@ -312,7 +306,6 @@ INPUT_VAL = (
 
 TOASTS = (
     '.method public static toast(Ljava/lang/String;)V\n'
-    'toast:\n'
     '    .locals 2\n\n'
     '    sget-object v0, Lcom/zyb/modmenu/ModMenu;->lastActivity:Landroid/app/Activity;\n\n'
     '    if-nez v0, :cond_t\n\n'
@@ -325,7 +318,6 @@ TOASTS = (
     '    return-void\n'
     '.end method\n\n'
     '.method public static toast2(Ljava/lang/String;Ljava/lang/String;)V\n'
-    'toast2:\n'
     '    .locals 2\n\n'
     '    new-instance v0, Ljava/lang/StringBuilder;\n\n'
     '    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\n\n'
@@ -340,7 +332,6 @@ TOASTS = (
 
 ACTION_CLICK = (
     '.method public static actionClick(I)V\n'
-    'actionClick:\n'
     '    .locals 6\n\n'
     '    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->inputVal()Ljava/lang/String;\n\n'
     '    move-result-object v0\n\n'
@@ -462,7 +453,6 @@ ACTION_CLICK = (
     '    .end packed-switch\n'
     '.end method\n\n'
     '.method public static toast3(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n'
-    'toast3:\n'
     '    .locals 2\n\n'
     '    new-instance v0, Ljava/lang/StringBuilder;\n\n'
     '    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\n\n'
@@ -480,7 +470,6 @@ ACTION_CLICK = (
 
 ACTION_TOGGLE = (
     '.method public static actionToggle(IZ)V\n'
-    'actionToggle:\n'
     '    .locals 2\n\n'
     '    const/4 v0, 0x1\n\n'
     '    if-ne p0, v0, :cond_s2\n\n'
