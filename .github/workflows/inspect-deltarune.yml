@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/inspect-deltarune.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,7 +23,7 @@ jobs:
 
       - name: Install analysis tools
         run: |
-          pip install androguard pyaxmlparser
+          pip install androguard pyaxmlparser jdk4py
 
       - name: Download Deltarune APK
         shell: bash
@@ -37,13 +38,16 @@ jobs:
           rm -rf deltarune
           python3 tools/inspect_apk.py --apk deltarune.apk --out deltarune
 
-      - name: Decompile app classes
+      - name: Decompile app classes (skip on failure)
         shell: bash
         run: |
+          # androguard 4.x DAD is slow/flaky on some classes; never block the
+          # structural report because of it.
           python3 tools/decompile_classes.py --apk deltarune.apk \
             --prefix org/hndteam/deltarune \
             --prefix com/yoyogames/runner/RunnerActivity \
-            --out deltarune/java
+            --out deltarune/java || echo "DECOMPILE_FAILED (non-fatal)"
+
 
       - name: Commit report
         shell: bash
