@@ -225,6 +225,7 @@ fn chrono_now() -> String {
 }
 
 fn build(input: &str, dex_path: &str, output: &str) {
+    let t0 = Instant::now();
 
     let dex = fs::read(dex_path).unwrap_or_else(|e| die(&format!("read {}: {}", dex_path, e)));
     println!("apkmod: mod dex {} bytes", dex.len());
