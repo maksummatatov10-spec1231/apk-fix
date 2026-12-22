@@ -1,6 +1,9 @@
 name: Emulator check (any APK)
 
 on:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ['ci/emulator-apk.trigger']
   workflow_dispatch:
     inputs:
       release:
