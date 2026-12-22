@@ -3,3 +3,7 @@
 .keys/
 decomp/*.log
 decomp/*.py
+
+# Python bytecode
+__pycache__/
+*.pyc

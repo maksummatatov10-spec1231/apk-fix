@@ -6,6 +6,8 @@ on:
       - ".github/workflows/check-refs.yml"
       - "tools/check_android_refs.py"
       - "tools/make_mod.py"
+      - "tools/modmenu/**"
+      - "tools/patch_manifest.py"
       - "tools/crash_reporter.py"
   workflow_dispatch:
 
@@ -71,6 +73,11 @@ jobs:
             tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
             python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
               --output out/Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys >/dev/null
+            python3 tools/patch_manifest.py \
+              --input out/Hello-Zombie-mod-menu.apk --output out/work2.apk \
+              --permission android.permission.SYSTEM_ALERT_WINDOW \
+              --service com.zyb.modmenu.ModMenuService
+            mv out/work2.apk out/Hello-Zombie-mod-menu.apk
           fi
           ls -l out/
           AJ=/opt/android-sdk/platforms/android-31/android.jar

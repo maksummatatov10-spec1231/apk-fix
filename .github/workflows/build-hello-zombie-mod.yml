@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/workflows/build-hello-zombie-mod.yml"
       - "tools/make_mod.py"
+      - "tools/modmenu/**"
+      - "tools/patch_manifest.py"
       - "tools/crash_reporter.py"
       - "Hello-Zombie.apk"
   workflow_dispatch:
@@ -51,6 +53,13 @@ jobs:
           tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output work.apk --key-dir /tmp/hz/keys | tee build.log
+          # The floating menu is a real WindowManager overlay (as in the Brain
+          # It On mod), so the manifest needs SYSTEM_ALERT_WINDOW and the
+          # ModMenuService declaration.
+          python3 tools/patch_manifest.py --input work.apk --output work2.apk \
+            --permission android.permission.SYSTEM_ALERT_WINDOW \
+            --service com.zyb.modmenu.ModMenuService
+          mv work2.apk work.apk
 
       - name: Align and sign with the official Android tools
         shell: bash
@@ -83,6 +92,16 @@ jobs:
           python3 tools/check_dex_registers.py Hello-Zombie-mod-menu.apk
           "$BT/zipalign" -c -p 4 Hello-Zombie-mod-menu.apk && echo "zipalign OK"
           "$BT/aapt2" dump badging Hello-Zombie-mod-menu.apk | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
+          # Gate: the overlay only works if the permission and the service are
+          # really in the binary manifest.
+          python3 - <<'PY'
+          import zipfile
+          from androguard.core.axml import AXMLPrinter
+          xml = AXMLPrinter(zipfile.ZipFile("Hello-Zombie-mod-menu.apk").read("AndroidManifest.xml")).get_xml().decode("utf-8", "replace")
+          assert "android.permission.SYSTEM_ALERT_WINDOW" in xml, "SYSTEM_ALERT_WINDOW missing"
+          assert "com.zyb.modmenu.ModMenuService" in xml, "ModMenuService missing"
+          print("manifest OK: overlay permission + ModMenuService present")
+          PY
           ls -l Hello-Zombie-mod-menu.apk
           md5sum Hello-Zombie-mod-menu.apk | tee -a build.log
 
@@ -103,7 +122,11 @@ jobs:
           выровнены по странице, как в оригинале) — устанавливается на Android 12.
 
           Что добавлено:
-          - плавающее мод-меню (заголовок панели перетаскивается), кнопка «МОД» возвращает панель;
+          - плавающее мод-меню поверх игры (настоящий оверлей WindowManager,
+            как в моде Brain It On): заголовок панели перетаскивается, кнопка
+            «МОД» возвращает панель;
+          - при первом запуске Android спросит разрешение «Отображать поверх
+            других приложений» — разрешите, меню появится само;
           - «+10000» — прибавить 10000 монет;
           - «Макс. монеты» — 9 999 999 монет;
           - поле + «Установить монеты» — произвольное число монет;

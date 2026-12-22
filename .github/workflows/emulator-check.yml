@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - ".github/workflows/emulator-check.yml"
+      - ".github/workflows/build-hello-zombie-mod.yml"
+      - "tools/make_mod.py"
+      - "tools/modmenu/**"
+      - "tools/patch_manifest.py"
   workflow_dispatch:
 
 permissions:
@@ -116,6 +120,13 @@ jobs:
               A uninstall com.zyb.hello.zombie
               AI install -r -t "$APK"
               echo "install exit=$?"
+              if [ "$TAG" = mod ]; then
+                # Оверлей — это appop, а не runtime-разрешение: без него
+                # canDrawOverlays() вернёт false и меню не появится.
+                A shell appops set com.zyb.hello.zombie SYSTEM_ALERT_WINDOW allow
+                A shell pm grant com.zyb.hello.zombie android.permission.SYSTEM_ALERT_WINDOW
+                A shell appops get com.zyb.hello.zombie SYSTEM_ALERT_WINDOW
+              fi
               echo "=== [$TAG] launch"
               # Под TCG процесс Google Play services иногда умирает и утягивает за
               # собой наше приложение (его провайдеры вмержены в манифест). Поэтому
@@ -145,6 +156,8 @@ jobs:
               A shell pidof com.zyb.hello.zombie
               echo "=== [$TAG] window focus"
               A shell dumpsys window windows | grep -iE "mCurrentFocus|mFocusedApp" | head -6
+              echo "=== [$TAG] overlay window (mod menu)"
+              A shell dumpsys window windows | grep -iE "Window #|mOwnerUid|zyb.hello.zombie" | grep -B2 -A2 -i "zyb.hello.zombie" | head -30
               echo "=== [$TAG] activity stack"
               A shell dumpsys activity activities | grep -iE "ResumedActivity|topResumedActivity" | head -6
               echo "=== [$TAG] view hierarchy of the top activity"
