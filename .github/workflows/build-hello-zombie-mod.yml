@@ -128,3 +128,13 @@ jobs:
               --title "Hello Zombie v1.5.1 MOD — меню модов" \
               --notes-file notes.md
           fi
+          # Держим копию в репозитории: так файл можно забрать локально
+          # (release-assets.githubusercontent.com из песочницы недоступен) и
+          # загрузить пользователю в Google Drive.
+          cp Hello-Zombie-mod-menu.apk ci/Hello-Zombie-mod-menu.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f ci/Hello-Zombie-mod-menu.apk
+          git commit -m "CI report: built mod APK ${SHA256}" || true
+          git push origin HEAD || true
