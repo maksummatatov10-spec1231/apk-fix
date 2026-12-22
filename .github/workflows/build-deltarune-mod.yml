@@ -35,11 +35,20 @@ jobs:
       - name: Download Deltarune APK (ch. 1-5)
         shell: bash
         run: |
+          set -x
           FILE_ID="1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t"
-          curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
-          file deltarune.apk | tee deltarune-info.txt
-          ls -l deltarune.apk
-          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' || exit 1
+          {
+            curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
+            ls -l deltarune.apk
+            head -c 64 deltarune.apk | od -c | head -2
+            unzip -l deltarune.apk 2>&1 | head -5
+          } | tee deltarune-info.txt
+          if ! unzip -l deltarune.apk 2>/dev/null | grep -q 'assets/ch'; then
+            curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID?alt=media&key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk" -o deltarune.apk
+            ls -l deltarune.apk | tee -a deltarune-info.txt
+            head -c 64 deltarune.apk | od -c | head -2 | tee -a deltarune-info.txt
+          fi
+          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' | tee -a deltarune-info.txt || exit 1
 
       - name: Decompile and build mod
         shell: bash
