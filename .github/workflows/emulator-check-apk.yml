@@ -69,11 +69,25 @@ jobs:
         shell: bash
         env:
           ANDROID_SDK_ROOT: /opt/android-sdk
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          echo no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
-            -n test -k "${IMAGE}" -d pixel_4 --force
-          ls -l ~/.android/avd/
+          set +e
+          set +o pipefail
+          {
+            set -x
+            /opt/android-sdk/cmdline-tools/latest/bin/avdmanager list device | head -20
+            echo no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
+              -n test -k "${IMAGE}" --force
+            echo "create exit: $?"
+            ls -l ~/.android/avd/ 2>/dev/null
+          } > /tmp/avd-log.txt 2>&1
+          STATUS=$?
+          cat /tmp/avd-log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/report.sh /tmp/avd-log.txt ci/emulator-apk-avd.log || true
+          [ -d ~/.android/avd/test.avd ]
 
       - name: Boot emulator and test APK
         shell: bash

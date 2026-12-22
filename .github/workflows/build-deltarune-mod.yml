@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           python3 -m pip install --upgrade pip
-          pip install Pillow cryptography
+          pip install Pillow cryptography androguard
           sudo apt-get update
           sudo apt-get install -y openjdk-17-jdk-headless
 
@@ -106,6 +106,55 @@ jobs:
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           bash tools/report.sh /tmp/build-log.txt ci/deltarune-build/build-log.txt || true
           [ -s /tmp/Deltarune-mod-menu.apk ]
+
+      - name: Sign and verify APK
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          set +o pipefail
+          {
+            set -e
+            CACHE=/tmp/android-build-tools
+            BT=""
+            if [ -d "$CACHE" ]; then
+              BT=$(find "$CACHE" -maxdepth 1 -mindepth 1 -type d -name 'android*' | head -n1)
+            fi
+            if [ -z "$BT" ] || [ ! -x "$BT/apksigner" ]; then
+              TMP=$(mktemp -d)
+              for v in r34 r35 r33 r31 r30; do
+                echo "== build-tools $v"
+                curl -fSL --connect-timeout 20 \
+                  "https://dl.google.com/android/repository/build-tools_${v}-linux.zip" \
+                  -o "$TMP/bt.zip" && break
+              done
+              unzip -q "$TMP/bt.zip" -d "$TMP"
+              mkdir -p "$CACHE"
+              cp -R "$TMP"/android-* "$CACHE"/ 2>/dev/null || mv "$TMP"/android-* "$CACHE"/
+              BT=$(find "$CACHE" -maxdepth 1 -mindepth 1 -type d -name 'android*' | head -n1)
+              rm -rf "$TMP"
+            fi
+            echo "build-tools: $BT"
+            ls -l ci/keys/modmenu.ks
+            "$BT/zipalign" -f -p 4 /tmp/Deltarune-mod-menu.apk /tmp/aligned.apk
+            mv /tmp/aligned.apk /tmp/Deltarune-mod-menu.apk
+            "$BT/apksigner" sign \
+              --ks ci/keys/modmenu.ks --ks-pass pass:modmenu123 --key-pass pass:modmenu123 \
+              --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+              /tmp/Deltarune-mod-menu.apk
+            echo "sign exit: $?"
+            bash tools/verify_apk.sh /tmp/Deltarune-mod-menu.apk "$BT"
+            echo "verify exit: $?"
+            ls -l /tmp/Deltarune-mod-menu.apk
+          } > /tmp/sign-log.txt 2>&1
+          STATUS=$?
+          tail -30 /tmp/sign-log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/report.sh /tmp/sign-log.txt ci/deltarune-build/sign-log.txt || true
+          exit $STATUS
 
       - name: Report to repo
         shell: bash
