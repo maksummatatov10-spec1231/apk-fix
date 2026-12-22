@@ -35,7 +35,8 @@ jobs:
       - name: Download Deltarune APK (ch. 1-5)
         shell: bash
         run: |
-          curl -sL "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t?alt=media&key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk" -o deltarune.apk
+          FILE_ID="1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t"
+          curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
           file deltarune.apk | tee deltarune-info.txt
           ls -l deltarune.apk
           unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' || exit 1
