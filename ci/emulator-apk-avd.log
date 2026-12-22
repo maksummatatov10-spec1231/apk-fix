@@ -1,29 +1,267 @@
-+ /opt/android-sdk/cmdline-tools/latest/bin/avdmanager list device
-+ head -20
-Available devices definitions:
-id: 0 or "automotive_1024p_landscape"
-    Name: Automotive (1024p landscape)
-    OEM : Google
-    Tag : android-automotive-playstore
----------
-id: 1 or "Galaxy Nexus"
-    Name: Galaxy Nexus
-    OEM : Google
----------
-id: 2 or "desktop_large"
-    Name: Large Desktop
-    OEM : Google
-    Tag : android-desktop
----------
-id: 3 or "desktop_medium"
-    Name: Medium Desktop
-    OEM : Google
-    Tag : android-desktop
----------
-+ echo no
++ yes no
 + /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd -n test -k 'system-images;android-31;google_apis;x86_64' --force
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
 Auto-selecting single ABI x86_64
-Do you wish to create a custom hardware profile? [no] + echo 'create exit: 0'
-create exit: 0
-+ ls -l /home/runner/.android/avd/
+Do you wish to create a custom hardware profile? [no] Error: no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no
+no is not a valid reply
+null
+yes: standard output: Broken pipe
++ echo 'create exit: 1'
+create exit: 1
++ find /home/runner /opt/android-sdk -maxdepth 6 -name test.ini
++ find /home/runner /opt/android-sdk -maxdepth 7 -name test.avd -type d
++ ls -la /home/runner/.android/avd/
