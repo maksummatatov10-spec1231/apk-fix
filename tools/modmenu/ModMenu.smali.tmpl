@@ -49,6 +49,28 @@
     return-void
 .end method
 
+.method public static detach()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->wm:Landroid/view/WindowManager;
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->root:Landroid/widget/FrameLayout;
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->bubble:Landroid/widget/TextView;
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->panel:Landroid/widget/LinearLayout;
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->coinText:Landroid/widget/TextView;
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->swHint:Landroid/widget/Switch;
+
+    sput-object v0, Lcom/zyb/modmenu/ModMenu;->swAds:Landroid/widget/Switch;
+
+    return-void
+.end method
+
 .method public static start(Landroid/app/Activity;)V
     .locals 2
 

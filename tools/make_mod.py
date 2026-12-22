@@ -368,3 +368,12 @@ patch('smali/com/doodlemobile/helper/DoodleAds.smali',
     .line 351''')
 
 print('OK: smali generated at', DST)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_modmenu_fields
+_probs = check_modmenu_fields.verify(os.path.join(DST, 'smali/com/zyb/modmenu'))
+for _p in _probs:
+    print('FAIL', _p)
+if _probs:
+    raise SystemExit('check_modmenu_fields: %d problem(s)' % len(_probs))
+print('modmenu field/method declarations ok')

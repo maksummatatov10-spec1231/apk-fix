@@ -5,10 +5,12 @@ on:
     paths:
       - ".github/workflows/check-refs.yml"
       - "tools/check_android_refs.py"
+      - "tools/check_modmenu_fields.py"
       - "tools/make_mod.py"
       - "tools/modmenu/**"
       - "tools/patch_manifest.py"
       - "tools/crash_reporter.py"
+      - "ci/check-refs.trigger"
   workflow_dispatch:
 
 permissions:

@@ -14,7 +14,11 @@ Uses the v2 UI kit in tools/modmenu:
 import argparse
 import re
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_modmenu_fields
 
 TEMPLATE_DIR = Path('tools/modmenu')
 M_L2D = 'Lcom/zyb/modmenu/ModMenu;->dp2dp(F)F'
@@ -339,7 +343,7 @@ ACTION_CLICK = (
     '    sparse-switch p0, :pswitch_data\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_hide\n'
-    '    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->hideMenu()V\n\n'
+    '    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->hide()V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_kv\n'
     '    sget-object v0, Lcom/zyb/modmenu/ModMenu;->inputVal:Ljava/lang/String;\n\n'
@@ -709,13 +713,15 @@ def main():
         raise SystemExit('EditText focus anchor not found')
     # extra fields
     fields = (
-        '    .field public static inputField:Landroid/widget/EditText;\n\n'
-        '    .field public static inputVal:Ljava/lang/String;\n\n'
-        '    .field public static godMode:Z\n\n'
-        '    .field private maxStats:Z\n\n\n'
+        '.field public static inputField:Landroid/widget/EditText;\n\n'
+        '.field public static inputVal:Ljava/lang/String;\n\n'
+        '.field public static godMode:Z\n\n'
+        '.field public static maxStats:Z\n\n'
     )
-    text = text.replace('    .field private toggleView:Landroid/view/View;\n',
-                        '    .field private toggleView:Landroid/view/View;\n\n' + fields)
+    anchor2 = '.field public static wm:Landroid/view/WindowManager;\n'
+    if anchor2 not in text:
+        raise SystemExit('field anchor not found')
+    text = text.replace(anchor2, anchor2 + '\n' + fields, 1)
     # extra methods before the final "  # static fields" of <clinit>... append at end
     extra = SAVE_DIR + SAVE_SET + SAVE_GET + INPUT_VAL + TOASTS + ACTION_CLICK + ACTION_TOGGLE
     text = text.rstrip() + '\n\n' + extra
@@ -735,6 +741,13 @@ def main():
             print(' ', p)
         raise SystemExit(1)
     print('all invocations and registers ok')
+    probs = check_modmenu_fields.verify(package_dir)
+    if probs:
+        print('FIELD/METHOD PROBLEMS:')
+        for p in probs:
+            print(' ', p)
+        raise SystemExit(1)
+    print('modmenu field/method declarations ok')
 
 
 if __name__ == '__main__':

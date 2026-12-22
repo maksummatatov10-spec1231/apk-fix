@@ -75,20 +75,19 @@ jobs:
           set +o pipefail
           {
             set -x
-            yes no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
-              -n test -k "${IMAGE}" --force
+            export ANDROID_AVD_HOME="$HOME/.android/avd"
+            mkdir -p "$ANDROID_AVD_HOME"
+            echo no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
+              -n test -k "${IMAGE}" --device pixel_5 --force
             echo "create exit: $?"
-            find /home/runner /opt/android-sdk -maxdepth 6 -name "test.ini" 2>/dev/null
-            find /home/runner /opt/android-sdk -maxdepth 7 -name "test.avd" -type d 2>/dev/null
-            ls -la /home/runner/.android/avd/ 2>/dev/null
+            ls -la "$ANDROID_AVD_HOME"
           } > /tmp/avd-log.txt 2>&1
           cat /tmp/avd-log.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           bash tools/report.sh /tmp/avd-log.txt ci/emulator-apk-avd.log || true
-          INI=$(grep -m1 "test.ini$" /tmp/avd-log.txt)
-          [ -n "$INI" ]
+          [ -f "$HOME/.android/avd/test.ini" ]
 
       - name: Boot emulator and test APK
         shell: bash
@@ -97,8 +96,7 @@ jobs:
         run: |
           set -uo pipefail
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
-          INI=$(find /home/runner /opt/android-sdk -maxdepth 6 -name "test.ini" 2>/dev/null | head -n1)
-          export ANDROID_AVD_HOME="$(dirname "$INI")"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"
           nohup $ANDROID_SDK_ROOT/emulator/emulator -avd test -no-window -no-audio -gpu swiftshader_indirect -accel on > out/emulator.log 2>&1 &
           timeout 240 adb wait-for-device
@@ -125,7 +123,12 @@ jobs:
           adb shell dumpsys activity activities | grep -iE "ResumedActivity" | head -3
           echo "=== logcat crash check"
           adb logcat -d | grep -iE "FATAL|AndroidRuntime|VerifyError" | head -20
-          exit 0
+          CRASH=$(adb logcat -d | grep -cE "FATAL EXCEPTION|VerifyError|NoSuchFieldError|NoSuchMethodError" || true)
+          if [ "${CRASH:-0}" -gt 0 ]; then
+            echo "ИТОГ: ПРОВАЛ (crash in logcat)"
+            exit 1
+          fi
+          echo "ИТОГ: OK"
         timeout-minutes: 35
 
       - name: Publish frames
