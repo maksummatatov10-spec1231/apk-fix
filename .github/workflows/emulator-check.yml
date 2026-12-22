@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  IMAGE: "system-images;android-31;default;x86_64"
+  IMAGE: "system-images;android-31;google_apis;x86_64"
 
 jobs:
   boot:
@@ -117,19 +117,24 @@ jobs:
               AI install -r -t "$APK"
               echo "install exit=$?"
               echo "=== [$TAG] launch"
-              A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
-              echo "launch exit=$?"
-              # Ждём появления нашего логa, а не фиксированную паузу: под TCG всё
-              # медленно, и кадр нужно снять именно когда меню уже построено.
+              # Под TCG процесс Google Play services иногда умирает и утягивает за
+              # собой наше приложение (его провайдеры вмержены в манифест). Поэтому
+              # запускаем циклом и ждём наш лог, а не фиксированную паузу.
               A logcat -c
               ATTACHED=0
-              for i in $(seq 1 30); do
-                if LOGIN | grep -q "MODMENU: view attached"; then
-                  echo "menu attached after $((i*5))s"
-                  ATTACHED=1
-                  break
-                fi
-                sleep 5
+              for attempt in 1 2 3; do
+                A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
+                echo "launch attempt $attempt exit=$?"
+                for i in $(seq 1 24); do
+                  if LOGIN | grep -q "MODMENU: view attached"; then
+                    echo "menu attached after $((i*5))s"
+                    ATTACHED=1
+                    break
+                  fi
+                  sleep 5
+                done
+                if [ "$ATTACHED" = 1 ]; then break; fi
+                echo "attempt $attempt: attached=$ATTACHED pid=$(A shell pidof com.zyb.hello.zombie)"
               done
               echo "attached=$ATTACHED"
               timeout 90 adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
