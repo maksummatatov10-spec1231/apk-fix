@@ -36,7 +36,6 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
@@ -63,17 +62,6 @@ jobs:
           bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt || true
           set -e
           unzip -l deltarune.apk | grep -qE 'assets/ch[05]\.win'
-
-      - name: Commit download diagnostics
-        if: always()
-        shell: bash
-        run: |
-          set +e
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt
-          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Validate APK
         shell: bash
