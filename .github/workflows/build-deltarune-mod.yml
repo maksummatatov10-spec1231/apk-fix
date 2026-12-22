@@ -68,7 +68,7 @@ jobs:
           {
             python3 tools/make_mod_deltarune.py --smali-dir /tmp/dr-apk/smali
             echo "make_mod exit: $?"
-            python3 tools/check_smali.py --smali-dir /tmp/dr-apk/smali --scoped
+            python3 tools/check_smali.py --root /tmp/dr-apk/smali --scoped
             echo "check_smali exit: $?"
           } > /tmp/patch-log.txt 2>&1
           STATUS=$?

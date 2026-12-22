@@ -128,7 +128,8 @@ def read_template(name):
 def patch_runner_activity(smali_dir: Path):
     target_path = None
     for smali in smali_dir.rglob('*.smali'):
-        if 'Lorg/hndteam/deltarune/RunnerActivity;' in smali.read_text():
+        head = smali.read_text()
+        if re.search(r'^\.class[^\n]* Lorg/hndteam/deltarune/RunnerActivity;', head, re.M):
             target_path = smali
             break
     if target_path is None:
