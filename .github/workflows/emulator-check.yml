@@ -31,6 +31,10 @@ jobs:
           ls -l out
           md5sum out/Hello-Zombie-mod-menu.apk
 
+      - name: Install screenshot tools
+        run: |
+          pip install pillow rapidocr-onnxruntime
+
       - name: Install Android SDK
         shell: bash
         run: |
