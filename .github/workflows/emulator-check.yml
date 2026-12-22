@@ -30,6 +30,11 @@ jobs:
             -p 'Hello-Zombie-mod-menu.apk' -D out
           ls -l out
           md5sum out/Hello-Zombie-mod-menu.apk
+          # Релизный ассет не должен был быть перезаписан с момента публикации:
+          # если md5 не совпал, эмулятор проверял не тот файл.
+          if [ "$(md5sum out/Hello-Zombie-mod-menu.apk | awk '{print $1}')" != "0262442d3b2b7d814ed03778babc8bf9" ]; then
+            echo "ВНИМАНИЕ: md5 опубликованного APK изменился!" >&2
+          fi
 
       - name: Install screenshot tools
         run: |
@@ -133,6 +138,20 @@ jobs:
               A shell ls -l /sdcard/Android/data/com.zyb.hello.zombie/files/crash/
               A shell cat /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt | head -40
               echo "=== [$TAG] screenshot analysis"
+              cp "out/${TAG}.png" "out/${TAG}.png.raw"
+              python3 - <<'PY2'
+              # screencap иногда отдаёт кадр с лишним байтом 0x0A в конце,
+              # PIL такой PNG не открывает. Обрезаем по IEND.
+              import sys
+              src = sys.argv[1]
+              dst = sys.argv[2]
+              data = open(src, "rb").read()
+              end = data.rfind(b"IEND")
+              if end >= 0 and end + 8 < len(data):
+                  data = data[:end + 8]
+                  open(dst, "wb").write(data)
+                  print("trimmed screencap to %d bytes" % len(data))
+              PY2 "out/${TAG}.png" "out/${TAG}.png" || true
               python3 tools/analyze_screen.py "out/${TAG}.png" || true
               # Ещё один кадр через минуту: игра могла быть ещё в заставке.
               sleep 45
