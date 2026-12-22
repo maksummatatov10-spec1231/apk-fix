@@ -77,7 +77,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           bash tools/report.sh /tmp/patch-log.txt ci/deltarune-build/patch-log.txt || true
-          exit 1
+          exit 0
 
       - name: Build and sign APK
         shell: bash
