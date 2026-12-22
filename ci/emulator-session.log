@@ -1,4 +1,6 @@
 === emulator.log tail
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
 INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
 INFO         |   androidboot.qemu.gltransport.name=pipe
 INFO         |   androidboot.qemu.hwcodec.avcdec=2
@@ -13,25 +15,23 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f05e5001000 as it is in the protected range from 0x7f0565000000 to 0x7f05e5200000
+WARNING: cannnot unmap ptr 0x7f342b201000 as it is in the protected range from 0x7f33ab200000 to 0x7f342b400000
 INFO         | Monitoring duration of emulator setup.
-INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
 INFO         | setDisplayActiveConfig: id:0, 1080x2340
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 34705 ms
+INFO         | Boot completed in 38580 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 113
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 196
+ERROR        | Failed to find ColorBuffer: 153
 ERROR        | Failed to bind to texture: invalid color buffer.
 
 apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797954921
+время: 1797955235
 
 $ adb install -r -t Hello-Zombie.apk
 Performing Streamed Install
@@ -41,12 +41,16 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 3863)
+перезапуск #2: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+
+
+процесс жив: true (pid 3802)
 меню найдено: false
 
 ИТОГ: ОК, скриншоты готовы
 apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797954958
+время: 1797955277
 
 $ adb install -r -t out/Hello-Zombie-mod-menu.apk
 Performing Streamed Install
@@ -56,7 +60,16 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 5924)
-меню найдено: true
+перезапуск #2: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
-ИТОГ: ОК, скриншоты готовы
+
+перезапуск #3: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+
+
+процесс жив: false (pid )
+меню найдено: false
+
+=== НАЙДЕНЫ ОШИБКИ (crash.txt) ===
+12-22 16:01:38.046   524  1199 I ActivityManager: Process com.zyb.hello.zombie (pid 5427) has died: cch CRE 
+
+ИТОГ: ПРОВАЛ
