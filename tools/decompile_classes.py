@@ -9,6 +9,7 @@ Writes one .java per class under --out, named <pkg>_<Class>.java.
 import argparse
 import logging
 import os
+import sys
 import zipfile
 
 logging.disable(logging.CRITICAL)
@@ -30,6 +31,7 @@ def main():
     except ImportError:  # androguard < 4
         from androguard.analysis.analysis import Analysis
 
+    sys.setrecursionlimit(20000)
     zf = zipfile.ZipFile(a.apk)
     dex_names = sorted(n for n in zf.namelist() if n.endswith(".dex"))
     total = 0
@@ -45,8 +47,14 @@ def main():
                 continue
             try:
                 src = dc.get_source_class(cls)
+            except RecursionError:
+                # androguard DAD recurses through the call graph; huge runner
+                # classes can blow the interpreter stack.  Must come before
+                # `except Exception`, which would swallow it.
+                print("FAILED", bare, "RecursionError", flush=True)
+                continue
             except Exception as e:
-                print("FAILED", bare, repr(e))
+                print("FAILED", bare, repr(e), flush=True)
                 continue
             if src is None:
                 continue
