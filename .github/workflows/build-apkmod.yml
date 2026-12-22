@@ -1,0 +1,149 @@
+name: Build Hello Zombie mod with apkmod (Rust)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-apkmod.yml"
+      - "tools/apkmod/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+
+      - name: Build apkmod
+        run: |
+          cargo build --release --manifest-path tools/apkmod/Cargo.toml
+          ls -l tools/apkmod/target/release/apkmod
+          tools/apkmod/target/release/apkmod 2>&1 | head -2 || true
+
+      - name: Install tools
+        run: |
+          pip install cryptography androguard
+          chmod +x tools/apktool
+          tools/apktool --version
+
+      - name: Produce the mod DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/hz
+          mkdir -p /tmp/hz
+          tools/apktool d -f -r Hello-Zombie.apk -o /tmp/hz/apktool_out
+          python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
+          python3 tools/check_smali.py --root /tmp/hz/mod_out --scoped
+          tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile('/tmp/hz/mod.apk')
+          open('/tmp/hz/mod-classes.dex','wb').write(z.read('classes.dex'))
+          print('mod classes.dex', len(z.read('classes.dex')), 'bytes')
+          PY
+
+      - name: Assemble with apkmod
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKMOD=tools/apkmod/target/release/apkmod
+          "$APKMOD" Hello-Zombie.apk /tmp/hz/mod-classes.dex rust.apk
+          "$APKMOD" Hello-Zombie.apk /tmp/hz/mod-classes.dex python.apk 2>/dev/null || true
+          # Сравним с питоновским сборщиком: набор записей и выравнивание.
+          python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
+            --output python.apk --key-dir /tmp/hz/keys | tail -3
+          python3 - <<'PY'
+          import zipfile
+          for p in ('rust.apk', 'python.apk'):
+              z = zipfile.ZipFile(p)
+              names = z.namelist()
+              print(p, 'entries', len(names), 'classes.dex', z.getinfo('classes.dex').file_size)
+          a = zipfile.ZipFile('rust.apk'); b = zipfile.ZipFile('python.apk')
+          print('same entry set:', set(a.namelist()) == set(b.namelist()))
+          print('same classes.dex:', a.read('classes.dex') == b.read('classes.dex'))
+          PY
+
+      - name: Align, sign, verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bt
+          ok=""
+          for v in r34 r35 r33 r31; do
+            if curl -fSL --connect-timeout 20 \
+                "https://dl.google.com/android/repository/build-tools_${v}-linux.zip" \
+                -o bt/bt.zip; then ok="$v"; break; fi
+          done
+          [ -n "$ok" ] || { echo "BUILD_TOOLS_DOWNLOAD_FAILED"; exit 1; }
+          unzip -q bt/bt.zip -d bt
+          BT="$(find bt -maxdepth 1 -mindepth 1 -type d -name 'android*' | head -n1)"
+          echo "build-tools: $BT"
+          keytool -genkeypair -keystore mod.ks -storetype PKCS12 -alias mod \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass modpass -keypass modpass \
+            -dname "CN=APK-FIX, OU=APK-FIX, O=APK-FIX, L=Paris, ST=Ile-de-France, C=FR"
+          "$BT/zipalign" -p 4 -f rust.apk aligned.apk
+          "$BT/apksigner" sign --ks mod.ks --ks-pass pass:modpass --key-pass pass:modpass \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out Hello-Zombie-mod-menu-rust.apk aligned.apk
+          echo "=== verify ==="
+          "$BT/apksigner" verify --verbose --print-certs Hello-Zombie-mod-menu-rust.apk
+          "$BT/zipalign" -c -p 4 Hello-Zombie-mod-menu-rust.apk && echo "zipalign OK"
+          "$BT/aapt2" dump badging Hello-Zombie-mod-menu-rust.apk | grep -E "^package|sdkVersion|targetSdkVersion|native-code"
+          python3 tools/check_dex_registers.py Hello-Zombie-mod-menu-rust.apk
+          ls -l Hello-Zombie-mod-menu-rust.apk
+          md5sum Hello-Zombie-mod-menu-rust.apk
+
+      - name: Publish release
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          MD5=$(md5sum Hello-Zombie-mod-menu-rust.apk | awk '{print $1}')
+          SHA1=$(sha1sum Hello-Zombie-mod-menu-rust.apk | awk '{print $1}')
+          SHA256=$(sha256sum Hello-Zombie-mod-menu-rust.apk | awk '{print $1}')
+          SIZE=$(stat -c%s Hello-Zombie-mod-menu-rust.apk)
+          cat > notes.md <<EOF
+          Hello Zombie v1.5.1 MOD — собран инструментом `apkmod` на Rust.
+
+          `apkmod` за доли секунды распаковывает оригинальный APK, подменяет
+          `classes.dex` и пересобирает ZIP с выравниванием (4 байта, для `lib/*.so`
+          — 4096, без сжатия). Подпись — `zipalign -p 4` + `apksigner` v1/v2/v3.
+
+          Проверено: `apksigner verify` -> Verifies, `zipalign -c -p 4` -> OK,
+          регистры DEX -> 0 нарушений.
+
+          Файл: Hello-Zombie-mod-menu-rust.apk
+          Размер: ${SIZE} байт
+          MD5: ${MD5}
+          SHA1: ${SHA1}
+          SHA256: ${SHA256}
+          EOF
+          if gh release view v1.5.1-mod-menu-rust >/dev/null 2>&1; then
+            gh release upload v1.5.1-mod-menu-rust Hello-Zombie-mod-menu-rust.apk --clobber
+            gh release edit v1.5.1-mod-menu-rust --notes-file notes.md
+          else
+            gh release create v1.5.1-mod-menu-rust Hello-Zombie-mod-menu-rust.apk \
+              --title "Hello Zombie v1.5.1 MOD (Rust apkmod)" --notes-file notes.md
+          fi
