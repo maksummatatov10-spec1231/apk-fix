@@ -36,11 +36,20 @@
 - [x] «Все звёзды» — все уровни на 3 звезды
 - [x] «Скрыть» — убрать панель
 
-### Известная ошибка (исправлена)
+### Исправленные ошибки
 
-`ModMenu.refresh()` был объявлен с `.locals 2`, но использовал `v2` →
-`VerifyError` при загрузке класса, приложение падало на старте.
-Исправлено: `.locals 3` + два чекера регистров.
+1. `VerifyError: register index out of range (2 >= 2)` в `ModMenu.refresh()`:
+   метод был объявлен с `.locals 2`, но использовал `v2`. Исправлено на
+   `.locals 3`. Ловится `tools/check_smali.py` и
+   `tools/check_dex_registers.py`.
+
+2. `IllegalAccessError: Field 'com.zyb.modmenu.ModMenu.root' is inaccessible
+   to class 'com.zyb.modmenu.ModMenu$3'` — внутренние классы обращались к
+   `private`-полям внешнего. `javac` сгенерировал бы синтетические
+   `access$xxx`, но smali писался руками, а Dalvik проверяет доступ строго.
+   Исправлено: поля и хелперы `Crash` сделаны `public`. Ловится
+   `tools/check_smali_access.py` (воспроизводит ошибку на намеренно
+   заприваченном поле).
 
 ## Deltarune (org.hndteam.deltarune, v2.0.4)
 
