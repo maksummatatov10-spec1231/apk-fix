@@ -32,15 +32,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openjdk-17-jdk-headless
 
-      - name: Ping report
-        shell: bash
-        run: |
-          echo "ping $(date -u)" > ping.txt
-          bash tools/report.sh ping.txt ci/deltarune-build/ping.txt && echo PING-OK || echo PING-FAIL
-          exit 0
-
       - name: Download Deltarune APK (ch. 1-5)
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -63,13 +58,9 @@ jobs:
           cat deltarune-info.txt
           set +e
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p ci/deltarune-build
-          cp deltarune-info.txt ci/deltarune-build/download-info.txt
-          git add -f ci/deltarune-build/download-info.txt
-          git commit -m "CI dl diag" || true
-          git pull --rebase origin "${GITHUB_REF_NAME}" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt || true
           set -e
           unzip -l deltarune.apk | grep -qE 'assets/ch[05]\.win'
 
@@ -109,14 +100,16 @@ jobs:
 
       - name: Report to repo
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          bash tools/report.sh /tmp/size.txt ci/deltarune-build/size.txt
-          bash tools/report.sh /tmp/deltarune-info.txt ci/deltarune-build/apk-info.txt
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/report.sh /tmp/size.txt ci/deltarune-build/size.txt || true
+          bash tools/report.sh deltarune-info.txt ci/deltarune-build/apk-info.txt || true
+          exit 0
 
       - name: Upload mod APK artifact
         uses: actions/upload-artifact@v4
