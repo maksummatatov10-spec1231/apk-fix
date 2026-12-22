@@ -1,0 +1,20 @@
+/tmp/native:
+total 106120
+-rw-r--r-- 1 runner runner   914984 Jan  1  1981 libAVProMovieCaptureNative.so
+-rw-r--r-- 1 runner runner  2035744 Jan  1  1981 libAppUITextMateLib.so
+-rw-r--r-- 1 runner runner    63952 Jan  1  1981 libFirebaseCppAnalytics.so
+-rw-r--r-- 1 runner runner  4273648 Jan  1  1981 libFirebaseCppApp-14_2_0.so
+-rw-r--r-- 1 runner runner    55224 Jan  1  1981 libFirebaseCppCrashlytics.so
+-rw-r--r-- 1 runner runner   936264 Dec 14 17:24 libGETMODSAPK.so
+-rw-r--r-- 1 runner runner     3848 Jan  1  1981 lib_burst_generated.so
+-rw-r--r-- 1 runner runner   864920 Jan  1  1981 libcrashlytics-common.so
+-rw-r--r-- 1 runner runner   222248 Jan  1  1981 libcrashlytics-handler.so
+-rw-r--r-- 1 runner runner     4928 Jan  1  1981 libcrashlytics-trampoline.so
+-rw-r--r-- 1 runner runner   232152 Jan  1  1981 libcrashlytics.so
+-rw-r--r-- 1 runner runner     7112 Jan  1  1981 libdatastore_shared_counter.so
+-rw-r--r-- 1 runner runner 76039904 Jan  1  1981 libil2cpp.so
+-rw-r--r-- 1 runner runner     6696 Jan  1  1981 libmain.so
+-rw-r--r-- 1 runner runner 22321824 Jan  1  1981 libunity.so
+-rw-r--r-- 1 runner runner   649800 Jan  1  1981 libunitycoherencenative.so
+total 916
+-rw-r--r-- 1 runner runner 936264 Dec 22 10:22 libGETMODSAPK.so

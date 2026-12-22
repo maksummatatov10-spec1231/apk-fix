@@ -1,0 +1,2 @@
+smali_classes5_MB=2
+70
