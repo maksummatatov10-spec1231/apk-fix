@@ -1,6 +1,7 @@
 copied 9 smali files
 inner calls fixed: 0
-ModMenu injected: 24
+ModMenu built: 34 methods
+listeners $1/$3 replaced
 patched RunnerActivity: /tmp/dr-apk/smali/org/hndteam/deltarune/RunnerActivity.smali True
 all invocations and registers ok
 make_mod exit: 0
