@@ -49,7 +49,7 @@ def button(label, vid, field=None):
     return '\n'.join(s)
 
 
-def toggle(label, vid, checked, field=None):
+def toggle(label, vid, checked, field=None, bool_field=None):
     """iOS-style switch rendered by ModMenu.sw() helper (listener v6 = $3)."""
     s = []
     s.append('    const-string v4, "%s"' % label)
@@ -65,10 +65,10 @@ def toggle(label, vid, checked, field=None):
     if field:
         s.append('    sput-object v4, Lcom/zyb/modmenu/ModMenu;->%s:Landroid/widget/Switch;' % field)
         s.append('')
-    if field and checked:
+    if bool_field and checked:
         s.append('    const/4 v3, 0x1')
         s.append('')
-        s.append('    sput-boolean v3, Lcom/zyb/modmenu/ModMenu;->%s:Z' % field)
+        s.append('    sput-boolean v3, Lcom/zyb/modmenu/ModMenu;->%s:Z' % bool_field)
         s.append('')
     s.append('    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V')
     s.append('')
@@ -88,8 +88,8 @@ btns.append(button('\\u0412\\u0441\\u0435 \\u0437\\u0432\\u0451\\u0437\\u0434\\u
 btns.append(button('\\u0421\\u043a\\u0440\\u044b\\u0442\\u044c', 0x7))
 
 togs = []
-togs.append(toggle('\\u041f\\u043e\\u0434\\u0441\\u043a\\u0430\\u0437\\u043a\\u0438 \\u0431\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e', 0x4, True, field='swHint'))
-togs.append(toggle('\\u0420\\u0435\\u043a\\u043b\\u0430\\u043c\\u0430 \\u0432\\u044b\\u043a\\u043b', 0x5, True, field='swAds'))
+togs.append(toggle('\\u041f\\u043e\\u0434\\u0441\\u043a\\u0430\\u0437\\u043a\\u0438 \\u0431\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e', 0x4, True, field='swHint', bool_field='freeHints'))
+togs.append(toggle('\\u0420\\u0435\\u043a\\u043b\\u0430\\u043c\\u0430 \\u0432\\u044b\\u043a\\u043b', 0x5, True, field='swAds', bool_field='adsDisabled'))
 
 MODMENU = rd('ModMenu.smali.tmpl').replace('__APP_NAME__', 'Hello Zombie').replace('__BUTTONS__', '\n'.join(btns)).replace('__TOGGLES__', '\n'.join(togs))
 CLICK = rd('ModMenu$1.smali')
