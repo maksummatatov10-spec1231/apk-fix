@@ -1,4 +1,4 @@
-=== Tue Dec 22 04:58:23 UTC 2026 image=system-images;android-31;google_apis;x86_64
+=== Tue Dec 22 05:18:26 UTC 2026 image=system-images;android-31;google_apis;x86_64
 === binaries
 /opt/android-sdk/platform-tools/adb
 /opt/android-sdk/cmdline-tools/latest/bin/avdmanager
@@ -7,8 +7,26 @@
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
 Auto-selecting single ABI x86_64
 avdmanager exit=0
+total 16
+drwxr-xr-x 3 runner runner 4096 Dec 22 05:18 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 05:18 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 05:18 test.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 05:18 test.ini
+avd.ini.encoding=UTF-8
+path=/home/runner/.android/avd/test.avd
+target=android-31
 === emulator start
-emulator pid=2632
+HOME=/home/runner ANDROID_AVD_HOME=/home/runner/.android/avd
+Available Android Virtual Devices:
+    Name: test
+  Device: pixel_5 (Google)
+    Path: /home/runner/.android/avd/test.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 12.0 ("S") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
+/home/runner/.android/avd/test.ini
+/home/runner/.android/avd/test.avd
+emulator pid=2742
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
 List of devices attached
@@ -56,6 +74,29 @@ cannot read out/mod.png as an image: UnidentifiedImageError("cannot identify ima
 === emulator.log tail
 INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 INFO         | Graphics backend: gfxstream
-ERROR        | Unknown AVD name [test], use -list-avds to see valid list.
-ERROR        | HOME is defined but there is no file test.ini in $HOME/.android/avd
-ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
+INFO         | Found systemPath /opt/android-sdk/system-images/android-31/google_apis/x86_64/
+INFO         | Saving last run QEMU version for the AVD to 2
+WARNING      | Please update the emulator to one that supports the feature(s): Vulkan
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `test` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `test` are met
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).
