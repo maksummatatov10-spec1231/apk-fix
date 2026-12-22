@@ -1,3 +1,5 @@
++ export ANDROID_HOME=/opt/android-sdk
++ ANDROID_HOME=/opt/android-sdk
 + export ANDROID_AVD_HOME=/home/runner/.android/avd
 + ANDROID_AVD_HOME=/home/runner/.android/avd
 + mkdir -p /home/runner/.android/avd
@@ -9,7 +11,7 @@ Auto-selecting single ABI x86_64
 create exit: 0
 + ls -la /home/runner/.android/avd
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 22 20:06 .
-drwxr-xr-x 3 runner runner 4096 Dec 22 20:06 ..
-drwxr-xr-x 2 runner runner 4096 Dec 22 20:06 test.avd
--rw-r--r-- 1 runner runner   81 Dec 22 20:06 test.ini
+drwxr-xr-x 3 runner runner 4096 Dec 22 20:16 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 20:16 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 20:16 test.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 20:16 test.ini
