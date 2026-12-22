@@ -64,6 +64,9 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      - name: Install screenshot tools
+        run: pip install pillow rapidocr-onnxruntime
+
       - name: Build apkmod (rust)
         run: cargo build --release --manifest-path tools/apkmod/Cargo.toml
 
@@ -104,6 +107,9 @@ jobs:
           echo "=== reports"
           cat out/orig/apkmod-report.txt || true
           cat out/mod/apkmod-report.txt || true
+          echo "=== screenshot OCR (доказательство: панель меню видна на кадре)"
+          python3 tools/analyze_screen.py out/mod/menu.png || true
+          python3 tools/analyze_screen.py out/mod/final.png || true
           exit 0
         timeout-minutes: 20
 

@@ -74,6 +74,7 @@ DRAG = rd('ModMenu$2.smali')
 SERVICE = rd('ModMenuService.smali')
 RECHECK = rd('ModMenu$5.smali')
 REFRESH_RUNNABLE = rd('ModMenu$4.smali')
+UI_RUNNABLE = rd('ModMenu$6.smali')
 
 w('smali/com/zyb/modmenu/ModMenu.smali', MODMENU)
 w('smali/com/zyb/modmenu/ModMenuService.smali', SERVICE)
@@ -81,6 +82,7 @@ w('smali/com/zyb/modmenu/ModMenu$1.smali', CLICK)
 w('smali/com/zyb/modmenu/ModMenu$2.smali', DRAG)
 w('smali/com/zyb/modmenu/ModMenu$4.smali', REFRESH_RUNNABLE)
 w('smali/com/zyb/modmenu/ModMenu$5.smali', RECHECK)
+w('smali/com/zyb/modmenu/ModMenu$6.smali', UI_RUNNABLE)
 
 # ---------------- patch HelloZombieGame.create ----------------
 patch('smali/com/zyb/loveball/HelloZombieGame.smali',
