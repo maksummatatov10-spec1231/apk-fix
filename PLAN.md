@@ -65,11 +65,41 @@
 - Дальше: решить, что именно менять (русский язык уже есть в `assets/lang`,
   видео `vid/*_ru.mp4`), и слать `chapter` через Intent.
 
+## Меню не видно на устройстве (открыто)
+
+Пользователь: приложение запускается, но мод-меню не появляется; при запуске
+телефон открывает «Настройки → разрешения на отображение всплывающих окон».
+
+Проверено:
+- В манифесте оригинала и мода **нет** `SYSTEM_ALERT_WINDOW`, в DEX нет
+  `canDrawOverlays`/`ACTION_MANAGE_OVERLAY_PERMISSION` — приложение нигде не
+  просит разрешение на оверлей. Меню рисуется через `Activity.addContentView`,
+  которое разрешение не требует. Значит экран настроек — не причина.
+- Меню строится в `HelloZombieGame.create()` → `ModMenu.start()` →
+  `runOnUiThread(ModMenu$3)`.
+- В эмуляторе в logcat видно `MODMENU : start`, то есть `create()` до меню
+  доходит. Дальше процесс убивал Google Play services (провайдеры GMS
+  вмержены в манифест) — эмуляторная помеха, не приложение.
+
+Диагностика в сборке: `ModMenu.start` и `ModMenu$3.run` пишут в logcat
+(`MODMENU : start`, `MODMENU : view attached`). Собирает их
+`tools/make_mod.py`, проверяет `tools/check_android_refs.py` (дескриптор
+`Log->i`).
+
 ## Релизы
 
 | Тег | Файл | Сборка |
 |---|---|---|
 | `v1.5.1-mod-menu` | `Hello-Zombie-mod-menu.apk` | Python-конвейер |
+
+Текущая сборка `v1.5.1-mod-menu`: 17 798 785 байт,
+SHA-256 `0a1f397821ad2fb85a385519801ad73ce8443e9d909ec40c744837b18d5bc2e5`,
+MD5 `1e6c56b8ad9d4bf8cbd274e4e2b12f21`.
+
+Google Drive: новый файл `Hello-Zombie-mod-menu.apk`
+(id `1WqHtSR9Ln5VlOtK_AIxKARECEklY_G03`, 17 798 785 байт). Старый битый
+файл (id `1kolnbIWMMAsMaS1XgO3doBdAIpE7YwYT`, 17 667 594 байт) перемещён в
+корзину.
 | `v1.5.1-mod-menu-rust` | `Hello-Zombie-mod-menu-rust.apk` | Rust `apkmod` |
 | `v1.5.1-mod-menu-diag` | `Hello-Zombie-mod-menu-diag.apk` | + экран краша |
 | `v1.6.416-mod-minsdk31` | `Brain-It-On-fixed.apk` | minSdk 31 |
