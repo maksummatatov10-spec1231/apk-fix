@@ -22,7 +22,19 @@ def main():
         print('PIL unavailable: %r' % (e,))
         return 1
     try:
-        im = Image.open(path).convert('RGB')
+        data = open(path, 'rb').read()
+    except Exception as e:
+        print('cannot read %s: %r' % (path, e))
+        return 2
+    # `adb exec-out screencap -p` иногда добавляет байт 0x0A после IEND, и
+    # PIL такой файл не открывает. Обрезаем хвост по IEND.
+    end = data.rfind(b'IEND')
+    if end >= 0 and end + 8 < len(data):
+        data = data[:end + 8]
+        print('trimmed trailing bytes to %d' % len(data))
+    try:
+        import io
+        im = Image.open(io.BytesIO(data)).convert('RGB')
     except Exception as e:
         print('cannot read %s as an image: %r' % (path, e))
         return 2
