@@ -1,0 +1,38 @@
+STEP-START Tue Dec 22 17:27:27 UTC 2026
++ FILE_ID=1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t
++ curl -sL 'https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t/export?mimeType=application/vnd.android.package-archive' -o deltarune.apk
++ ls -l deltarune.apk
+-rw-r--r-- 1 runner runner 254 Dec 22 17:27 deltarune.apk
++ head -c 64 deltarune.apk
++ od -c
++ head -2
+0000000   {  \n           "   e   r   r   o   r   "   :       {  \n    
+0000020               "   c   o   d   e   "   :       4   0   3   ,  \n
++ unzip -l deltarune.apk
++ head -5
+Archive:  deltarune.apk
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
++ unzip -l deltarune.apk
++ grep -q assets/ch
++ curl -sL 'https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t?alt=media&key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk' -o deltarune.apk
++ ls -l deltarune.apk
+-rw-r--r-- 1 runner runner 736 Dec 22 17:27 deltarune.apk
++ head -c 64 deltarune.apk
++ od -c
++ head -2
+0000000   {  \n           "   e   r   r   o   r   "   :       {  \n    
+0000020               "   c   o   d   e   "   :       4   0   0   ,  \n
++ unzip -l deltarune.apk
++ grep -E 'assets/ch[05]\.win'
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of deltarune.apk or
+        deltarune.apk.zip, and cannot find deltarune.apk.ZIP, period.
+++ date -u
++ echo 'STEP-END Tue Dec 22 17:27:28 UTC 2026'
+STEP-END Tue Dec 22 17:27:28 UTC 2026
