@@ -29,7 +29,7 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install cryptography
+          pip install cryptography androguard
           chmod +x tools/apktool
           tools/apktool --version
 
