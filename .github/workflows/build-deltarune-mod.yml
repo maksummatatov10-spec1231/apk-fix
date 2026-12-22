@@ -38,6 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
+            echo "STEP-START $(date -u)"
             set -x
             FILE_ID="1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t"
             curl -sL "https://www.googleapis.com/drive/v3/files/$FILE_ID/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
@@ -50,10 +51,11 @@ jobs:
               head -c 64 deltarune.apk | od -c | head -2
             fi
             unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win'
+            echo "STEP-END $(date -u)"
           } > deltarune-info.txt 2>&1
           cat deltarune-info.txt
           export GITHUB_TOKEN="${GH_TOKEN}"
-          bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt
+          bash tools/report.sh deltarune-info.txt ci/deltarune-build/download-info.txt || echo "report failed: $?"
           unzip -l deltarune.apk | grep -qE 'assets/ch[05]\.win'
 
       - name: Commit download diagnostics
