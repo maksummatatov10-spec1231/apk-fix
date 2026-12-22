@@ -1,0 +1,209 @@
+{
+  "apk": "deltarune.apk",
+  "size": 407142589,
+  "md5": "ede6592695f72db88a7dc262b1718196",
+  "entries": 555,
+  "package": "org.hndteam.deltarune",
+  "app_name": "Deltarune",
+  "version_name": "7.1.1",
+  "version_code": "7001001",
+  "min_sdk": "16",
+  "target_sdk": "34",
+  "permissions": [
+    "android.permission.BLUETOOTH",
+    "android.permission.INTERNET",
+    "android.permission.RECORD_AUDIO"
+  ],
+  "launchable": "org.hndteam.deltarune.RunnerActivity",
+  "manifest_error": "AttributeError(\"'APK' object has no attribute 'activities'\")",
+  "dex": [
+    {
+      "name": "classes.dex",
+      "size": 2857796,
+      "classes": 2486
+    }
+  ],
+  "native_libs": [
+    "lib/arm64-v8a/libc++_shared.so",
+    "lib/arm64-v8a/libch0.so",
+    "lib/arm64-v8a/libch5.so",
+    "lib/arm64-v8a/libyoyo.so",
+    "lib/armeabi-v7a/libc++_shared.so",
+    "lib/armeabi-v7a/libch0.so",
+    "lib/armeabi-v7a/libch5.so",
+    "lib/armeabi-v7a/libyoyo.so",
+    "lib/x86_64/libc++_shared.so",
+    "lib/x86_64/libch0.so",
+    "lib/x86_64/libch5.so",
+    "lib/x86_64/libyoyo.so"
+  ],
+  "assets_count": 126,
+  "assets_total_size": 425950911,
+  "assets_top": [
+    "ch5_lang",
+    "mus",
+    "vid"
+  ],
+  "biggest": [
+    {
+      "size": 229452616,
+      "name": "assets/ch5.win"
+    },
+    {
+      "size": 26161672,
+      "name": "assets/vid/ch5_intro_ru.mp4"
+    },
+    {
+      "size": 18041490,
+      "name": "assets/ch0.win"
+    },
+    {
+      "size": 10179958,
+      "name": "assets/mus/field_of_hopes_insaneintherain_loop.ogg"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libyoyo.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libch5.so"
+    },
+    {
+      "size": 9701520,
+      "name": "lib/x86_64/libch0.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libyoyo.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libch5.so"
+    },
+    {
+      "size": 9415864,
+      "name": "lib/arm64-v8a/libch0.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libyoyo.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libch5.so"
+    },
+    {
+      "size": 7974580,
+      "name": "lib/armeabi-v7a/libch0.so"
+    },
+    {
+      "size": 7025372,
+      "name": "assets/ch5_audio1.dat"
+    },
+    {
+      "size": 6561923,
+      "name": "assets/mus/flower_castle.ogg"
+    },
+    {
+      "size": 4664906,
+      "name": "assets/mus/flowerman_arrangement.ogg"
+    },
+    {
+      "size": 4520993,
+      "name": "assets/vid/ch5_intro_en.mp4"
+    },
+    {
+      "size": 4486049,
+      "name": "assets/mus/pink.ogg"
+    },
+    {
+      "size": 4482399,
+      "name": "assets/vid/ch5_intro_jp.mp4"
+    },
+    {
+      "size": 4262926,
+      "name": "assets/mus/cliff.ogg"
+    },
+    {
+      "size": 2882175,
+      "name": "assets/mus/castle_top.ogg"
+    },
+    {
+      "size": 2857796,
+      "name": "classes.dex"
+    },
+    {
+      "size": 2811718,
+      "name": "assets/mus/piano_ambience.ogg"
+    },
+    {
+      "size": 2750649,
+      "name": "assets/mus/town.ogg"
+    },
+    {
+      "size": 2723536,
+      "name": "assets/mus/inappropriate_recycling.ogg"
+    },
+    {
+      "size": 2631955,
+      "name": "assets/mus/legend.ogg"
+    },
+    {
+      "size": 2626672,
+      "name": "assets/mus/field_of_hopes.ogg"
+    },
+    {
+      "size": 2524463,
+      "name": "assets/mus/festival_after.ogg"
+    },
+    {
+      "size": 2516349,
+      "name": "assets/mus/running_water.ogg"
+    },
+    {
+      "size": 2334441,
+      "name": "assets/mus/quiet_church.ogg"
+    },
+    {
+      "size": 2197002,
+      "name": "assets/mus/festival_night.ogg"
+    },
+    {
+      "size": 2131749,
+      "name": "assets/mus/blue_flower.ogg"
+    },
+    {
+      "size": 2067296,
+      "name": "assets/mus/flowery_sad.ogg"
+    },
+    {
+      "size": 1948229,
+      "name": "assets/mus/meeting_flower_orange.ogg"
+    },
+    {
+      "size": 1936917,
+      "name": "assets/mus/meeting_flower_cowboy.ogg"
+    },
+    {
+      "size": 1928202,
+      "name": "assets/ch5_lang/lang_ja.json"
+    },
+    {
+      "size": 1898108,
+      "name": "assets/game.droid"
+    },
+    {
+      "size": 1892123,
+      "name": "assets/mus/field_of_hopes_insaneintherain_intro.ogg"
+    },
+    {
+      "size": 1872337,
+      "name": "assets/mus/meeting_flower_orange_highpitch.ogg"
+    },
+    {
+      "size": 1835051,
+      "name": "assets/mus/battle.ogg"
+    }
+  ]
+}
