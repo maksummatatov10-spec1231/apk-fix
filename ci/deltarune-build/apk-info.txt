@@ -1,4 +1,4 @@
 ede6592695f72db88a7dc262b1718196  deltarune.apk
--rw-r--r-- 1 runner runner 407142589 Dec 22 18:35 deltarune.apk
+-rw-r--r-- 1 runner runner 407142589 Dec 22 19:07 deltarune.apk
  18041490  2026-07-07 21:50   assets/ch0.win
 229452616  2026-07-15 18:50   assets/ch5.win
