@@ -54,6 +54,22 @@ jobs:
           python3 tools/inspect_gm.py --apk deltarune.apk --out deltarune/gm || echo "GM_INSPECT_FAILED"
           ls -lR deltarune/gm 2>/dev/null | head -40
 
+      - name: Extract classes.dex + app smali (for the mod patcher)
+        shell: bash
+        run: |
+          set -e
+          mkdir -p ci/deltarune/dex
+          python3 - <<'EOF'
+          import zipfile
+          z = zipfile.ZipFile('deltarune.apk')
+          z.extract('classes.dex', 'ci/deltarune/dex')
+          EOF
+          java -jar tools/apktool_2.4.1.jar d -f -r deltarune.apk -o /tmp/dr-out
+          mkdir -p ci/deltarune/smali
+          cp -r /tmp/dr-out/smali/org ci/deltarune/smali/org
+          cp -r /tmp/dr-out/smali/com/yoyogames ci/deltarune/smali/yoyogames 2>/dev/null || true
+          find ci/deltarune/smali -name '*.smali' | wc -l
+
       - name: Report to repo
         if: always()
         shell: bash
@@ -68,9 +84,6 @@ jobs:
                    deltarune/gm/save-keys.txt; do
             [ -s "$f" ] && bash tools/report.sh "$f" "ci/deltarune/$(basename "$f")" || true
           done
-          # java-исходники коммитим пачкой через git (их много мелких)
-          rm -rf ci/deltarune/java
-          cp -r deltarune/java ci/deltarune/java 2>/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
