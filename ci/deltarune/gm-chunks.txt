@@ -1,0 +1,70 @@
+
+===== assets/ch0.win (18041490 bytes) =====
+FORM size=18041482 file=18041490
+GEN8 off=8          len=208       
+OPTN off=224        len=88        
+LANG off=320        len=24        
+EXTN off=352        len=120       
+SOND off=480        len=376       
+AGRP off=864        len=24        
+SPRT off=896        len=1640      
+BGND off=2544       len=8         
+PATH off=2560       len=8         
+SCPT off=2576       len=2920      
+GLOB off=5504       len=248       
+SHDR off=5760       len=8         
+FONT off=5776       len=153416    
+TMLN off=159200     len=8         
+OBJT off=159216     len=7496      
+FEDS off=166720     len=8         
+ACRV off=166736     len=8         
+SEQN off=166752     len=8         
+TAGS off=166768     len=24        
+ROOM off=166800     len=2488      
+DAFL off=169296     len=8         
+EMBI off=169312     len=24        
+TPAG off=169344     len=1576      
+TGIN off=170928     len=216       
+CODE off=171152     len=106808    
+VARI off=277968     len=15080     
+FUNC off=293056     len=8568      
+FEAT off=301632     len=40        
+STRG off=301680     len=43656     
+TXTR off=345344     len=15680824  
+AUDO off=16026176   len=2015306   
+-- strings dumped: 1310
+
+===== assets/ch5.win (229452616 bytes) =====
+FORM size=229452608 file=229452616
+GEN8 off=8          len=1216      
+OPTN off=1232       len=88        
+LANG off=1328       len=24        
+EXTN off=1360       len=488       
+SOND off=1856       len=34088     
+AGRP off=35952      len=24        
+SPRT off=35984      len=1027592   
+BGND off=1063584    len=171512    
+PATH off=1235104    len=1176      
+SCPT off=1236288    len=87720     
+GLOB off=1324016    len=4504      
+SHDR off=1328528    len=358376    
+FONT off=1686912    len=422808    
+TMLN off=2109728    len=8         
+OBJT off=2109744    len=781256    
+FEDS off=2891008    len=24        
+ACRV off=2891040    len=1304      
+SEQN off=2892352    len=8         
+TAGS off=2892368    len=7720      
+ROOM off=2900096    len=7463848   
+DAFL off=10363952   len=8         
+EMBI off=10363968   len=136       
+TPAG off=10364112   len=621640    
+TGIN off=10985760   len=37112     
+CODE off=11022880   len=9807768   
+VARI off=20830656   len=859256    
+FUNC off=21689920   len=384360    
+FEAT off=22074288   len=56        
+STRG off=22074352   len=4343688   
+TXTR off=26418048   len=62008664  
+AUDO off=88426720   len=141025888 
+-- strings dumped: 93836
