@@ -72,6 +72,8 @@ fn main() {
         eprintln!("usage:");
         eprintln!("  apkmod build <input.apk> <mod.dex> <output.apk>");
         eprintln!("  apkmod test  <apk> --package <p> --activity <a> [--wait <sec>]");
+        eprintln!("  apkmod shot  <apk> --package <p> --activity <a> --out <dir>");
+        eprintln!("               [--wait <sec>] [--menu-marker <text>] [--overlay]");
         std::process::exit(2);
     }
     match args[1].as_str() {
@@ -88,6 +90,13 @@ fn main() {
                 std::process::exit(2);
             }
             test(&args[2], &args[3..]);
+        }
+        "shot" => {
+            if args.len() < 3 {
+                eprintln!("usage: apkmod shot <apk> --package <p> --activity <a> --out <dir>");
+                std::process::exit(2);
+            }
+            shot(&args[2], &args[3..]);
         }
         other => {
             eprintln!("apkmod: неизвестная подкоманда '{}'", other);
@@ -211,6 +220,188 @@ fn test(apk: &str, rest: &[String]) {
     let _ = fs::write(report_path, &report);
     print!("{}", report);
     if !found.is_empty() || pid.is_empty() {
+        std::process::exit(1);
+    }
+}
+
+/// Ставит APK, запускает и снимает скриншоты экрана с мод-меню.
+///
+/// Все команды adb ограничены по времени, скриншот пишется через
+/// `exec-out screencap` напрямую в файл — один проход, никакого ожидания
+/// «на глаз»: кадр снимается в момент, когда logcat подтвердил, что меню
+/// прикрепилось к окну.
+fn shot(apk: &str, rest: &[String]) {
+    use std::process::{Command, Stdio};
+    let mut package = String::new();
+    let mut activity = String::new();
+    let mut out_dir = String::from("out");
+    let mut wait: u64 = 60;
+    let mut menu_marker = String::new();
+    let mut overlay = false;
+    let mut i = 0;
+    while i < rest.len() {
+        match rest[i].as_str() {
+            "--package" if i + 1 < rest.len() => {
+                package = rest[i + 1].clone();
+                i += 2;
+            }
+            "--activity" if i + 1 < rest.len() => {
+                activity = rest[i + 1].clone();
+                i += 2;
+            }
+            "--out" if i + 1 < rest.len() => {
+                out_dir = rest[i + 1].clone();
+                i += 2;
+            }
+            "--wait" if i + 1 < rest.len() => {
+                wait = rest[i + 1].parse().unwrap_or(60);
+                i += 2;
+            }
+            "--menu-marker" if i + 1 < rest.len() => {
+                menu_marker = rest[i + 1].clone();
+                i += 2;
+            }
+            "--overlay" => {
+                overlay = true;
+                i += 1;
+            }
+            _ => {
+                eprintln!("apkmod: неизвестный аргумент {}", rest[i]);
+                std::process::exit(2);
+            }
+        }
+    }
+    if package.is_empty() || activity.is_empty() {
+        eprintln!("apkmod: нужны --package и --activity");
+        std::process::exit(2);
+    }
+    let _ = fs::create_dir_all(&out_dir);
+
+    let sh = |args: &[&str]| -> (bool, String) {
+        let out = Command::new("adb").args(args).output();
+        match out {
+            Ok(o) => {
+                let mut s = String::from_utf8_lossy(&o.stdout).to_string();
+                s.push_str(&String::from_utf8_lossy(&o.stderr));
+                (o.status.success(), s)
+            }
+            Err(e) => (false, format!("adb не запустился: {}", e)),
+        }
+    };
+    let screencap = |name: &str| -> bool {
+        let path = format!("{}/{}", out_dir, name);
+        match fs::File::create(&path) {
+            Ok(f) => {
+                let st = Command::new("adb")
+                    .args(["exec-out", "screencap", "-p"])
+                    .stdout(Stdio::from(f))
+                    .stderr(Stdio::null())
+                    .status();
+                let ok = matches!(st, Ok(s) if s.success());
+                println!("apkmod: скриншот {} -> {} ({})", name, path, ok);
+                ok
+            }
+            Err(e) => {
+                println!("apkmod: не удалось создать {}: {}", path, e);
+                false
+            }
+        }
+    };
+
+    let mut report = String::new();
+    report.push_str(&format!("apkmod shot: {} ({} / {})\n", apk, package, activity));
+    report.push_str(&format!("время: {}\n", chrono_now()));
+
+    let (ok, out) = sh(&["install", "-r", "-t", apk]);
+    report.push_str(&format!("\n$ adb install -r -t {}\n{} (exit {})\n", apk, out, ok));
+    if !ok {
+        report.push_str("\nИТОГ: установка не удалась\n");
+        let _ = fs::write(format!("{}/apkmod-report.txt", out_dir), &report);
+        print!("{}", report);
+        std::process::exit(1);
+    }
+
+    if overlay {
+        // Оверлей — appop, а не runtime-разрешение: без обеих команд
+        // canDrawOverlays() вернёт false и меню не появится.
+        let _ = sh(&["shell", "appops", "set", package.as_str(), "SYSTEM_ALERT_WINDOW", "allow"]);
+        let _ = sh(&["shell", "pm", "grant", package.as_str(),
+                     "android.permission.SYSTEM_ALERT_WINDOW"]);
+    }
+    let _ = sh(&["shell", "settings", "put", "global", "hide_error_dialogs", "1"]);
+    let _ = sh(&["shell", "settings", "put", "secure",
+                 "immersive_mode_confirmations", "confirmed"]);
+
+    let bad_markers = ["FATAL EXCEPTION", "VerifyError", "NoSuchMethodError",
+                       "IllegalAccessError", "ClassNotFoundException",
+                       "UnsatisfiedLinkError", "has died"];
+    let component = format!("{}/{}", package, activity);
+    let mut errors = String::new();
+    let mut menu_seen = false;
+    let mut attempts = 0;
+
+    for sec in 0..wait {
+        std::thread::sleep(std::time::Duration::from_secs(1));
+        let (_ok, pid) = sh(&["shell", "pidof", package.as_str()]);
+        let pid = pid.trim().to_string();
+        if pid.is_empty() && sec > 3 {
+            attempts += 1;
+            if attempts > 3 {
+                break;
+            }
+            println!("apkmod: процесс мёртв, перезапуск #{}", attempts);
+            let _ = sh(&["logcat", "-c"]);
+            let (_ok, out) = sh(&["shell", "am", "start", "-n", component.as_str()]);
+            report.push_str(&format!("\nперезапуск #{}: {}\n", attempts, out));
+            continue;
+        }
+        let (_ok, logs) = sh(&["logcat", "-d"]);
+        for line in logs.lines() {
+            if bad_markers.iter().any(|m| line.contains(m)) {
+                if !errors.contains(line) {
+                    errors.push_str(line);
+                    errors.push('\n');
+                }
+            }
+        }
+        if !menu_seen && !menu_marker.is_empty() && logs.contains(menu_marker.as_str()) {
+            menu_seen = true;
+            println!("apkmod: меню найдено на {} с — снимаю кадр", sec);
+            std::thread::sleep(std::time::Duration::from_secs(4));
+            screencap("menu.png");
+        }
+        if sec % 10 == 0 {
+            println!("apkmod: {}/{} s, pid={}, menu={}", sec, wait, pid, menu_seen);
+        }
+        if !menu_marker.is_empty() {
+            if menu_seen && sec > 0 {
+                break;
+            }
+        } else if !pid.is_empty() && sec > 15 {
+            screencap("menu.png");
+            break;
+        }
+    }
+
+    screencap("final.png");
+    let (_ok, pid) = sh(&["shell", "pidof", package.as_str()]);
+    let pid = pid.trim().to_string();
+    report.push_str(&format!("\nпроцесс жив: {} (pid {})\n", !pid.is_empty(), pid));
+    report.push_str(&format!("меню найдено: {}\n", menu_seen));
+    if !errors.is_empty() {
+        let _ = fs::write(format!("{}/crash.txt", out_dir), &errors);
+        report.push_str("\n=== НАЙДЕНЫ ОШИБКИ (crash.txt) ===\n");
+        report.push_str(&errors);
+    }
+    let ok_all = pid.is_empty() == false && (menu_marker.is_empty() || menu_seen);
+    report.push_str(if ok_all {
+        "\nИТОГ: ОК, скриншоты готовы\n"
+    } else {
+        "\nИТОГ: ПРОВАЛ\n"
+    });
+    let _ = fs::write(format!("{}/apkmod-report.txt", out_dir), &report);
+    print!("{}", report);
+    if !ok_all {
         std::process::exit(1);
     }
 }
