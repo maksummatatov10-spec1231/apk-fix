@@ -25,10 +25,13 @@ SAVE_KEYS = [
 
 
 def parse_chunks(data, out_chunks, out_strings):
-    """Parse one data.win: FORM + chunk list; collect STRG strings."""
+    """Parse one data.win: FORM + chunk list; collect STRG strings.
+    Module files (ch0.win / ch5.win) may use the same layout with a
+    different wrapper -- fall back to scanning chunk signatures."""
     if data[:4] != b"FORM":
-        out_chunks.write(f"! not a FORM file, magic={data[:4]!r}\n")
-        return {}
+        out_chunks.write(f"! not a FORM file, magic={data[:4]!r} head={data[:32].hex()}\n")
+        # fallback: still try a chunk scan from offset 0
+        return scan_chunks(data, 0, out_chunks, out_strings)
     total = struct.unpack_from("<I", data, 4)[0]
     out_chunks.write(f"FORM size={total} file={len(data)}\n")
     pos = 8
@@ -46,6 +49,33 @@ def parse_chunks(data, out_chunks, out_strings):
         if clen == 0 and cid.strip() == "":
             break
     out_chunks.write(f"-- strings dumped: {n_str}\n")
+    return chunks
+
+
+def scan_chunks(data, start, out_chunks, out_strings):
+    """Walk 4-byte signature + u32 length pairs from `start`."""
+    sigs = {b"GEN8", b"OPTN", b"EXTN", b"SOND", b"SPRT", b"BGND", b"PATH",
+            b"SCPT", b"GLOB", b"SHDR", b"FONT", b"TMLN", b"OBJT", b"ROOM",
+            b"DAFL", b"TPAG", b"CODE", b"VARI", b"FUNC", b"STRG", b"TXTR",
+            b"AUDO", b"FEAT", b"PSEM", b"PSYS"}
+    pos = start
+    chunks = {}
+    while pos + 8 <= len(data):
+        cid = data[pos:pos + 4]
+        if cid not in sigs:
+            pos += 1
+            continue
+        (clen,) = struct.unpack_from("<I", data, pos + 4)
+        body = pos + 8
+        if clen > len(data) - body:
+            pos += 1
+            continue
+        name = cid.decode()
+        chunks[name] = chunks.get(name, 0) + 1
+        out_chunks.write(f"{name:4s} off={pos:<10d} len={clen:<10d}\n")
+        if name == "STRG" and clen < 50_000_000:
+            dump_strings(data, body, clen, out_strings)
+        pos = body + clen
     return chunks
 
 
@@ -93,8 +123,8 @@ def main():
 
     with zipfile.ZipFile(args.apk) as z:
         names = z.namelist()
-        data_files = [n for n in names if re.search(r"data\d*\.win$", n)]
-        libs = [n for n in names if "libyoyo" in n and n.endswith(".so")]
+        data_files = [n for n in names if n.endswith(".win")]
+        libs = [n for n in names if re.search(r"lib(yoyo|ch\d)", n) and n.endswith(".so")]
         report["data_files_list"] = data_files
         report["native_libs"] = libs
 
@@ -107,6 +137,12 @@ def main():
                 # stream-read big files fully; 162MB is fine on CI runners
                 data = z.read(df)
                 chunks = parse_chunks(data, fc, fs)
+                if not chunks:
+                    fs.write(f"--- regex strings fallback for {df} ---\n")
+                    for b in strings_from_bin(data):
+                        s = b.decode("latin1")
+                        if len(s) >= 8:
+                            fs.write(s + "\n")
                 report["data_files"][df] = {"size": info.file_size,
                                             "chunks": chunks}
                 for k in SAVE_KEYS:
@@ -114,7 +150,7 @@ def main():
                 del data
 
         with open(os.path.join(args.out, "native-strings.txt"), "w") as fn:
-            for lib in libs[:2]:  # one arch is enough
+            for lib in libs[:5]:  # yoyo + chapter modules, one arch
                 fn.write(f"\n===== {lib} =====\n")
                 data = z.read(lib)
                 strs = strings_from_bin(data)
