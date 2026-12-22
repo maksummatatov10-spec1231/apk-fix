@@ -14,6 +14,11 @@
 | `tools/fix_apk.py` | правка `minSdkVersion` + переподпись v2 | в репозитории |
 | `tools/build_mod.py` | замена `classes.dex` в APK + переподпись v2 | в репозитории |
 | `tools/make_mod.py` | генератор smali мод-меню Hello Zombie | в репозитории |
+| `tools/check_smali.py` | проверка smali на регистры вне диапазона (VerifyError) | в репозитории |
+| `tools/crash_reporter.py` | экран с текстом краша (диагностическая сборка) | в репозитории |
+| `tools/verify_apk.sh` | zipalign + apksigner + aapt2 по готовому APK | в репозитории |
+| `tools/decompile_classes.py` | Java-декомпиляция выбранных классов (androguard DAD) | в репозитории |
+| `tools/report.sh` | публикация отчёта в репозиторий через Contents API | в репозитории |
 | `tools/inspect_apk.py` | структурный отчёт по APK | в репозитории |
 | `tools/fetch_drive.sh` | скачивание файла из Google Drive | в репозитории |
 
@@ -33,6 +38,7 @@ tools/apktool --version                 # 2.4.1
 ```sh
 tools/apktool d -f -r Hello-Zombie.apk -o /tmp/hz/apktool_out
 python3 tools/make_mod.py --apktool-out /tmp/hz/apktool_out --work /tmp/hz/mod_out
+python3 tools/check_smali.py --root /tmp/hz/mod_out --scoped   # гейт против VerifyError
 tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
 python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
     --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys
@@ -46,5 +52,11 @@ CI: `.github/workflows/build-hello-zombie-mod.yml` делает то же сам
 - `Brain-It-On.apk` — мод с minSdk 31 (релиз `v1.6.416-mod-minsdk31`).
   APK хранится в репозитории частями (`.apk-fetch/manifest.json`).
 - `Hello-Zombie.apk` — мод-меню (релиз `v1.5.1-mod-menu`).
-- `deltarune/` — отчёт по структуре Deltarune APK (582 МБ, H&D port).
-  APK в репозиторий не кладётся: он скачивается из Google Drive в CI.
+- `deltarune/` — отчёт по структуре Deltarune APK (582 МБ, H&D port,
+  пакет `org.hndteam.deltarune` v2.0.4, GameMaker runner `libyoyo*.so`,
+  игровая логика в `assets/data0..4.win`). APK в репозиторий не кладётся:
+  он скачивается из Google Drive в CI.
+  Разбор Java-слоя: `deltarune/java/`, самый интересный файл —
+  `org_hndteam_deltarune_RunnerActivity.java` (onCreate: инициализация
+  RunnerJNILib, `chapter` из Intent, `mYYPrefs` из `.ini` внутри APK,
+  расширения через `Class.forName("org.hndteam.deltarune." + имя)`).
