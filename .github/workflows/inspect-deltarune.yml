@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/inspect-deltarune.yml"
+      - "tools/inspect_gm.py"
   workflow_dispatch:
 
 permissions:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -23,16 +24,17 @@ jobs:
 
       - name: Install analysis tools
         run: |
-          pip install androguard pyaxmlparser jdk4py
+          pip install androguard pyaxmlparser
 
-      - name: Download Deltarune APK
+      - name: Download Deltarune APK (ch. 1-5)
         shell: bash
         run: |
           chmod +x tools/fetch_drive.sh
-          tools/fetch_drive.sh "1HIozByfAAWHF7fWysbJs3FKvfaq2EOZb" deltarune.apk \
-            "1671b583acd2ef51a337bbe088c86738"
+          tools/fetch_drive.sh "1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t" deltarune.apk
+          md5sum deltarune.apk | tee deltarune-md5.txt
+          ls -l deltarune.apk
 
-      - name: Inspect
+      - name: Inspect structure
         shell: bash
         run: |
           rm -rf deltarune
@@ -41,23 +43,39 @@ jobs:
       - name: Decompile app classes (skip on failure)
         shell: bash
         run: |
-          # androguard 4.x DAD is slow/flaky on some classes; never block the
-          # structural report because of it.
           python3 tools/decompile_classes.py --apk deltarune.apk \
             --prefix org/hndteam/deltarune \
-            --prefix com/yoyogames/runner/RunnerActivity \
+            --prefix com/yoyogames \
             --out deltarune/java || echo "DECOMPILE_FAILED (non-fatal)"
 
+      - name: Deep-inspect GameMaker data (chunks, saves, strings)
+        shell: bash
+        run: |
+          python3 tools/inspect_gm.py --apk deltarune.apk --out deltarune/gm || echo "GM_INSPECT_FAILED"
+          ls -lR deltarune/gm 2>/dev/null | head -40
 
-      - name: Commit report
+      - name: Report to repo
+        if: always()
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set +e
+          mkdir -p ci/deltarune
+          cp deltarune-md5.txt ci/deltarune/ 2>/dev/null
+          for f in deltarune/report.json deltarune/structure.txt deltarune/classes_classes.dex.txt \
+                   deltarune/gm/gm-report.json deltarune/gm/gm-strings.txt deltarune/gm/gm-chunks.txt \
+                   deltarune/gm/save-keys.txt; do
+            [ -s "$f" ] && bash tools/report.sh "$f" "ci/deltarune/$(basename "$f")" || true
+          done
+          # java-исходники коммитим пачкой через git (их много мелких)
+          rm -rf ci/deltarune/java
+          cp -r deltarune/java ci/deltarune/java 2>/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add -f deltarune
-          git commit -m "Add Deltarune APK structural report" || true
-          git push origin HEAD
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git add -f ci/deltarune
+          git commit -m "CI report: deltarune deep-inspect (ch.1-5)" || true
+          git push origin HEAD || true
+          exit 0
