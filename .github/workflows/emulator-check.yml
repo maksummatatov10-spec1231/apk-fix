@@ -134,6 +134,11 @@ jobs:
               A shell cat /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt | head -40
               echo "=== [$TAG] screenshot analysis"
               python3 tools/analyze_screen.py "out/${TAG}.png" || true
+              # Ещё один кадр через минуту: игра могла быть ещё в заставке.
+              sleep 45
+              timeout 60 adb exec-out screencap -p > "out/${TAG}-late.png" 2>/dev/null
+              echo "late screencap size=$(stat -c%s out/${TAG}-late.png 2>/dev/null)"
+              python3 tools/analyze_screen.py "out/${TAG}-late.png" || true
             done
             echo "=== emulator.log tail"
             tail -30 out/emulator.log
@@ -151,7 +156,19 @@ jobs:
           set +e
           ls -l out/
           bash tools/report.sh out/session.log ci/emulator-session.log || echo "REPORT_FAILED"
-          for f in out/orig.png out/mod.png; do
-            [ -s "$f" ] && gh release upload v1.5.1-mod-menu "$f" --clobber || true
+          # Скриншоты коммитим в репозиторий: так их можно открыть прямо из
+          # файла, а не только из релизного ассета.
+          mkdir -p ci/emulator
+          for f in out/orig.png out/mod.png out/orig-late.png out/mod-late.png; do
+            if [ -s "$f" ]; then
+              cp "$f" "ci/emulator/$(basename "$f")"
+              gh release upload v1.5.1-mod-menu "$f" --clobber || true
+            fi
           done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -f ci/emulator
+          git commit -m "CI report: emulator screenshots" || true
+          git push origin HEAD || true
           exit 0
