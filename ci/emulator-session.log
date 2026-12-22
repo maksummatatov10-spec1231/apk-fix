@@ -1,4 +1,4 @@
-=== Tue Dec 22 04:23:01 UTC 2026 image=system-images;android-31;google_apis;x86_64
+=== Tue Dec 22 06:21:24 UTC 2026 image=system-images;android-31;google_apis;x86_64
 === binaries
 /opt/android-sdk/platform-tools/adb
 /opt/android-sdk/cmdline-tools/latest/bin/avdmanager
@@ -7,14 +7,457 @@
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
 Auto-selecting single ABI x86_64
 avdmanager exit=0
+total 16
+drwxr-xr-x 3 runner runner 4096 Dec 22 06:21 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 06:21 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 06:21 test.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 06:21 test.ini
+avd.ini.encoding=UTF-8
+path=/home/runner/.android/avd/test.avd
+target=android-31
 === emulator start
-emulator pid=2624
+HOME=/home/runner ANDROID_AVD_HOME=/home/runner/.android/avd
+Available Android Virtual Devices:
+    Name: test
+  Device: pixel_5 (Google)
+    Path: /home/runner/.android/avd/test.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 12.0 ("S") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
+/home/runner/.android/avd/test.ini
+/home/runner/.android/avd/test.avd
+emulator pid=2477
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
 List of devices attached
+emulator-5554	offline
 
 === wait for device
-wait-for-device exit=124
-sdk=
-abi=
-abilist=
+wait-for-device exit=0
+BOOT_COMPLETED after 290s
+sdk=31
+abi=x86_64
+abilist=x86_64,arm64-v8a
+=== [orig] install Hello-Zombie.apk
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Performing Streamed Install
+Success
+install exit=0
+=== [orig] launch
+Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+launch exit=0
+  mCurrentFocus=Window{68adc5b u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=ActivityRecord{c6692eb u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher t12}
+screencap size=52152
+=== [orig] logcat
+12-22 06:30:51.351   471   581 V installd: DexInv: --- END '/data/app/~~4peJ_EUgKfDXldsKDwPmZA==/com.zyb.hello.zombie-RxH-s1nuWLsyIeSFRQ3InQ==/base.apk' (success) ---
+12-22 06:30:52.387   563   634 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.zyb.hello.zombie token=1 restoreSet=0
+12-22 06:30:52.388   563   634 V BackupManagerService: [UserID:0] Finishing install immediately
+12-22 06:30:52.706   563  1492 W system_server: Long monitor contention with owner PackageManager (634) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 201ms
+12-22 06:30:52.859   563  1712 W system_server: Long monitor contention with owner Binder:563_F (1492) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 268ms
+12-22 06:30:52.878   563  1039 W system_server: Long monitor contention with owner Binder:563_F (1492) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 321ms
+12-22 06:30:52.979   563   563 W system_server: Long monitor contention with owner Binder:563_F (1492) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 436ms
+12-22 06:30:53.212   563  1702 W system_server: Long monitor contention with owner Binder:563_7 (922) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=5 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 204ms
+12-22 06:30:53.216   563  1492 W system_server: Long monitor contention with owner Binder:563_7 (922) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=6 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 175ms
+12-22 06:30:53.306   563   634 W system_server: Long monitor contention with owner Binder:563_7 (922) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=12 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 119ms
+12-22 06:30:54.165   563  2583 E ActivityManager:   0.1% 471/installd: 0.1% user + 0% kernel / faults: 13 minor
+12-22 06:30:54.827   563   563 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 228ms
+12-22 06:30:54.838   563  1493 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 154ms
+12-22 06:30:55.306  2165  2474 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:224400003100000], [Cronetdynamite:225014190800], [Dynamiteloader:225014190000], [Dynamitemodulesa:225014190000], [Dynamitemodulesc:225014190000], [Googlecertificates:225014190000], [Mapsdynamite:225014190000], [Measurementdynamite:225014190000]]
+12-22 06:30:55.348   471   581 E installd: Couldn't opendir /data/app/vmdl2136371271.tmp: No such file or directory
+12-22 06:30:55.349   471   581 E installd: Failed to delete /data/app/vmdl2136371271.tmp: No such file or directory
+12-22 06:30:55.371   563   634 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-22 06:30:55.688  1138  1195 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-22 06:30:55.847  2585  2585 V AdapterServiceConfig: Adding HeadsetService
+12-22 06:30:57.158   563  1915 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher} from uid 2000
+12-22 06:30:59.044   858   913 D StartingSurfaceDrawer: addSplashScreen com.zyb.hello.zombie theme=1030007 task=12 suggestType=3
+12-22 06:30:59.625   563   795 W system_server: Long monitor contention with owner Binder:563_F (1492) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 118ms
+12-22 06:31:00.420   563   599 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.grantImplicitAccess(int, android.content.Intent, int, int, boolean) for 588ms
+12-22 06:31:00.451   563  1047 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 609ms
+12-22 06:31:00.462   563   563 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 591ms
+12-22 06:31:00.472   563  1039 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=3 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isCallerInstallerOfRecord(com.android.server.pm.parsing.pkg.AndroidPackage, int) for 516ms
+12-22 06:31:00.497   563   612 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=4 in android.content.pm.ServiceInfo com.android.server.pm.PackageManagerService$ComputerLocked.getServiceInfoBody(android.content.ComponentName, int, int, int) for 284ms
+12-22 06:31:00.522   563   602 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=5 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 145ms
+12-22 06:31:01.528  2332  2332 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.zyb.hello.zombie. Reason: package android.intent.action.PACKAGE_ADDED
+12-22 06:31:01.806  2087  2087 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) }
+12-22 06:31:02.619   563   634 E AppHibernationService: Package com.zyb.hello.zombie is not installed for user 0
+12-22 06:31:02.620   563   634 E AppHibernationService: Package com.zyb.hello.zombie is not installed for any user
+12-22 06:31:03.714   563   614 I ActivityManager: Start proc 2692:com.zyb.hello.zombie/u0a145 for pre-top-activity {com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher}
+12-22 06:31:06.024   563   563 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 356ms
+12-22 06:31:08.262  2028  2041 W putmethod.lati: Suspending all threads took: 32.095ms
+12-22 06:31:09.884   563  1837 W system_server: Long monitor contention with owner PackageManager (634) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=0 in void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.grantImplicitAccess(int, android.content.Intent, int, int, boolean) for 208ms
+12-22 06:31:09.886   563   922 W system_server: Long monitor contention with owner PackageManager (634) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 160ms
+12-22 06:31:09.939  2692  2692 V GraphicsEnvironment: ANGLE Developer option for 'com.zyb.hello.zombie' set to: 'default'
+12-22 06:31:09.998  2692  2692 I MultiDex: Installing application
+12-22 06:31:10.357  1140  1168 W oid.setupwizar: Suspending all threads took: 7.485ms
+12-22 06:31:10.403   563   600 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 06:31:10.403   563   600 D PackageManager: Clear ephemeral installer activity
+12-22 06:31:10.763  2692  2692 I FacebookInitProvider: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7422)
+12-22 06:31:10.763  2692  2692 I FacebookInitProvider: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:6939)
+12-22 06:31:12.122  2692  2766 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.Jg com.facebook.ads.redexgen.X.XM.A5b(com.facebook.ads.redexgen.X.Xn) took 140.624ms (35.56 bytecodes/s) (1400B approximate peak alloc)
+12-22 06:31:12.304  2716  2716 I MultiDex: install
+12-22 06:31:12.663  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.1A.onMeasure(int, int) took 102.134ms (1047.64 bytecodes/s) (3336B approximate peak alloc)
+12-22 06:31:12.695  2692  2766 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.LR.<clinit>() took 129.706ms (138.77 bytecodes/s) (1760B approximate peak alloc)
+12-22 06:31:12.825  2692  2739 W yb.hello.zombi: Suspending all threads took: 9.353ms
+12-22 06:31:12.986   563   612 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 373ms
+12-22 06:31:12.991   563  1835 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 147ms
+12-22 06:31:13.043  2692  2769 W yb.hello.zombi: Verification of android.media.MediaCodec$CryptoInfo com.facebook.ads.redexgen.X.3G.A0Y(com.facebook.ads.redexgen.X.Ws, int) took 234.660ms (255.69 bytecodes/s) (2632B approximate peak alloc)
+12-22 06:31:13.083   563  1837 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in int com.android.server.pm.PackageManagerService.getPackageStartability(java.lang.String, int, int) for 124ms
+12-22 06:31:13.104   563   563 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=3 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 183ms
+12-22 06:31:13.525  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.1d.A09(com.facebook.ads.redexgen.X.Xo, java.util.EnumSet) took 144.553ms (2933.17 bytecodes/s) (10864B approximate peak alloc)
+12-22 06:31:13.809   563   563 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService.getInstallerPackageName(java.lang.String) for 229ms
+12-22 06:31:13.847   563  1589 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 188ms
+12-22 06:31:13.915  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.1i.A0j(com.facebook.ads.redexgen.X.Xo) took 141.756ms (691.33 bytecodes/s) (3272B approximate peak alloc)
+12-22 06:31:14.154   563   602 D CompanionDeviceManagerService: onPackageModified(packageName = com.zyb.hello.zombie)
+12-22 06:31:14.299  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.1v.<clinit>() took 229.080ms (877.42 bytecodes/s) (3584B approximate peak alloc)
+12-22 06:31:14.717   563  2691 E ActivityManager:  +0% 2692/com.zyb.hello.zombie: 0% user + 0% kernel
+12-22 06:31:15.170  2692  2769 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.2g.A00() took 296.002ms (354.73 bytecodes/s) (3688B approximate peak alloc)
+12-22 06:31:15.364  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.2g.A05(int) took 192.579ms (514.07 bytecodes/s) (3592B approximate peak alloc)
+12-22 06:31:15.518   563   658 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=0 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 454ms
+12-22 06:31:15.527   563  1039 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=1 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 304ms
+12-22 06:31:15.641   563  1858 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=2 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 418ms
+12-22 06:31:15.713   563  1255 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=4 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 404ms
+12-22 06:31:15.769   563  1493 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=5 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 490ms
+12-22 06:31:15.780   563   922 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=6 in int com.android.server.pm.PackageManagerService.getPackageStartability(java.lang.String, int, int) for 350ms
+12-22 06:31:15.887   563   612 W system_server: Long monitor contention with owner Binder:563_13 (1589) at boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.userNeedsBadging(int)(PackageManagerService.java:27538) waiters=3 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 659ms
+12-22 06:31:16.423  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.32.<init>(java.lang.String, int) took 173.918ms (373.74 bytecodes/s) (2696B approximate peak alloc)
+12-22 06:31:16.973  2692  2769 W yb.hello.zombi: Verification of boolean com.facebook.ads.redexgen.X.3M.A0a(int) took 116.029ms (2016.73 bytecodes/s) (5760B approximate peak alloc)
+12-22 06:31:17.210  2692  2692 W yb.hello.zombie: type=1400 audit(0.0:12): avc: denied { getattr } for path="/dev/pmsg0" dev="tmpfs" ino=353 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.zyb.hello.zombie
+12-22 06:31:17.342   563  1915 W system_server: Long monitor contention with owner Binder:563_2 (600) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 113ms
+12-22 06:31:17.490  2692  2769 W yb.hello.zombi: Verification of java.util.Set com.facebook.ads.redexgen.X.3j.A02(org.json.JSONObject) took 108.120ms (2164.25 bytecodes/s) (6376B approximate peak alloc)
+12-22 06:31:17.932  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.44.A02() took 122.204ms (1530.22 bytecodes/s) (5104B approximate peak alloc)
+12-22 06:31:18.928   563   602 D CompanionDeviceManagerService: onPackageModified(packageName = com.zyb.hello.zombie)
+12-22 06:31:18.962  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.4l.A0W(int, boolean) took 136.402ms (359.23 bytecodes/s) (2304B approximate peak alloc)
+12-22 06:31:19.162  2692  2692 W yb.hello.zombie: type=1400 audit(0.0:13): avc: denied { read } for name="u:object_r:qemu_hw_prop:s0" dev="tmpfs" ino=222 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:qemu_hw_prop:s0 tclass=file permissive=0 app=com.zyb.hello.zombie
+12-22 06:31:19.252  2692  2769 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.4x.A04() took 118.733ms (909.60 bytecodes/s) (3072B approximate peak alloc)
+12-22 06:31:19.782  2692  2739 W yb.hello.zombi: Suspending all threads took: 7.149ms
+12-22 06:31:19.878  2692  2692 E DoodleAds:   AppLovinSdk.initializeSdk failed!   AppLovinSdk class not found
+12-22 06:31:20.123  2692  2739 W yb.hello.zombi: Suspending all threads took: 20.748ms
+12-22 06:31:20.223  2692  2769 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.6S com.facebook.ads.redexgen.X.6S.A00(android.content.Context, com.facebook.ads.redexgen.X.6C) took 145.955ms (143.88 bytecodes/s) (2088B approximate peak alloc)
+12-22 06:31:20.710   563   602 W system_server: Long monitor contention with owner PackageManager (634) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 210ms
+12-22 06:31:20.754   563  1915 W system_server: Long monitor contention with owner PackageManager (634) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=1 in void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.grantImplicitAccess(int, android.content.Intent, int, int, boolean) for 235ms
+12-22 06:31:21.093  2692  2769 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.8G.A0D(int, android.os.Bundle) took 131.273ms (4456.33 bytecodes/s) (15952B approximate peak alloc)
+12-22 06:31:21.829  2028  2244 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():82 DownloadSlicing#getSlices() : Locale = [en_US]
+12-22 06:31:22.370   563   575 W system_server: Suspending all threads took: 78.045ms
+12-22 06:31:22.609  2028  2244 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():229 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_us_2021062100_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+12-22 06:31:22.577   563  2691 E ActivityManager:   83% 2692/com.zyb.hello.zombie: 48% user + 34% kernel / faults: 4803 minor 12 major
+12-22 06:31:22.710   563  1716 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 595ms
+12-22 06:31:22.730   563  1589 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in int com.android.server.pm.PackageManagerService.getPackageStartability(java.lang.String, int, int) for 674ms
+12-22 06:31:22.732   563  1858 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 641ms
+12-22 06:31:22.779   563   612 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=3 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 627ms
+12-22 06:31:24.276   343  2295 E IPCThreadState: attemptIncStrongHandle(116): Not supported
+12-22 06:31:24.277   343  2587 E IPCThreadState: attemptIncStrongHandle(110): Not supported
+12-22 06:31:24.289   343  2295 E IPCThreadState: attemptIncStrongHandle(113): Not supported
+12-22 06:31:24.289   343  2587 E IPCThreadState: attemptIncStrongHandle(107): Not supported
+12-22 06:31:24.302   343  2295 E IPCThreadState: attemptIncStrongHandle(105): Not supported
+12-22 06:31:24.302   343  2295 E IPCThreadState: attemptIncStrongHandle(108): Not supported
+12-22 06:31:24.303   343  2295 E IPCThreadState: attemptIncStrongHandle(106): Not supported
+12-22 06:31:24.303   343  1907 E IPCThreadState: attemptIncStrongHandle(117): Not supported
+12-22 06:31:24.303   343  1907 E IPCThreadState: attemptIncStrongHandle(114): Not supported
+12-22 06:31:24.304   343  1907 E IPCThreadState: attemptIncStrongHandle(112): Not supported
+12-22 06:31:24.304   343  1037 E IPCThreadState: attemptIncStrongHandle(104): Not supported
+12-22 06:31:24.304   343  1037 E IPCThreadState: attemptIncStrongHandle(111): Not supported
+12-22 06:31:24.304   343  1037 E IPCThreadState: attemptIncStrongHandle(109): Not supported
+12-22 06:31:25.816  2692  2739 W yb.hello.zombi: Suspending all threads took: 5.586ms
+12-22 06:31:25.966   563  1493 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at android.util.ArraySet com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getEnabledComponents(java.lang.String, int)(PackageManagerService.java:27871) waiters=0 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 358ms
+12-22 06:31:27.041  2692  2739 W yb.hello.zombi: Suspending all threads took: 11.482ms
+12-22 06:31:27.290  2692  2739 W yb.hello.zombi: Suspending all threads took: 42.820ms
+12-22 06:31:28.238  2809  2819 W m.android.phon: Suspending all threads took: 81.219ms
+12-22 06:31:30.698   563  1296 E IPCThreadState: binder thread pool (31 threads) starved for 125 ms
+12-22 06:31:31.107   563   612 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-22 06:31:32.034  2165  2786 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:224400003100000], [Cronetdynamite:225014190800], [Dynamiteloader:225014190000], [Dynamitemodulesa:225014190000], [Dynamitemodulesc:225014190000], [Googlecertificates:225014190000], [Mapsdynamite:225014190000], [Measurementdynamite:225014190000]]
+12-22 06:31:32.148   563  1702 I ActivityManager: Killing 2692:com.zyb.hello.zombie/u0a145 (adj 0): depends on provider com.google.android.gms/.chimera.container.GmsModuleProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-22 06:31:36.611   563   614 I ActivityManager: Start proc 2867:com.zyb.hello.zombie/u0a145 for top-activity {com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher}
+12-22 06:31:38.117   563   613 W system_server: Long monitor contention with owner Binder:563_1F (1858) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 117ms
+12-22 06:31:40.505  2165  2787 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:224400003100000], [Cronetdynamite:225014190800], [Dynamiteloader:225014190000], [Dynamitemodulesa:225014190000], [Dynamitemodulesc:225014190000], [Googlecertificates:225014190000], [Mapsdynamite:225014190000], [Measurementdynamite:225014190000]]
+12-22 06:31:42.282  2867  2867 V GraphicsEnvironment: ANGLE Developer option for 'com.zyb.hello.zombie' set to: 'default'
+12-22 06:31:42.316  2867  2867 I MultiDex: Installing application
+12-22 06:31:43.637  2867  2867 I FacebookInitProvider: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7422)
+12-22 06:31:43.637  2867  2867 I FacebookInitProvider: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:6939)
+12-22 06:31:44.190   563   924 W system_server: Long monitor contention with owner Binder:563_E (1485) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=0 in int com.android.server.pm.PackageManagerService.getPackageStartability(java.lang.String, int, int) for 413ms
+12-22 06:31:44.326   563  1493 W system_server: Long monitor contention with owner Binder:563_E (1485) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=2 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 479ms
+12-22 06:31:44.775  2867  2894 W yb.hello.zombi: Suspending all threads took: 25.656ms
+12-22 06:31:47.045   563  1296 W PackageManager: Cannot suspend the platform package: android
+12-22 06:31:47.263   563  1296 W PackageManager: Cannot suspend package "com.google.android.permissioncontroller": required for permissions management
+12-22 06:31:47.264   563  1296 W PackageManager: Cannot suspend package "com.android.dialer": is the default dialer
+12-22 06:31:47.264   563  1296 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
+12-22 06:31:47.479   563  1296 W PackageManager: Cannot suspend package "com.google.android.apps.nexuslauncher": contains the active launcher
+12-22 06:31:48.500  2585  2585 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:31:48.674  2867  2867 W yb.hello.zombie: type=1400 audit(0.0:14): avc: denied { getattr } for path="/dev/pmsg0" dev="tmpfs" ino=353 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.zyb.hello.zombie
+12-22 06:31:48.660   563   612 W system_server: Long monitor contention with owner Binder:563_D (1296) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 123ms
+12-22 06:31:49.216   858   858 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
+12-22 06:31:49.302  2909  2909 I CarUiInstaller: CarUiInstaller started for com.android.managedprovisioning
+12-22 06:31:50.578  2867  2867 W yb.hello.zombie: type=1400 audit(0.0:15): avc: denied { read } for name="u:object_r:qemu_hw_prop:s0" dev="tmpfs" ino=222 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:qemu_hw_prop:s0 tclass=file permissive=0 app=com.zyb.hello.zombie
+12-22 06:31:50.677  2867  2867 E DoodleAds:   AppLovinSdk.initializeSdk failed!   AppLovinSdk class not found
+12-22 06:31:51.949   858   858 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|17303299|com.android.wifi|1000
+12-22 06:31:53.613   858   858 D InterruptionStateProvider: No heads up: unimportant notification: -1|android|55|null|1000
+12-22 06:31:53.819   563  1296 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 06:31:53.820   563  1296 D PackageManager: Clear ephemeral installer activity
+12-22 06:31:54.255   563  1718 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 06:31:54.255   563  1718 D PackageManager: Clear ephemeral installer activity
+12-22 06:31:54.367   858   858 D InterruptionStateProvider: No heads up: unimportant notification: -1|android|55|null|1000
+12-22 06:31:54.516   858   858 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|17303299|com.android.wifi|1000
+12-22 06:31:55.791  2165  2965 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-22 06:31:55.793  2165  2965 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 06:31:55.793  2165  2965 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+=== [orig] process alive?
+2867
+=== [orig] logcat (verify / modmenu / fatal)
+12-22 06:28:51.822  1297  1297 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:30:04.982  1594  1594 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:30:39.938  2273  2273 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:31:48.500  2585  2585 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+=== [orig] crash file (mod diagnostic build)
+ls: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/: No such file or directory
+cat: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt: No such file or directory
+=== [orig] screenshot analysis
+[0;93m2026-12-22 06:32:05.300319376 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+size: 1080x2340
+dominant colours (count, rgb):
+     574  rgb(0, 0, 0)  #000000
+      47  rgb(17, 17, 17)  #111111
+      41  rgb(197, 198, 201)  #c5c6c9
+      38  rgb(5, 5, 5)  #050505
+      35  rgb(246, 246, 248)  #f6f6f8
+      31  rgb(235, 235, 238)  #ebebee
+ascii (dark = #):
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ###..........................      ..###
+  ##+                                  +##
+  ##+                                  +##
+  ###.  .                             .###
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########+######################+########
+ocr (4 boxes):
+ocr unavailable: TypeError('must be real number, not str')
+late screencap size=52039
+[0;93m2026-12-22 06:33:05.555249899 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+size: 1080x2340
+dominant colours (count, rgb):
+     574  rgb(0, 0, 0)  #000000
+      47  rgb(17, 17, 17)  #111111
+      41  rgb(197, 198, 201)  #c5c6c9
+      38  rgb(5, 5, 5)  #050505
+      35  rgb(246, 246, 248)  #f6f6f8
+      31  rgb(235, 235, 238)  #ebebee
+ascii (dark = #):
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ###..........................      ..###
+  ##+                                  +##
+  ##+                                  +##
+  ###.  .                             .###
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########+######################+########
+ocr (4 boxes):
+ocr unavailable: TypeError('must be real number, not str')
+=== [mod] install out/Hello-Zombie-mod-menu.apk
+Success
+Performing Streamed Install
+Success
+install exit=0
+=== [mod] launch
+Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+launch exit=0
+  mCurrentFocus=Window{68adc5b u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=ActivityRecord{113ade7 u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher t13}
+screencap size=56375
+=== [mod] logcat
+12-22 06:35:23.015   563   613 W system_server: Long monitor contention with owner android.fg (602) at java.lang.String[] com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getSharedUserPackagesForPackage(java.lang.String, int)(PackageManagerService.java:27817) waiters=1 in boolean com.android.server.pm.PackageManagerService.isPackageAvailable(java.lang.String, int) for 175ms
+12-22 06:35:23.080   858   858 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
+12-22 06:35:23.255  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Ok.A00(android.view.View) took 248.538ms (261.53 bytecodes/s) (2728B approximate peak alloc)
+12-22 06:35:23.418  4102  4149 W yb.hello.zombi: Verification of org.json.JSONObject com.facebook.ads.redexgen.X.Or.A02() took 147.201ms (509.51 bytecodes/s) (2480B approximate peak alloc)
+12-22 06:35:23.706  4102  4149 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.Oz.A00(int, int, int) took 208.665ms (138.98 bytecodes/s) (1856B approximate peak alloc)
+12-22 06:35:23.926  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.P4.<init>(com.facebook.ads.redexgen.X.Xo, com.facebook.ads.redexgen.X.18, com.facebook.ads.redexgen.X.Jg, int) took 148.395ms (923.21 bytecodes/s) (3752B approximate peak alloc)
+12-22 06:35:24.252  4102  4149 W yb.hello.zombi: Verification of android.webkit.WebResourceResponse com.facebook.ads.redexgen.X.P7.A00(com.facebook.ads.redexgen.X.Xo, android.webkit.WebResourceRequest, android.net.Uri, java.lang.String, java.util.HashMap) took 238.395ms (1359.08 bytecodes/s) (8896B approximate peak alloc)
+12-22 06:35:24.546  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.PG com.facebook.ads.redexgen.X.PH.A00(com.facebook.ads.redexgen.X.Xo, org.json.JSONObject, com.facebook.ads.redexgen.X.7U, com.facebook.ads.redexgen.X.Jo, com.facebook.ads.redexgen.X.Or, boolean) took 105.108ms (2264.33 bytecodes/s) (5664B approximate peak alloc)
+12-22 06:35:25.106  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.QE.onClick(android.view.View) took 108.553ms (773.81 bytecodes/s) (3152B approximate peak alloc)
+12-22 06:35:25.365  4102  4149 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.QZ.A01(com.facebook.ads.redexgen.X.AM) took 107.569ms (715.82 bytecodes/s) (2256B approximate peak alloc)
+12-22 06:35:25.532  4102  4102 E DoodleAds:   AdRegistration.initialize failed!   AdRegistration class not found
+12-22 06:35:25.542  4102  4102 D DoodleAds:  DoodleBI  configBiListener
+12-22 06:35:25.544  4102  4102 E DoodleAds:  com.doodlemobile.helper.VungleAdsManager  dispose  failed!   ClassNotFound
+12-22 06:35:25.544  4102  4102 D DoodleAds:  UnityAds   UnityAds dispose
+12-22 06:35:25.545  4102  4102 E DoodleAds:  com.doodlemobile.helper.IronSourceAdsManager  dispose  failed!   ClassNotFound
+12-22 06:35:25.900  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Ri.<init>(com.facebook.ads.redexgen.X.Xo, com.facebook.ads.NativeBannerAd, com.facebook.ads.redexgen.X.K6, com.facebook.ads.redexgen.X.K7, com.facebook.ads.MediaView, com.facebook.ads.AdOptionsView) took 122.002ms (1696.68 bytecodes/s) (6952B approximate peak alloc)
+12-22 06:35:26.007  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Rk.<init>(com.facebook.ads.redexgen.X.Rl) took 105.912ms (56.65 bytecodes/s) (1496B approximate peak alloc)
+12-22 06:35:26.204  4102  4267 I AdInternalSettings: When testing your app with Facebook's ad units you must specify the device hashed ID to ensure the delivery of test ads, add the following code before loading an ad: AdSettings.addTestDevice("bc3d6db9-0e63-4ff8-8275-8e83de31d98a");
+12-22 06:35:26.447   563  1837 W system_server: Long monitor contention with owner Binder:563_A (1039) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=1 in int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getUidTargetSdkVersion(int) for 292ms
+12-22 06:35:26.713  2165  2165 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+12-22 06:35:26.722  2165  2165 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+12-22 06:35:26.729  3865  4240 I ExperimentPackageManage: Package com.google.android.adservices name not found! Using module version.
+12-22 06:35:26.735  4102  4149 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.S9.A00(int, int, int) took 161.134ms (179.97 bytecodes/s) (1856B approximate peak alloc)
+12-22 06:35:26.846  4102  4267 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.bD.A00(int, int, int) took 140.608ms (206.25 bytecodes/s) (1856B approximate peak alloc)
+12-22 06:35:26.988  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.SN.onMeasure(int, int) took 166.588ms (858.40 bytecodes/s) (4424B approximate peak alloc)
+12-22 06:35:27.229  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Sc.<init>(com.facebook.ads.redexgen.X.Od) took 147.529ms (1586.13 bytecodes/s) (7432B approximate peak alloc)
+12-22 06:35:27.743   563   924 W system_server: Long monitor contention with owner Binder:563_1D (1837) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 137ms
+12-22 06:35:28.131  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.TE.A0H() took 342.171ms (1288.83 bytecodes/s) (10248B approximate peak alloc)
+12-22 06:35:28.192  4102  4102 E DoodleAds:  com.doodlemobile.helper.IronSourceAdsManager  onResume  failed!   ClassNotFound
+12-22 06:35:28.192  4102  4102 D DoodleAds:  VideoAdsManager    onResume
+12-22 06:35:28.355  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.TE.A0X(boolean) took 142.444ms (1123.25 bytecodes/s) (4832B approximate peak alloc)
+12-22 06:35:28.565  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.TG.AAL() took 143.115ms (768.61 bytecodes/s) (3336B approximate peak alloc)
+12-22 06:35:29.512  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.UD.initialize(android.content.Context, com.facebook.ads.MediaViewVideoRenderer, com.facebook.ads.internal.api.MediaViewVideoRendererApi, int) took 206.816ms (1324.85 bytecodes/s) (8616B approximate peak alloc)
+12-22 06:35:29.850  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.UJ.ACh() took 200.395ms (324.36 bytecodes/s) (2592B approximate peak alloc)
+12-22 06:35:30.134  4102  4149 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.Ud.A5Y(java.lang.String, java.lang.String) took 104.578ms (344.24 bytecodes/s) (1944B approximate peak alloc)
+12-22 06:35:30.392  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Ug.A08(boolean) took 215.477ms (2492.14 bytecodes/s) (12128B approximate peak alloc)
+12-22 06:35:30.590  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Uh.ACv(com.facebook.ads.redexgen.X.Hi) took 136.850ms (270.37 bytecodes/s) (2296B approximate peak alloc)
+12-22 06:35:30.861  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Uu.close() took 111.192ms (8.99 bytecodes/s) (1240B approximate peak alloc)
+12-22 06:35:31.890  4102  4149 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.VS.ADX(com.facebook.ads.redexgen.X.AZ, com.facebook.ads.redexgen.X.Ws, boolean) took 164.672ms (910.90 bytecodes/s) (4832B approximate peak alloc)
+12-22 06:35:32.402  4102  4117 W yb.hello.zombi: Suspending all threads took: 71.760ms
+12-22 06:35:32.487  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Vl.<init>(int, int) took 181.824ms (88.00 bytecodes/s) (1720B approximate peak alloc)
+12-22 06:35:32.855  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Vl.A0F() took 364.371ms (161.92 bytecodes/s) (2488B approximate peak alloc)
+12-22 06:35:33.083  3865  4240 W ConfiguratorPhenotypeUt: Package com.google.android.adservices name not found! Using module version. [CONTEXT service_id=204 ]
+12-22 06:35:33.166  4102  4149 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.Vl.ADU(com.facebook.ads.redexgen.X.Cd, com.facebook.ads.redexgen.X.Cj) took 124.767ms (2861.32 bytecodes/s) (8480B approximate peak alloc)
+12-22 06:35:33.640  4102  4149 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.Vr.ADU(com.facebook.ads.redexgen.X.Cd, com.facebook.ads.redexgen.X.Cj) took 279.283ms (1263.95 bytecodes/s) (7568B approximate peak alloc)
+12-22 06:35:33.880  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.internal.exoplayer2.Format com.facebook.ads.redexgen.X.Vx.A00(java.lang.String, com.facebook.ads.redexgen.X.Do, com.facebook.ads.redexgen.X.Do, com.facebook.ads.redexgen.X.Do) took 107.330ms (5459.76 bytecodes/s) (10992B approximate peak alloc)
+12-22 06:35:34.529  4102  4149 W yb.hello.zombi: Verification of boolean com.facebook.ads.redexgen.X.W9.A0A(com.facebook.ads.redexgen.X.Ii, long, com.facebook.ads.redexgen.X.DX) took 116.968ms (1000.27 bytecodes/s) (3672B approximate peak alloc)
+12-22 06:35:34.671   563  1255 W system_server: Long monitor contention with owner Binder:563_19 (1718) at java.lang.String[] com.android.server.pm.PackageManagerService$ComputerLocked.getPackagesForUidInternalBody(int, int, int, boolean)(PackageManagerService.java:4959) waiters=1 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 132ms
+12-22 06:35:34.832  4102  4102 D DoodleAds:   BannerAdmob   banner0 create 
+12-22 06:35:35.020  4102  4220 I FA      :   adb shell setprop debug.firebase.analytics.app com.zyb.hello.zombie
+12-22 06:35:35.048  4102  4149 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.WK.A00(com.facebook.ads.redexgen.X.DF, int, long, int, com.facebook.ads.redexgen.X.Ii, int) took 354.443ms (1311.92 bytecodes/s) (11984B approximate peak alloc)
+12-22 06:35:35.073  4102  4102 D DoodleAds:   BannerAdmob   banner0  0 load request
+12-22 06:35:35.229  4102  4149 W yb.hello.zombi: Verification of android.util.Pair com.facebook.ads.redexgen.X.WK.A04(com.facebook.ads.redexgen.X.Ii, long) took 180.396ms (1175.19 bytecodes/s) (5024B approximate peak alloc)
+12-22 06:35:35.699  4102  4335 D DoodleAds:  VideoAdsManager    create video ads 6
+12-22 06:35:35.783  4102  4335 D DoodleAds:  VideoAdmobSingle  1 AdmobCreate null
+12-22 06:35:35.851  4102  4335 D UnityAds: com.unity3d.services.ads.UnityAdsImplementation.initialize() (line:65) :: ENTERED METHOD
+12-22 06:35:35.852  4102  4335 D UnityAds: com.unity3d.services.UnityServices.initialize() (line:26) :: ENTERED METHOD
+12-22 06:35:36.101  4102  4335 I UnityAds: com.unity3d.services.UnityServices.initialize() (line:33) :: Initializing Unity Services 4.14.2 (41402) with game id 2949018 in production mode, session dcae4211-6900-4059-959d-d144a0716a98
+12-22 06:35:36.195  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WK.A0J(com.facebook.ads.redexgen.X.WQ) took 644.964ms (131.79 bytecodes/s) (3152B approximate peak alloc)
+12-22 06:35:36.308  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WK.A0K(com.facebook.ads.redexgen.X.WQ) took 112.858ms (2711.37 bytecodes/s) (8728B approximate peak alloc)
+12-22 06:35:36.482  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WK.A0M(com.facebook.ads.redexgen.X.WQ, android.util.SparseArray, int, byte[]) took 123.541ms (1554.14 bytecodes/s) (5264B approximate peak alloc)
+12-22 06:35:36.622  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WK.A0V(com.facebook.ads.redexgen.X.Ii, com.facebook.ads.redexgen.X.Ii, java.lang.String, com.facebook.ads.redexgen.X.DQ) took 137.332ms (2031.57 bytecodes/s) (6376B approximate peak alloc)
+12-22 06:35:36.960  4102  4149 W yb.hello.zombi: Verification of boolean com.facebook.ads.redexgen.X.WK.A0Z(com.facebook.ads.redexgen.X.Cd) took 129.626ms (4034.68 bytecodes/s) (11264B approximate peak alloc)
+12-22 06:35:37.260  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.WS com.facebook.ads.redexgen.X.WR.A03(com.facebook.ads.redexgen.X.Cd) took 138.763ms (1225.11 bytecodes/s) (4160B approximate peak alloc)
+12-22 06:35:37.642  4102  4149 W yb.hello.zombi: Verification of boolean com.facebook.ads.redexgen.X.WR.A07(com.facebook.ads.redexgen.X.Cd, boolean) took 189.637ms (1349.94 bytecodes/s) (7552B approximate peak alloc)
+12-22 06:35:37.810  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WU.<init>(int) took 162.006ms (55.55 bytecodes/s) (1488B approximate peak alloc)
+12-22 06:35:38.134  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WU.A08(com.facebook.ads.redexgen.X.Cd, com.facebook.ads.redexgen.X.Cy, int) took 130.476ms (5096.72 bytecodes/s) (11856B approximate peak alloc)
+12-22 06:35:38.365  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.WU.A0K(int, int, com.facebook.ads.redexgen.X.Cd) took 199.382ms (4594.18 bytecodes/s) (18016B approximate peak alloc)
+12-22 06:35:38.569  4102  4149 W yb.hello.zombi: Verification of boolean com.facebook.ads.redexgen.X.WX.ADW(com.facebook.ads.redexgen.X.Cd) took 197.680ms (1977.94 bytecodes/s) (8184B approximate peak alloc)
+12-22 06:35:38.600   563  1255 D ConnectivityService: requestNetwork for uid/pid:10146/4102 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.zyb.hello.zombie] ]] callback flags: 0 priority: 2147483647
+12-22 06:35:39.224  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.CL com.facebook.ads.redexgen.X.Wo.A2P(android.os.Looper, com.facebook.ads.internal.exoplayer2.drm.DrmInitData) took 427.144ms (522.07 bytecodes/s) (8600B approximate peak alloc)
+12-22 06:35:39.786  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Wo.ADp(com.facebook.ads.redexgen.X.CL) took 528.728ms (100.24 bytecodes/s) (2280B approximate peak alloc)
+12-22 06:35:40.265  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Ww.flush() took 193.508ms (41.34 bytecodes/s) (1440B approximate peak alloc)
+12-22 06:35:40.426  4102  4332 I Ads     : This request is sent from a test device.
+12-22 06:35:40.710  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.X3.AA7(int, long, long) took 116.580ms (531.82 bytecodes/s) (2816B approximate peak alloc)
+12-22 06:35:40.746   563   788 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.zyb.hello.zombie] ]
+12-22 06:35:40.747   563   788 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.zyb.hello.zombie] ]
+12-22 06:35:40.748   563   788 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.zyb.hello.zombie] ]
+12-22 06:35:41.032  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.XA.A03(int, int, java.lang.String, java.lang.String) took 107.839ms (333.83 bytecodes/s) (2024B approximate peak alloc)
+12-22 06:35:41.438  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.XD.A02(java.util.Set, java.util.Set) took 380.981ms (173.24 bytecodes/s) (2688B approximate peak alloc)
+12-22 06:35:42.424  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Yz.<clinit>() took 670.602ms (5.96 bytecodes/s) (1232B approximate peak alloc)
+12-22 06:35:42.921   563  1835 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 06:35:42.922   563  1835 D PackageManager: Clear ephemeral installer activity
+12-22 06:35:43.137   563  1837 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 262ms
+12-22 06:35:43.155   563   602 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 229ms
+12-22 06:35:43.166   563  1492 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 232ms
+12-22 06:35:43.168   563  1915 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=5 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 232ms
+12-22 06:35:43.213  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Z5.<init>(android.content.Context, com.facebook.ads.redexgen.X.6C) took 499.708ms (8.00 bytecodes/s) (1400B approximate peak alloc)
+12-22 06:35:43.314   563  1835 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 06:35:43.315   563  1835 D PackageManager: Clear ephemeral installer activity
+12-22 06:35:43.329   563  1915 W system_server: Long monitor contention with owner Binder:563_A (1039) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 141ms
+12-22 06:35:43.362  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.7A com.facebook.ads.redexgen.X.Z5.A01(com.facebook.ads.redexgen.X.Z5, java.util.HashMap) took 148.865ms (33.59 bytecodes/s) (1336B approximate peak alloc)
+12-22 06:35:43.740  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.6v com.facebook.ads.redexgen.X.Z5.A0G() took 354.746ms (16.91 bytecodes/s) (1416B approximate peak alloc)
+12-22 06:35:43.900   563  1589 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 06:35:43.901   563  1589 D PackageManager: Clear ephemeral installer activity
+12-22 06:35:44.102   563  1718 W system_server: Long monitor contention with owner Binder:563_13 (1589) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 179ms
+12-22 06:35:44.113  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Z6.<init>(java.util.Enumeration) took 199.998ms (50.00 bytecodes/s) (1472B approximate peak alloc)
+12-22 06:35:44.180   563  1039 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 432ms
+12-22 06:35:44.274  4102  4149 W yb.hello.zombi: Verification of org.json.JSONObject com.facebook.ads.redexgen.X.Z6.A02(java.lang.String, org.json.JSONObject) took 156.707ms (555.17 bytecodes/s) (2760B approximate peak alloc)
+12-22 06:35:44.313   563  1835 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 442ms
+12-22 06:35:44.369   563  1589 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=4 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 239ms
+12-22 06:35:44.463   563  1915 W system_server: Long monitor contention with owner Binder:563_19 (1718) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 655ms
+12-22 06:35:45.128   563   612 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 533ms
+12-22 06:35:45.144   563   673 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 505ms
+12-22 06:35:45.154   563  1039 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 387ms
+12-22 06:35:45.156   563   563 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=4 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 232ms
+12-22 06:35:45.182   563   605 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (683) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=3 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 384ms
+12-22 06:35:45.202  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.6v com.facebook.ads.redexgen.X.Z8.A0H() took 104.971ms (57.16 bytecodes/s) (1416B approximate peak alloc)
+12-22 06:35:45.260  4102  4368 D ProfileInstaller: Installing profile for com.zyb.hello.zombie
+12-22 06:35:45.563  4102  4149 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.ZL.A06(java.lang.String) took 277.617ms (280.96 bytecodes/s) (2896B approximate peak alloc)
+12-22 06:35:46.326  4102  4102 D AndroidRuntime: Shutting down VM
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 4102
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: java.lang.NoSuchMethodError: No virtual method postDelayed(Ljava/lang/Runnable;J)V in class Landroid/os/Handler; or its super classes (declaration of 'android.os.Handler' appears in /system/framework/framework.jar!classes2.dex)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at com.zyb.modmenu.ModMenu$3.run(Unknown Source:426)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7839)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+12-22 06:35:46.369  4102  4102 W System.err: 	at com.zyb.modmenu.ModMenu$3.run(Unknown Source:426)
+12-22 06:35:46.858  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.7A com.facebook.ads.redexgen.X.aR.A5I() took 440.755ms (188.31 bytecodes/s) (3016B approximate peak alloc)
+12-22 06:35:47.048  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.7A com.facebook.ads.redexgen.X.aT.A5I() took 189.098ms (237.97 bytecodes/s) (2320B approximate peak alloc)
+12-22 06:35:47.450  4102  4149 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.aV.<clinit>() took 400.817ms (117.26 bytecodes/s) (1832B approximate peak alloc)
+12-22 06:35:47.698  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.7A com.facebook.ads.redexgen.X.aZ.A5I() took 246.461ms (247.50 bytecodes/s) (2688B approximate peak alloc)
+12-22 06:35:47.711   563  1721 W ActivityTaskManager:   Force finishing activity com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
+12-22 06:35:48.070  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.7A com.facebook.ads.redexgen.X.ac.A5I() took 328.567ms (161.31 bytecodes/s) (2480B approximate peak alloc)
+12-22 06:35:48.310  4102  4149 W yb.hello.zombi: Verification of java.lang.String com.facebook.ads.redexgen.X.aj.A04(int, int, int) took 238.024ms (121.84 bytecodes/s) (1856B approximate peak alloc)
+12-22 06:35:48.395  4102  4194 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.zyb.hello.zombie/shared_prefs/com.google.android.gms.measurement.prefs.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 1, <128: 1, <256: 1, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-22 06:35:48.654  4102  4149 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.6v com.facebook.ads.redexgen.X.aj.A0J() took 342.089ms (17.54 bytecodes/s) (1416B approximate peak alloc)
+12-22 06:35:49.319   563   605 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{113ade7 u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher t13 f}}
+12-22 06:35:49.320   563   605 W ActivityTaskManager: Activity pause timeout for ActivityRecord{113ade7 u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher t13 f}}
+12-22 06:35:51.202   563  1721 W InputManager-JNI: Input channel object '344ad7e Splash Screen com.zyb.hello.zombie (client)' was disposed without first being removed with the input manager!
+12-22 06:35:52.956   563   795 D ConnectivityService: releasing NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.zyb.hello.zombie] ] (release request)
+12-22 06:35:53.175   563   795 D ConnectivityService: releasing NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.zyb.hello.zombie] ] (release request)
+12-22 06:35:53.227   563   657 I WindowManager: WIN DEATH: Window{5d7db06 u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher}
+12-22 06:35:53.228   563   657 W InputManager-JNI: Input channel object '5d7db06 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher (client)' was disposed without first being removed with the input manager!
+12-22 06:35:53.852   563   925 W system_server: Long monitor contention with owner PackageManager (634) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 490ms
+12-22 06:35:53.901   563   606 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 320ms
+12-22 06:35:53.934   563  1493 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 308ms
+12-22 06:35:53.938   563  1721 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 344ms
+12-22 06:35:53.943   563   599 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=4 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 247ms
+12-22 06:35:53.958   563  1915 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=5 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 238ms
+12-22 06:35:53.971   563  1835 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=8 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 181ms
+12-22 06:35:53.989   563  1702 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 425ms
+12-22 06:35:54.079   563  1838 W system_server: Long monitor contention with owner Binder:563_9 (925) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=10 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 205ms
+12-22 06:35:56.711   563  1589 I ActivityManager: Process com.zyb.hello.zombie (pid 4102) has died: prcp CRE 
+=== [mod] process alive?
+=== [mod] logcat (verify / modmenu / fatal)
+12-22 06:28:51.822  1297  1297 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:30:04.982  1594  1594 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:30:39.938  2273  2273 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:31:48.500  2585  2585 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:33:15.246  3157  3157 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:33:37.519  3357  3357 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 06:35:46.326  4102  4102 D AndroidRuntime: Shutting down VM
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 4102
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: java.lang.NoSuchMethodError: No virtual method postDelayed(Ljava/lang/Runnable;J)V in class Landroid/os/Handler; or its super classes (declaration of 'android.os.Handler' appears in /system/framework/framework.jar!classes2.dex)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at com.zyb.modmenu.ModMenu$3.run(Unknown Source:426)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7839)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-22 06:35:46.367  4102  4102 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+12-22 06:35:46.369  4102  4102 W System.err: 	at com.zyb.modmenu.ModMenu$3.run(Unknown Source:426)
+12-22 06:35:57.053  4200  4200 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
