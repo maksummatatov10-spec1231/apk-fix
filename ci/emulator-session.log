@@ -1,0 +1,562 @@
+=== Tue Dec 22 07:07:21 UTC 2026 image=system-images;android-31;google_apis;x86_64
+=== binaries
+/opt/android-sdk/platform-tools/adb
+/opt/android-sdk/cmdline-tools/latest/bin/avdmanager
+/opt/android-sdk/emulator/emulator
+=== avdmanager create
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86_64
+avdmanager exit=0
+total 16
+drwxr-xr-x 3 runner runner 4096 Dec 22 07:07 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 07:07 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 07:07 test.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 07:07 test.ini
+avd.ini.encoding=UTF-8
+path=/home/runner/.android/avd/test.avd
+target=android-31
+=== emulator start
+HOME=/home/runner ANDROID_AVD_HOME=/home/runner/.android/avd
+Available Android Virtual Devices:
+    Name: test
+  Device: pixel_5 (Google)
+    Path: /home/runner/.android/avd/test.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 12.0 ("S") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
+/home/runner/.android/avd/test.ini
+/home/runner/.android/avd/test.avd
+emulator pid=2777
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+emulator-5554	offline
+
+=== wait for device
+wait-for-device exit=0
+sdk=31
+abi=x86_64
+abilist=x86_64,arm64-v8a
+=== [orig] install Hello-Zombie.apk
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Performing Streamed Install
+Success
+install exit=0
+=== [orig] launch
+Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+launch exit=0
+  mCurrentFocus=Window{682fa4c u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=ActivityRecord{a254666 u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher t12}
+screencap size=48985
+=== [orig] logcat
+12-22 07:22:19.679   573   834 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 717ms
+12-22 07:22:19.688   573  1781 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 452ms
+12-22 07:22:19.699   573   608 W system_server: Long monitor contention with owner Binder:573_16 (1781) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 292ms
+12-22 07:22:22.144   573   617 W system_server: Long monitor contention with owner PackageManager (646) at com.android.server.pm.parsing.pkg.AndroidPackage com.android.server.pm.PackageManagerService$ComputerLocked.getPackage(java.lang.String)(PackageManagerService.java:4904) waiters=0 in android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService$ComputerLocked.getApplicationInfoInternalBody(java.lang.String, int, int, int) for 549ms
+12-22 07:22:22.245   573  1847 W system_server: Long monitor contention with owner PackageManager (646) at com.android.server.pm.parsing.pkg.AndroidPackage com.android.server.pm.PackageManagerService$ComputerLocked.getPackage(java.lang.String)(PackageManagerService.java:4904) waiters=1 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 582ms
+12-22 07:22:22.647   573   585 W system_server: Suspending all threads took: 48.056ms
+12-22 07:22:25.983   573  1847 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.am.OomAdjuster.updateOomAdjLocked(java.lang.String)(OomAdjuster.java:534) waiters=1 in boolean com.android.server.am.ActivityManagerService.isUidActive(int, java.lang.String) for 148ms
+12-22 07:22:26.489   476   590 E installd: Couldn't opendir /data/app/vmdl1037382596.tmp: No such file or directory
+12-22 07:22:26.490   476   590 E installd: Failed to delete /data/app/vmdl1037382596.tmp: No such file or directory
+12-22 07:22:26.503   573   646 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+12-22 07:22:27.770   573  1847 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:22:27.770   573  1847 D PackageManager: Clear ephemeral installer activity
+12-22 07:22:28.825   573  1802 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:22:28.826   573  1802 D PackageManager: Clear ephemeral installer activity
+12-22 07:22:30.562   573  1847 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher} from uid 2000
+12-22 07:22:30.605  1289  1338 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-22 07:22:31.276   897   985 D StartingSurfaceDrawer: addSplashScreen com.zyb.hello.zombie theme=1030007 task=12 suggestType=3
+12-22 07:22:33.756   573  2803 E ActivityManager:   0.1% 476/installd: 0% user + 0.1% kernel
+12-22 07:22:36.566  2928  2938 W .apps.wellbein: Suspending all threads took: 29.551ms
+12-22 07:22:36.730   345  2578 E IPCThreadState: attemptIncStrongHandle(103): Not supported
+12-22 07:22:36.730   345  2578 E IPCThreadState: attemptIncStrongHandle(107): Not supported
+12-22 07:22:36.731   345  2578 E IPCThreadState: attemptIncStrongHandle(109): Not supported
+12-22 07:22:36.731   345  2578 E IPCThreadState: attemptIncStrongHandle(106): Not supported
+12-22 07:22:36.731   345  2578 E IPCThreadState: attemptIncStrongHandle(110): Not supported
+12-22 07:22:36.732   345  2578 E IPCThreadState: attemptIncStrongHandle(108): Not supported
+12-22 07:22:36.741   345   350 E IPCThreadState: attemptIncStrongHandle(111): Not supported
+12-22 07:22:36.741   345   350 E IPCThreadState: attemptIncStrongHandle(105): Not supported
+12-22 07:22:36.742   345   350 E IPCThreadState: attemptIncStrongHandle(113): Not supported
+12-22 07:22:36.742   345   350 E IPCThreadState: attemptIncStrongHandle(114): Not supported
+12-22 07:22:36.742   345   350 E IPCThreadState: attemptIncStrongHandle(115): Not supported
+12-22 07:22:36.760   345  2578 E IPCThreadState: attemptIncStrongHandle(104): Not supported
+12-22 07:22:36.941   345  1151 E IPCThreadState: attemptIncStrongHandle(112): Not supported
+12-22 07:22:39.930  2482  2723 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 0 mNumOfOffloadedScanFilterSupported = 0 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 0 mTotNumOfTrackableAdv = 0 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0
+12-22 07:22:40.143   573   626 I ActivityManager: Start proc 2959:com.zyb.hello.zombie/u0a145 for pre-top-activity {com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher}
+12-22 07:22:41.790  2928  2928 I MultiDex: install
+12-22 07:22:41.992   573   646 E AppHibernationService: Package com.zyb.hello.zombie is not installed for user 0
+12-22 07:22:42.328   573   646 E AppHibernationService: Package com.zyb.hello.zombie is not installed for any user
+12-22 07:22:42.593  2834  2849 W putmethod.lati: Suspending all threads took: 16.028ms
+12-22 07:22:42.812   573   624 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=1 in android.content.pm.ServiceInfo com.android.server.pm.PackageManagerService$ComputerLocked.getServiceInfoBody(android.content.ComponentName, int, int, int) for 148ms
+12-22 07:22:42.850   573  1802 W system_server: Long monitor contention with owner Binder:573_1F (2090) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 412ms
+12-22 07:22:44.315  2834  2964 I EmojiVariantsHelper: EmojiVariantsHelper.lambda$loadStickyVariantMaps$1():242 Successfully loaded emoji variant maps
+12-22 07:22:48.548   573  2090 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 819ms
+12-22 07:22:48.554   573   573 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 731ms
+12-22 07:22:48.593   573   624 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 765ms
+12-22 07:22:48.602   573   825 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=3 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 765ms
+12-22 07:22:50.293  2834  2849 W putmethod.lati: Suspending all threads took: 114.993ms
+12-22 07:22:50.429  2834  2849 W putmethod.lati: Suspending all threads took: 9.876ms
+12-22 07:22:51.483  2959  2959 V GraphicsEnvironment: ANGLE Developer option for 'com.zyb.hello.zombie' set to: 'default'
+12-22 07:22:51.598  2959  2959 I MultiDex: Installing application
+12-22 07:22:52.202   573   585 W system_server: Suspending all threads took: 16.846ms
+12-22 07:22:52.304   573   967 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:22:52.317   573   967 D PackageManager: Clear ephemeral installer activity
+12-22 07:22:53.004  2959  2959 I FacebookInitProvider: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7422)
+12-22 07:22:53.004  2959  2959 I FacebookInitProvider: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:6939)
+12-22 07:22:53.453   573   825 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in int com.android.server.pm.PackageManagerService$ComputerLocked.getPackageUidInternal(java.lang.String, int, int, int) for 702ms
+12-22 07:22:53.457   573  1908 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 728ms
+12-22 07:22:53.459   573   723 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 713ms
+12-22 07:22:55.446   573  1705 W system_server: Long monitor contention with owner Binder:573_1E (2088) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 222ms
+12-22 07:22:55.510   573   681 W system_server: Long monitor contention with owner Binder:573_1E (2088) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5699) waiters=0 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 221ms
+12-22 07:22:55.620  1707  1712 W gle.android.gm: Suspending all threads took: 136.341ms
+12-22 07:22:56.071  2928  2928 I jsr     : SslGuard completed installation.
+12-22 07:22:56.612  2959  3076 W yb.hello.zombi: Verification of com.facebook.ads.internal.api.AdOptionsViewApi com.facebook.ads.internal.dynamicloading.DynamicLoaderImpl.createAdOptionsView(android.content.Context, com.facebook.ads.NativeAdBase, com.facebook.ads.NativeAdLayout, com.facebook.ads.AdOptionsView$Orientation, int, com.facebook.ads.AdOptionsView) took 155.919ms (76.96 bytecodes/s) (1752B approximate peak alloc)
+12-22 07:22:56.991  2482  2482 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:22:57.137   573  2090 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in android.content.pm.ParceledListSlice com.android.server.pm.PackageManagerService.queryContentProviders(java.lang.String, int, int, java.lang.String) for 343ms
+12-22 07:22:57.341  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.0u.A04() took 100.573ms (696.01 bytecodes/s) (2368B approximate peak alloc)
+12-22 07:22:57.630  2959  3076 W yb.hello.zombi: Verification of java.util.Map com.facebook.ads.redexgen.X.XW.A5V(boolean) took 142.860ms (482.99 bytecodes/s) (2672B approximate peak alloc)
+12-22 07:22:57.725  2959  3104 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.4l com.facebook.ads.redexgen.X.F6.A0E(int) took 144.991ms (386.23 bytecodes/s) (2432B approximate peak alloc)
+12-22 07:22:57.806  2959  3076 W yb.hello.zombi: Verification of android.app.Activity com.facebook.ads.internal.util.activity.ActivityUtils.A00() took 113.601ms (1399.63 bytecodes/s) (5176B approximate peak alloc)
+12-22 07:22:57.959  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.F6.A0M() took 230.591ms (2064.25 bytecodes/s) (8456B approximate peak alloc)
+12-22 07:22:58.133  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.F6.A0Z() took 125.050ms (943.62 bytecodes/s) (3376B approximate peak alloc)
+12-22 07:22:58.291   573   624 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 429ms
+12-22 07:22:58.498   573  3059 E ActivityManager:   107% 2959/com.zyb.hello.zombie: 45% user + 61% kernel / faults: 5270 minor 40 major
+12-22 07:22:58.539  2959  3104 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.F6.A1C(android.view.View) took 190.507ms (68.24 bytecodes/s) (1640B approximate peak alloc)
+12-22 07:22:58.677  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.F6.A1W(int) took 100.725ms (1399.85 bytecodes/s) (3440B approximate peak alloc)
+12-22 07:22:58.859  2959  3104 W yb.hello.zombi: Verification of int com.facebook.ads.redexgen.X.F6.computeVerticalScrollExtent() took 118.536ms (691.77 bytecodes/s) (2752B approximate peak alloc)
+12-22 07:22:59.957  2959  2959 W yb.hello.zombie: type=1400 audit(0.0:12): avc: denied { getattr } for path="/dev/pmsg0" dev="tmpfs" ino=372 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=com.zyb.hello.zombie
+12-22 07:23:00.735   573   613 D CompanionDeviceManagerService: onPackageModified(packageName = com.zyb.hello.zombie)
+12-22 07:23:01.214  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.9z.setAdTitleAndDescription(java.lang.String, java.lang.String) took 177.863ms (73.09 bytecodes/s) (1520B approximate peak alloc)
+12-22 07:23:01.409  2959  3029 W yb.hello.zombi: Suspending all threads took: 59.796ms
+12-22 07:23:01.411  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.1k.<clinit>() took 178.690ms (179.08 bytecodes/s) (1952B approximate peak alloc)
+12-22 07:23:01.450   345  2958 E IPCThreadState: attemptIncStrongHandle(103): Not supported
+12-22 07:23:01.450   345  2958 E IPCThreadState: attemptIncStrongHandle(104): Not supported
+12-22 07:23:02.346  2959  3104 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.GY com.facebook.ads.redexgen.X.2x.A0b(byte[], int, boolean) took 109.808ms (819.61 bytecodes/s) (3480B approximate peak alloc)
+12-22 07:23:02.365  2959  2959 W yb.hello.zombie: type=1400 audit(0.0:13): avc: denied { read } for name="u:object_r:qemu_hw_prop:s0" dev="tmpfs" ino=222 scontext=u:r:untrusted_app:s0:c145,c256,c512,c768 tcontext=u:object_r:qemu_hw_prop:s0 tclass=file permissive=0 app=com.zyb.hello.zombie
+12-22 07:23:02.579  2959  2959 E DoodleAds:   AppLovinSdk.initializeSdk failed!   AppLovinSdk class not found
+12-22 07:23:03.351   573  1347 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 495ms
+12-22 07:23:03.353   573  2091 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=1 in int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getUidTargetSdkVersion(int) for 455ms
+12-22 07:23:04.369  2959  3104 W yb.hello.zombi: Verification of com.facebook.ads.redexgen.X.Ml com.facebook.ads.redexgen.X.56.A07() took 201.157ms (303.24 bytecodes/s) (2984B approximate peak alloc)
+12-22 07:23:04.921  2959  3029 W yb.hello.zombi: Suspending all threads took: 8.155ms
+12-22 07:23:07.041  2959  3029 W yb.hello.zombi: Suspending all threads took: 28.733ms
+12-22 07:23:07.585  2834  2849 W putmethod.lati: Suspending all threads took: 31.175ms
+12-22 07:23:08.595  3082  3082 I DownloadManager: Upgrading downloads database from version 0 to version 114, which will destroy all old data
+12-22 07:23:09.582  3114  3114 I MultiDex: install
+12-22 07:23:10.227   573  1697 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 437ms
+12-22 07:23:10.273   573   626 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in java.lang.String[] com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getSharedUserPackagesForPackage(java.lang.String, int) for 401ms
+12-22 07:23:10.277   573   573 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in android.content.pm.ServiceInfo com.android.server.pm.PackageManagerService$ComputerLocked.getServiceInfoBody(android.content.ComponentName, int, int, int) for 440ms
+12-22 07:23:11.049   573  2091 W system_server: Long monitor contention with owner android.bg (624) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 114ms
+12-22 07:23:14.861   573   613 D CompanionDeviceManagerService: onPackageModified(packageName = com.zyb.hello.zombie)
+12-22 07:23:15.623  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Ns.A01() took 122.664ms (1125.02 bytecodes/s) (3456B approximate peak alloc)
+12-22 07:23:15.937  2834  2849 W putmethod.lati: Suspending all threads took: 15.460ms
+12-22 07:23:16.281  2834  2849 W putmethod.lati: Suspending all threads took: 13.209ms
+12-22 07:23:16.975  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.QH.onClick(android.view.View) took 302.050ms (384.04 bytecodes/s) (3832B approximate peak alloc)
+12-22 07:23:17.174  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.QJ.<init>(com.facebook.ads.redexgen.X.QK, boolean) took 123.509ms (315.77 bytecodes/s) (2080B approximate peak alloc)
+12-22 07:23:17.493  3201  3213 W gle.android.gm: Suspending all threads took: 1.300s
+12-22 07:23:17.919  2959  3104 W yb.hello.zombi: Verification of void com.facebook.ads.redexgen.X.Qs.<init>(com.facebook.ads.redexgen.X.Q8) took 146.218ms (41.03 bytecodes/s) (1440B approximate peak alloc)
+12-22 07:23:17.952  2959  3029 W yb.hello.zombi: Suspending all threads took: 19.858ms
+12-22 07:23:23.862  2834  2849 W putmethod.lati: Suspending all threads took: 40.867ms
+12-22 07:23:25.001  2996  2996 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:224400003100000], [Cronetdynamite:225014190800], [Dynamiteloader:225014190000], [Dynamitemodulesa:225014190000], [Dynamitemodulesc:225014190000], [Googlecertificates:225014190000], [Mapsdynamite:225014190000], [Measurementdynamite:225014190000]]
+12-22 07:23:28.496   573   625 E ActivityManager: Timeout waiting for provider com.google.android.gms/10101 for provider com.google.android.chimera;com.google.android.gms.chimera caller=ProcessRecord{e2b1138 2959:com.zyb.hello.zombie/u0a145}
+12-22 07:23:29.393  2834  2849 W putmethod.lati: Suspending all threads took: 40.092ms
+12-22 07:23:30.527  2834  2905 I Environment: Environment.isPackageInstalled():311 com.bitstrips.imoji is not installed
+12-22 07:23:31.452   573  3181 E ActivityManager:   44% 2959/com.zyb.hello.zombie: 34% user + 10% kernel / faults: 1457 minor 1 major
+12-22 07:23:32.718   573   688 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in java.util.List com.android.server.pm.ComponentResolver.queryProviders(java.lang.String, java.lang.String, int, int, int) for 1.404s
+12-22 07:23:32.875   573  1274 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in void com.android.server.pm.PackageManagerService.notifyPackageUse(java.lang.String, int) for 1.534s
+12-22 07:23:33.190   573   624 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-22 07:23:33.229   573   688 W system_server: Long monitor contention with owner Binder:573_9 (1274) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=5 in android.content.pm.ParceledListSlice com.android.server.pm.PackageManagerService.queryContentProviders(java.lang.String, int, int, java.lang.String) for 347ms
+12-22 07:23:34.134  3184  3184 I MultiDex: install
+12-22 07:23:34.751   573   608 W system_server: Long monitor contention with owner Binder:573_10 (1697) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=0 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 409ms
+12-22 07:23:34.752   573   609 W system_server: Long monitor contention with owner Binder:573_10 (1697) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=1 in int com.android.server.pm.PackageManagerService.getPackageStartability(java.lang.String, int, int) for 407ms
+12-22 07:23:34.812   573   573 W system_server: Long monitor contention with owner Binder:573_10 (1697) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=2 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 433ms
+12-22 07:23:36.102   573   625 E ActivityManager: Timeout waiting for provider com.google.android.gms/10101 for provider com.google.android.chimera;com.google.android.gms.chimera caller=ProcessRecord{e2b1138 2959:com.zyb.hello.zombie/u0a145}
+12-22 07:23:36.115   573   967 W system_server: Long monitor contention with owner android.bg (624) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 152ms
+12-22 07:23:36.117   573  1552 W system_server: Long monitor contention with owner android.bg (624) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 159ms
+12-22 07:23:38.522  2834  2849 W putmethod.lati: Suspending all threads took: 9.853ms
+12-22 07:23:41.377  2834  2849 W putmethod.lati: Suspending all threads took: 78.988ms
+12-22 07:23:41.809   345  2578 E IPCThreadState: attemptIncStrongHandle(105): Not supported
+12-22 07:23:41.811   345  2578 E IPCThreadState: attemptIncStrongHandle(106): Not supported
+12-22 07:23:41.811   345  2578 E IPCThreadState: attemptIncStrongHandle(104): Not supported
+12-22 07:23:41.811   345  2578 E IPCThreadState: attemptIncStrongHandle(107): Not supported
+12-22 07:23:41.812   345  2578 E IPCThreadState: attemptIncStrongHandle(109): Not supported
+12-22 07:23:41.816   345  2578 E IPCThreadState: attemptIncStrongHandle(110): Not supported
+12-22 07:23:41.817   345  2578 E IPCThreadState: attemptIncStrongHandle(111): Not supported
+12-22 07:23:41.817   345  2578 E IPCThreadState: attemptIncStrongHandle(115): Not supported
+12-22 07:23:41.818   345  2578 E IPCThreadState: attemptIncStrongHandle(113): Not supported
+12-22 07:23:41.818   345  2578 E IPCThreadState: attemptIncStrongHandle(112): Not supported
+12-22 07:23:41.818   345  2578 E IPCThreadState: attemptIncStrongHandle(114): Not supported
+12-22 07:23:41.820   345  1150 E IPCThreadState: attemptIncStrongHandle(108): Not supported
+12-22 07:23:41.824   345  3306 E IPCThreadState: attemptIncStrongHandle(103): Not supported
+12-22 07:23:45.139  2834  2995 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():82 DownloadSlicing#getSlices() : Locale = [en_US]
+12-22 07:23:45.881  2996  3006 W .gms.persisten: Suspending all threads took: 26.757ms
+12-22 07:23:45.919  2834  2995 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():229 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_us_2021062100_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+12-22 07:23:47.092   573  1697 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.notifyPackageUse(java.lang.String, int) for 801ms
+12-22 07:23:47.102   573   646 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message) for 674ms
+12-22 07:23:47.950   573  1697 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=2 in void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.notifyPackageUse(java.lang.String, int) for 829ms
+12-22 07:23:47.971   573   573 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 836ms
+12-22 07:23:48.021   573  1524 W system_server: Long monitor contention with owner main (573) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 861ms
+12-22 07:23:48.494   573  2088 W system_server: Long monitor contention with owner Binder:573_8 (973) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=0 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isCallerInstallerOfRecord(com.android.server.pm.parsing.pkg.AndroidPackage, int) for 348ms
+12-22 07:23:48.680   573  1697 W system_server: Long monitor contention with owner Binder:573_8 (973) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=1 in android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService$ComputerLocked.getApplicationInfoInternalBody(java.lang.String, int, int, int) for 286ms
+12-22 07:23:48.978   573   573 W system_server: Long monitor contention with owner Binder:573_8 (973) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=2 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 696ms
+12-22 07:23:50.832   573   625 E ActivityManager: Timeout waiting for provider com.google.android.gms/10101 for provider com.google.android.chimera;com.google.android.gms.chimera caller=ProcessRecord{e2b1138 2959:com.zyb.hello.zombie/u0a145}
+=== [orig] process alive?
+2959
+=== [orig] logcat (verify / modmenu / fatal)
+12-22 07:18:42.869   885   885 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:20:54.415  2138  2138 D AndroidRuntime: Shutting down VM
+12-22 07:21:24.729  1555  1555 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:22:56.991  2482  2482 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+=== [orig] crash file (mod diagnostic build)
+ls: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/: Transport endpoint is not connected
+cat: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt: Transport endpoint is not connected
+=== [orig] screenshot analysis
+[0;93m2026-12-22 07:24:10.703662595 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+size: 1080x2340
+dominant colours (count, rgb):
+     578  rgb(0, 0, 0)  #000000
+      42  rgb(17, 17, 17)  #111111
+      41  rgb(197, 198, 201)  #c5c6c9
+      39  rgb(5, 5, 5)  #050505
+      35  rgb(246, 246, 248)  #f6f6f8
+      31  rgb(235, 235, 238)  #ebebee
+ascii (dark = #):
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ###..........................      ..###
+  ##+                                  +##
+  ##+                                  +##
+  ###.  .                             .###
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########+######################+########
+ocr (3 boxes):
+  0.89  System Ul isn't responding
+  0.89  Close app
+  0.70  Wait
+late screencap size=301987
+[0;93m2026-12-22 07:25:30.824081702 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+size: 1080x2340
+dominant colours (count, rgb):
+     216  rgb(94, 65, 75)  #5e414b
+     136  rgb(228, 227, 231)  #e4e3e7
+     107  rgb(68, 31, 49)  #441f31
+      91  rgb(89, 64, 75)  #59404b
+      89  rgb(64, 49, 58)  #40313a
+      87  rgb(20, 10, 25)  #140a19
+ascii (dark = #):
+  #+++################################++##
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  +++. .. ..   .      ...  ....       .+#+
+  ++.                                  +##
+  ++.                                  +##
+  +++.                                .+##
+  ++##+++++++++++++++++++++++++++++++#####
+  ########################################
+  ########################################
+  ############################+###########
+  ########################################
+  ###++++++++++++++++++++++++++++++++++###
+  ########################################
+  ########+######################+########
+ocr (5 boxes):
+  0.70  7:22
+  0.86  Tue, Dec 22
+  0.89  System Ul isn't responding
+  0.89  Close app
+  0.70  Wait
+=== [mod] install out/Hello-Zombie-mod-menu.apk
+Success
+Performing Streamed Install
+Success
+install exit=0
+=== [mod] launch
+Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+launch exit=0
+  mCurrentFocus=Window{682fa4c u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=ActivityRecord{fe66624 u0 com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher t13}
+screencap size=54809
+=== [mod] logcat
+12-22 07:25:59.395   573   573 W WifiService: Couldn't get PackageInfo for package:com.zyb.hello.zombie
+12-22 07:25:59.395   573   573 D WifiService: Remove settings for package:com.zyb.hello.zombie
+12-22 07:25:59.455  4005  4005 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 07:25:59.463   573   825 I PasspointManager: No app ops listener found for com.zyb.hello.zombie
+12-22 07:25:59.517  4005  4005 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-22 07:26:00.706   573   573 I ConditionProviders: Disallowing condition provider com.zyb.hello.zombie (userSet: true)
+12-22 07:26:01.131  1289  1289 D Launcher.Model: package removed received com.zyb.hello.zombie
+12-22 07:26:01.139  1289  1338 D Launcher.IconCache: android.content.pm.PackageManager$NameNotFoundException: com.zyb.hello.zombie
+12-22 07:26:01.139  1289  1338 D Launcher.IconCache: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:241)
+12-22 07:26:01.139  1289  1338 D Launcher.IconCache: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-22 07:26:01.402   573   825 D WifiConfigManager: Remove all networks for app ApplicationInfo{5ce52eb com.zyb.hello.zombie}
+12-22 07:26:01.489   573  1778 W system_server: Long monitor contention with owner android.fg (613) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 138ms
+12-22 07:26:02.390  3853  3853 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:26:02.485   573   967 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:26:02.486   573   967 D PackageManager: Clear ephemeral installer activity
+12-22 07:26:02.517   573   613 W system_server: Long monitor contention with owner Binder:573_6 (967) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 326ms
+12-22 07:26:02.608   573  1778 W system_server: Long monitor contention with owner Binder:573_6 (967) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=1 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 414ms
+12-22 07:26:02.649   573   681 W system_server: Long monitor contention with owner android.fg (613) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 394ms
+12-22 07:26:02.654   573  2091 W system_server: Long monitor contention with owner android.fg (613) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 321ms
+12-22 07:26:02.799   573  1697 W system_server: Long monitor contention with owner android.fg (613) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 422ms
+12-22 07:26:02.813   573  1815 W system_server: Long monitor contention with owner android.fg (613) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 613ms
+12-22 07:26:02.895   573   825 I PasspointManager: No app ops listener found for com.zyb.hello.zombie
+12-22 07:26:03.015   573   682 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:26:03.015   573   682 D PackageManager: Clear ephemeral installer activity
+12-22 07:26:03.102   573  1802 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:26:03.103   573  1802 D PackageManager: Clear ephemeral installer activity
+12-22 07:26:03.127   573  1802 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:26:03.128   573  1802 D PackageManager: Clear ephemeral installer activity
+12-22 07:26:03.315   573   681 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:26:03.315   573   681 D PackageManager: Clear ephemeral installer activity
+12-22 07:26:03.595   573   682 W system_server: Long monitor contention with owner Binder:573_3 (681) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 188ms
+12-22 07:26:03.679   573  1778 W system_server: Long monitor contention with owner Binder:573_3 (681) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 271ms
+12-22 07:26:03.938   573   682 W system_server: Long monitor contention with owner Binder:573_15 (1778) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 242ms
+12-22 07:26:04.117  3891  3896 W gle.android.gm: Suspending all threads took: 43.803ms
+12-22 07:26:05.125  4005  4005 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-22 07:26:05.210   573   646 W system_server: Long monitor contention with owner android.bg (624) at void com.android.server.pm.Settings$RuntimePermissionPersistence$MyHandler.handleMessage(android.os.Message)(Settings.java:5648) waiters=0 in int com.android.server.pm.PackageManagerService.getComponentEnabledSettingInternal(android.content.ComponentName, int, int) for 658ms
+12-22 07:26:05.352   573  1274 W system_server: Long monitor contention with owner android.bg (624) at void com.android.server.pm.Settings$RuntimePermissionPersistence$MyHandler.handleMessage(android.os.Message)(Settings.java:5648) waiters=2 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 366ms
+12-22 07:26:08.256  1289  1338 D Launcher.IconCache: android.content.pm.PackageManager$NameNotFoundException: com.zyb.hello.zombie
+12-22 07:26:08.256  1289  1338 D Launcher.IconCache: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:241)
+12-22 07:26:08.256  1289  1338 D Launcher.IconCache: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-22 07:26:09.428  1289  1338 D Launcher.IconCache: android.content.pm.PackageManager$NameNotFoundException: com.zyb.hello.zombie
+12-22 07:26:09.428  1289  1338 D Launcher.IconCache: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:241)
+12-22 07:26:09.428  1289  1338 D Launcher.IconCache: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-22 07:26:09.697   573   969 W system_server: Long monitor contention with owner Binder:573_15 (1778) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=1 in android.content.pm.ParceledListSlice com.android.server.pm.PackageManagerService.getDeclaredSharedLibraries(java.lang.String, int, int) for 169ms
+12-22 07:26:11.394   573  4132 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=0 in com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService.getPackageSettingForUser(java.lang.String, int, int) for 618ms
+12-22 07:26:11.611   573   682 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=1 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 818ms
+12-22 07:26:11.837   573   573 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=2 in int com.android.server.pm.PackageManagerService.getApplicationEnabledSetting(java.lang.String, int) for 1.014s
+12-22 07:26:11.930   573   613 W system_server: Long monitor contention with owner com.android.permission.util.ForegroundThread (705) at int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getApplicationEnabledState(java.lang.String, int)(PackageManagerService.java:27894) waiters=3 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isPackageSuspended(java.lang.String, int) for 1.071s
+12-22 07:26:12.437   573   613 W system_server: Long monitor contention with owner Binder:573_14 (1759) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=0 in android.content.pm.PackageInfo com.android.server.pm.PackageManagerService$ComputerLocked.getPackageInfoInternalBody(java.lang.String, long, int, int, int) for 166ms
+12-22 07:26:12.523   573   573 W system_server: Long monitor contention with owner Binder:573_14 (1759) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=1 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isEnabledAndMatches(android.content.pm.parsing.component.ParsedMainComponent, int, int) for 211ms
+12-22 07:26:13.135   573   969 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=0 in android.content.pm.ParceledListSlice com.android.server.pm.PackageManagerService.getDeclaredSharedLibraries(java.lang.String, int, int) for 508ms
+12-22 07:26:13.196   573  1759 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 563ms
+12-22 07:26:13.223   573  1908 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=2 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 510ms
+12-22 07:26:13.511   573  1524 W system_server: Long monitor contention with owner Binder:573_14 (1759) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 541ms
+12-22 07:26:13.757   573  1815 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:5915) waiters=3 in android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService$ComputerLocked.getApplicationInfoInternalBody(java.lang.String, int, int, int) for 528ms
+12-22 07:26:16.036   897   897 D InterruptionStateProvider: No heads up: unimportant notification: -1|android|55|null|1000
+12-22 07:26:16.282   573   613 D CompanionDeviceManagerService: onPackageRemoved(packageName = com.zyb.hello.zombie, uid = 10145)
+12-22 07:26:17.063   573   969 W system_server: Long monitor contention with owner Binder:573_15 (1778) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int) for 262ms
+12-22 07:26:17.083   573  1524 W system_server: Long monitor contention with owner Binder:573_15 (1778) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService$ComputerLocked.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:4936) waiters=2 in android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int) for 308ms
+12-22 07:26:18.480   897   897 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|17303299|com.android.wifi|1000
+12-22 07:26:19.912   345   873 E IPCThreadState: attemptIncStrongHandle(111): Not supported
+12-22 07:26:19.913   345   350 E IPCThreadState: attemptIncStrongHandle(106): Not supported
+12-22 07:26:19.913   345   350 E IPCThreadState: attemptIncStrongHandle(108): Not supported
+12-22 07:26:19.914   345   350 E IPCThreadState: attemptIncStrongHandle(105): Not supported
+12-22 07:26:19.914   345   350 E IPCThreadState: attemptIncStrongHandle(109): Not supported
+12-22 07:26:19.915   345   350 E IPCThreadState: attemptIncStrongHandle(107): Not supported
+12-22 07:26:19.915   345   350 E IPCThreadState: attemptIncStrongHandle(103): Not supported
+12-22 07:26:19.915   345   350 E IPCThreadState: attemptIncStrongHandle(110): Not supported
+12-22 07:26:19.916   345   350 E IPCThreadState: attemptIncStrongHandle(104): Not supported
+12-22 07:26:19.916   345   350 E IPCThreadState: attemptIncStrongHandle(112): Not supported
+12-22 07:26:19.925   345  1155 E IPCThreadState: attemptIncStrongHandle(114): Not supported
+12-22 07:26:19.925   345  1155 E IPCThreadState: attemptIncStrongHandle(115): Not supported
+12-22 07:26:19.944   345   350 E IPCThreadState: attemptIncStrongHandle(113): Not supported
+12-22 07:26:20.622  3984  4180 I AmbBrdcstRcvrServClient: enable ambient assistant: false, isWidgetInstalled: false, BlueChipSmartspaceEnabled: false
+12-22 07:26:23.818  4146  4157 W putmethod.lati: Suspending all threads took: 22.475ms
+12-22 07:26:24.686  4213  4226 W m.android.phon: Suspending all threads took: 14.651ms
+12-22 07:26:27.965  4146  4157 W putmethod.lati: Suspending all threads took: 27.186ms
+12-22 07:26:28.962  4005  4005 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:224400003100000], [Cronetdynamite:225014190800], [Dynamiteloader:225014190000], [Dynamitemodulesa:225014190000], [Dynamitemodulesc:225014190000], [Googlecertificates:225014190000], [Mapsdynamite:225014190000], [Measurementdynamite:225014190000]]
+12-22 07:26:30.711  4146  4157 W putmethod.lati: Suspending all threads took: 50.145ms
+12-22 07:26:31.645  4146  4223 I EmojiVariantsHelper: EmojiVariantsHelper.lambda$loadStickyVariantMaps$1():242 Successfully loaded emoji variant maps
+12-22 07:26:33.122  4146  4157 W putmethod.lati: Suspending all threads took: 9.755ms
+12-22 07:26:33.149   573   688 W system_server: Long monitor contention with owner PackageInstaller (680) at com.android.server.pm.InstallSource com.android.server.pm.PackageInstallerSession.getInstallSource()(PackageInstallerSession.java:3504) waiters=0 in int com.android.server.pm.PackageInstallerSession.getInstallerUid() for 16.957s
+12-22 07:26:33.715  1289  1338 D PackageUpdatedTask: Removing app iconcom.zyb.hello.zombie
+12-22 07:26:35.152   897   897 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
+12-22 07:26:35.566   573   646 I PackageManager: Integrity check passed for file:///data/app/vmdl855315399.tmp
+12-22 07:26:35.925  4146  4157 W putmethod.lati: Suspending all threads took: 43.291ms
+12-22 07:26:36.003   573   646 W Bundle  : 	at com.android.server.pm.PackageManagerService.preparePackageLI(PackageManagerService.java:20446)
+12-22 07:26:36.003   573   646 W Bundle  : 	at com.android.server.pm.PackageManagerService.installPackagesLI(PackageManagerService.java:19861)
+12-22 07:26:36.003   573   646 W Bundle  : 	at com.android.server.pm.PackageManagerService.installPackagesTracedLI(PackageManagerService.java:19246)
+12-22 07:26:36.003   573   646 W Bundle  : 	at com.android.server.pm.PackageManagerService.lambda$processInstallRequestsAsync$49$PackageManagerService(PackageManagerService.java:17313)
+12-22 07:26:36.003   573   646 W Bundle  : 	at com.android.server.pm.PackageManagerService$$ExternalSyntheticLambda57.run(Unknown Source:6)
+12-22 07:26:37.366   573   624 W system_server: Long monitor contention with owner Binder:573_14 (1759) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=2 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isPackageEphemeral(int, java.lang.String) for 191ms
+12-22 07:26:37.379   573   646 W system_server: Long monitor contention with owner Binder:573_14 (1759) at java.lang.String com.android.server.pm.PackageManagerService$ComputerLocked.getInstantAppPackageName(int)(PackageManagerService.java:4953) waiters=0 in void com.android.server.pm.PackageManagerService$PackageFreezer.<init>(com.android.server.pm.PackageManagerService, java.lang.String, int, java.lang.String) for 364ms
+12-22 07:26:38.498   573   646 I PackageManager: Permission ownership changed. Updating all permissions.
+12-22 07:26:40.913   573   646 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 07:26:40.913   573   646 D PackageManager: Clear ephemeral installer activity
+12-22 07:26:40.929   573  1781 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.withPackageSettingsSnapshotThrowing(com.android.internal.util.FunctionalUtils$ThrowingCheckedConsumer)(PackageManagerService.java:28197) waiters=1 in android.content.pm.ParceledListSlice com.android.server.pm.PackageManagerService.getDeclaredSharedLibraries(java.lang.String, int, int) for 3.329s
+12-22 07:26:40.955   573   626 W system_server: Long monitor contention with owner PackageManager (646) at void com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.withPackageSettingsSnapshotThrowing(com.android.internal.util.FunctionalUtils$ThrowingCheckedConsumer)(PackageManagerService.java:28197) waiters=0 in int com.android.server.pm.PackageManagerService.getPackageStartability(java.lang.String, int, int) for 3.372s
+12-22 07:26:41.509   573  1524 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.693s
+12-22 07:26:41.514   573  1552 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.576s
+12-22 07:26:41.555   573  1759 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=4 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.424s
+12-22 07:26:41.573   573  1651 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=5 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.240s
+12-22 07:26:41.576   573   967 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=6 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.123s
+12-22 07:26:41.589   573   688 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=7 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 2.757s
+12-22 07:26:41.594   573   969 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=8 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 2.337s
+12-22 07:26:41.624   573  1781 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=10 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 636ms
+12-22 07:26:41.643   573   626 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=11 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 641ms
+12-22 07:26:41.648   573   646 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ==/base.apk pkg=com.zyb.hello.zombie isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ==/oat classLoaderContext=PCL[]{PCL[/system/framework/org.apache.http.legacy.jar]}
+12-22 07:26:41.653   573   608 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=3 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.639s
+12-22 07:26:41.656   573  1778 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=2 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 3.701s
+12-22 07:26:41.717   573  1847 W system_server: Long monitor contention with owner Binder:573_17 (1802) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=9 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 1.392s
+12-22 07:26:41.771   476   590 V installd: DexInv: --- BEGIN '/data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ==/base.apk' ---
+12-22 07:26:41.775   476   590 V installd: Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ==/oat/x86_64/base.odex
+12-22 07:26:42.896   897   897 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.google.android.apps.wellbeing|174344743|null|10098
+12-22 07:26:43.428  4146  4207 I Environment: Environment.isPackageInstalled():311 com.bitstrips.imoji is not installed
+12-22 07:26:44.125  4306  4306 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ== --class-loader-context=PCL[]{PCL[/system/framework/org.apache.http.legacy.jar]} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+12-22 07:26:44.149  4306  4306 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~OaClW2FUO61EVe8S_ipSFA==/com.zyb.hello.zombie-XoicvLJdYj_tvgr0ekZlSQ== --class-loader-context=PCL[]{PCL[/system/framework/org.apache.http.legacy.jar]} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-22 07:26:44.996   573   625 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-22 07:26:45.003   573   625 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-22 07:26:45.004   573   625 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-22 07:26:45.013   573   625 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-22 07:26:45.014   573   625 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-22 07:26:45.193   573   625 I ActivityManager: com.google.android.packageinstaller is exempt from freezer
+12-22 07:26:45.649   573  1802 W system_server: Long monitor contention with owner android.fg (613) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 133ms
+12-22 07:26:45.772   573   626 I ActivityManager: Start proc 4316:com.google.android.packageinstaller/u0a58 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+12-22 07:26:45.790  4316  4316 W ackageinstalle: Unexpected CPU variant for X86 using defaults: x86_64
+12-22 07:26:48.271  4146  4264 E hnl     : 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-22 07:26:48.297  4316  4316 I ackageinstalle: Waiting for a blocking GC ClassLinker
+12-22 07:26:48.709  4316  4316 I ackageinstalle: WaitForGcToComplete blocked ClassLinker on Background for 368.721ms
+12-22 07:26:49.124  4316  4316 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.packageinstaller' set to: 'default'
+12-22 07:26:49.153  4005  4011 W .gms.persisten: Suspending all threads took: 222.503ms
+12-22 07:26:53.607  4287  4287 V AdapterServiceConfig: Adding HeadsetService
+12-22 07:26:54.097   573  4311 E ActivityManager:  +0% 4316/com.google.android.packageinstaller: 0% user + 0% kernel
+12-22 07:27:02.274   573  4311 E ActivityManager:   1% 4316/com.google.android.packageinstaller: 0.8% user + 0.2% kernel / faults: 94 minor
+12-22 07:27:03.921   345  1151 E IPCThreadState: attemptIncStrongHandle(108): Not supported
+12-22 07:27:03.921   345  1151 E IPCThreadState: attemptIncStrongHandle(103): Not supported
+12-22 07:27:03.929   345   873 E IPCThreadState: attemptIncStrongHandle(112): Not supported
+12-22 07:27:03.930   345   873 E IPCThreadState: attemptIncStrongHandle(114): Not supported
+12-22 07:27:03.930   345   873 E IPCThreadState: attemptIncStrongHandle(111): Not supported
+12-22 07:27:03.930   345   873 E IPCThreadState: attemptIncStrongHandle(115): Not supported
+12-22 07:27:03.931   345   873 E IPCThreadState: attemptIncStrongHandle(113): Not supported
+12-22 07:27:03.931   345   873 E IPCThreadState: attemptIncStrongHandle(109): Not supported
+12-22 07:27:03.932   345  2958 E IPCThreadState: attemptIncStrongHandle(110): Not supported
+12-22 07:27:03.932   345  2958 E IPCThreadState: attemptIncStrongHandle(106): Not supported
+12-22 07:27:03.939   345  1155 E IPCThreadState: attemptIncStrongHandle(104): Not supported
+12-22 07:27:03.945   345   349 E IPCThreadState: attemptIncStrongHandle(107): Not supported
+12-22 07:27:03.952   345   350 E IPCThreadState: attemptIncStrongHandle(105): Not supported
+12-22 07:27:06.600   573   625 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.zyb.hello.zombie flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-22 07:27:09.045   573   681 W system_server: Long monitor contention with owner Binder:573_B (1524) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=1 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 128ms
+12-22 07:27:09.093   573  2091 W system_server: Long monitor contention with owner Binder:573_B (1524) at com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer()(PackageManagerService.java:5702) waiters=0 in com.android.server.pm.PackageManagerService$Computer com.android.server.pm.PackageManagerService.snapshotComputer() for 308ms
+=== [mod] process alive?
+5716
+=== [mod] logcat (verify / modmenu / fatal)
+12-22 07:18:42.869   885   885 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:20:54.415  2138  2138 D AndroidRuntime: Shutting down VM
+12-22 07:21:24.729  1555  1555 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:22:56.991  2482  2482 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:24:55.949  3250  3250 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:26:02.390  3853  3853 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 07:27:35.696  4287  4287 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+=== [mod] crash file (mod diagnostic build)
+ls: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/: No such file or directory
+cat: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt: No such file or directory
+=== [mod] screenshot analysis
+[0;93m2026-12-22 07:32:28.151677782 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+size: 1080x2340
+dominant colours (count, rgb):
+     568  rgb(0, 0, 0)  #000000
+      49  rgb(17, 17, 17)  #111111
+      41  rgb(5, 5, 5)  #050505
+      41  rgb(194, 195, 198)  #c2c3c6
+      35  rgb(246, 246, 248)  #f6f6f8
+      32  rgb(234, 235, 238)  #eaebee
+ascii (dark = #):
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ###..........................      ..###
+  ##+                                  +##
+  ##+                                  +##
+  ###.  .                             .###
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########################################
+  ########+######################+########
+ocr (4 boxes):
+  0.80  7:30
+  0.89  System Ul isn't responding
+  0.89  Close app
+  0.70  Wait
+late screencap size=306918
+[0;93m2026-12-22 07:33:42.019228259 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+size: 1080x2340
+dominant colours (count, rgb):
+     218  rgb(94, 65, 75)  #5e414b
+     136  rgb(228, 227, 231)  #e4e3e7
+     105  rgb(68, 31, 49)  #441f31
+      91  rgb(65, 49, 58)  #41313a
+      91  rgb(89, 64, 75)  #59404b
+      87  rgb(20, 10, 25)  #140a19
+ascii (dark = #):
+  ######+++#+#######################++++##
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  ++++++++++++++++++++++++++++++++++++++++
+  +++. .. ..   .      ...  ....       .+#+
+  ++.                                  +##
+  ++.                                  +##
+  +++.                                .+##
+  ++##+++++++++++++++++++++++++++++++#####
+  ########################################
+  ########################################
+  ############################+###########
+  ########################################
+  ###++++++++++++++++++++++++++++++++++###
+  ########################################
+  ########+######################+########
+ocr (5 boxes):
+  0.79  7:33
+  0.86  Tue, Dec 22
+  0.89  System Ul isn't responding
+  0.89  Close app
+  0.70  Wait
+=== emulator.log tail
+INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a4a3e20e863d19239c82bb94076d
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6208
+INFO         |   androidboot.veritymode=enforcing
+TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
+TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
+TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
+TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
+WARNING: cannnot unmap ptr 0x7f410da01000 as it is in the protected range from 0x7f404da00000 to 0x7f410dc00000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+INFO         | setDisplayActiveConfig: id:0, 1080x2340
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 571892 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 31
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 108
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 173
+ERROR        | Failed to bind to texture: invalid color buffer.
