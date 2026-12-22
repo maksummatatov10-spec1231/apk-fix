@@ -12,7 +12,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -27,34 +27,39 @@ jobs:
           curl -fSL --retry 3 --retry-delay 3 --connect-timeout 20 \
             -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" \
             "$URL" -o "$OUT"
-          ls -l "$OUT"
+          echo "size=$(stat -c%s "$OUT")"
           echo "sha256=$(sha256sum "$OUT" | cut -d' ' -f1)"
           echo "md5=$(md5sum "$OUT" | cut -d' ' -f1)"
-          echo "size=$(stat -c%s "$OUT")"
-          echo "magic=$(head -c 2 "$OUT" | od -A n -t x1 | tr -d ' \n')"
 
-      - name: Upload the APK as a run artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: brain-it-on-fixed
-          path: Brain-It-On-fixed.apk
-          if-no-files-found: error
+      - name: Inspect the archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci/brain-it-on
+          unzip -l Brain-It-On-fixed.apk > ci/brain-it-on/contents.txt
+          rm -rf /tmp/dex && mkdir -p /tmp/dex
+          unzip -o -j Brain-It-On-fixed.apk 'classes*.dex' -d /tmp/dex > /tmp/unzip.log 2>&1 || true
+          ls -l /tmp/dex > ci/brain-it-on/dex-sizes.txt
+          echo "total_bytes=$(du -cb /tmp/dex/classes*.dex 2>/dev/null | tail -1 | cut -f1)" >> ci/brain-it-on/dex-sizes.txt
 
-      - name: Record the hashes
+      - name: Decode without resources and look for the mod
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -jar tools/apktool_2.4.1.jar d -r -f -o /tmp/bout Brain-It-On-fixed.apk
+          find /tmp/bout -maxdepth 3 -type d | sort > ci/brain-it-on/smali-dirs.txt
+          grep -ril "modmenu" /tmp/dex > ci/brain-it-on/dex-modmenu-hits.txt || true
+          grep -ril "mod" /tmp/dex > ci/brain-it-on/dex-mod-hits.txt || true
+
+      - name: Commit the report
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          {
-            echo "source: v1.6.416-mod-minsdk31/Brain-It-On-fixed.apk"
-            echo "size: $(stat -c%s Brain-It-On-fixed.apk)"
-            echo "sha256: $(sha256sum Brain-It-On-fixed.apk | cut -d' ' -f1)"
-            echo "md5: $(md5sum Brain-It-On-fixed.apk | cut -d' ' -f1)"
-          } > ci/brain-it-on-release.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add ci/brain-it-on-release.txt
-          git commit -m "CI report: Brain It On fixed APK hashes" || true
+          git add ci/brain-it-on
+          git commit -m "CI report: Brain It On fixed APK inspection" || true
           git push origin HEAD
