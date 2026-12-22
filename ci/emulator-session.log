@@ -1,54 +1,60 @@
-=== Tue Dec 22 13:01:00 UTC 2026 image=system-images;android-31;google_apis;x86_64
-=== binaries
-/opt/android-sdk/platform-tools/adb
-/opt/android-sdk/cmdline-tools/latest/bin/avdmanager
-/opt/android-sdk/emulator/emulator
-=== avdmanager create
-Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
-Auto-selecting single ABI x86_64
-avdmanager exit=0
-total 16
-drwxr-xr-x 3 runner runner 4096 Dec 22 13:01 .
-drwxr-xr-x 3 runner runner 4096 Dec 22 13:01 ..
-drwxr-xr-x 2 runner runner 4096 Dec 22 13:01 test.avd
--rw-r--r-- 1 runner runner   81 Dec 22 13:01 test.ini
-avd.ini.encoding=UTF-8
-path=/home/runner/.android/avd/test.avd
-target=android-31
-=== emulator start
-HOME=/home/runner ANDROID_AVD_HOME=/home/runner/.android/avd
-Available Android Virtual Devices:
-    Name: test
-  Device: pixel_5 (Google)
-    Path: /home/runner/.android/avd/test.avd
-  Target: Google APIs (Google Inc.)
-          Based on: Android 12.0 ("S") Tag/ABI: google_apis/x86_64
-  Sdcard: 512 MB
-/home/runner/.android/avd/test.ini
-/home/runner/.android/avd/test.avd
-emulator pid=2687
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
-List of devices attached
-emulator-5554	offline
+=== emulator.log tail
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2340
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a4a3e20e863d19239c82bb94076d
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6208
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fba84401000 as it is in the protected range from 0x7fba04400000 to 0x7fba84600000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+INFO         | setDisplayActiveConfig: id:0, 1080x2340
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 33302 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 112
+ERROR        | Failed to bind to texture: invalid color buffer.
 
-=== wait for device
-wait-for-device exit=0
-BOOT_COMPLETED after 360s
-sdk=31
-abi=x86_64
-abilist=x86_64,arm64-v8a
-=== [orig] install Hello-Zombie.apk
-Failure [DELETE_FAILED_INTERNAL_ERROR]
+apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
+время: 1797946483
+
+$ adb install -r -t Hello-Zombie.apk
 Performing Streamed Install
 Success
-install exit=0
-=== [orig] launch
-Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
-launch attempt 1 exit=0
-attempt 1: attached=0 pid=
-Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
-launch attempt 2 exit=0
-attempt 2: attached=0 pid=
-Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
-launch attempt 3 exit=0
+ (exit true)
+
+перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+
+
+процесс жив: true (pid 3785)
+меню найдено: false
+
+=== НАЙДЕНЫ ОШИБКИ (crash.txt) ===
+12-22 13:34:36.646   520   604 I ActivityManager: Process WebViewLoader-x86_64 (pid 819) has died: psvc PER 
+
+ИТОГ: ОК, скриншоты готовы
+apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
+время: 1797946523
+
+$ adb install -r -t out/Hello-Zombie-mod-menu.apk
+Performing Streamed Install
+adb: failed to install out/Hello-Zombie-mod-menu.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.zyb.hello.zombie signatures do not match previously installed version; ignoring!]
+
+ (exit false)
+
+ИТОГ: установка не удалась
