@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - ".github/workflows/build-hello-zombie-mod.yml"
+      - "tools/make_mod.py"
+      - "tools/crash_reporter.py"
+      - "Hello-Zombie.apk"
+  workflow_dispatch:
 
 permissions:
   contents: write
