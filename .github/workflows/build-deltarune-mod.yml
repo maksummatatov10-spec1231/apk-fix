@@ -2,6 +2,9 @@ name: Build Deltarune Mod
 
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ['ci/deltarune-build.trigger']
 
 permissions:
   contents: write
