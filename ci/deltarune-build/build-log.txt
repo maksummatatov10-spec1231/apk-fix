@@ -1,0 +1,33 @@
+I: Using Apktool 2.4.1
+I: Checking whether sources has changed...
+I: Smaling smali folder into classes.dex...
+../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[569,4] mismatched input '__BUTTONS__' expecting END_METHOD_DIRECTIVE
+Could not smali file: com/zyb/modmenu/ModMenu.smali
+apktool b exit: 1
+ls: cannot access '/tmp/dr-unsigned.apk': No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/work/apk-fix/apk-fix/tools/build_mod.py", line 22, in <module>
+    import fix_apk as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/apk-fix/apk-fix/tools/fix_apk.py", line 25, in <module>
+    from cryptography import x509
+ModuleNotFoundError: No module named 'cryptography'
+build_mod exit: 1
+Traceback (most recent call last):
+  File "/home/runner/work/apk-fix/apk-fix/tools/patch_manifest.py", line 22, in <module>
+    import fix_apk as F  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/apk-fix/apk-fix/tools/fix_apk.py", line 25, in <module>
+    from cryptography import x509
+ModuleNotFoundError: No module named 'cryptography'
+patch_manifest exit: 1
+Traceback (most recent call last):
+  File "/home/runner/work/apk-fix/apk-fix/tools/check_dex_registers.py", line 90, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/apk-fix/apk-fix/tools/check_dex_registers.py", line 81, in main
+    total_bad += check_dex(os.path.basename(path), open(path, 'rb').read())
+                                                   ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '--apk'
+check_dex exit: 1
+ls: cannot access '/tmp/Deltarune-mod-menu.apk': No such file or directory
