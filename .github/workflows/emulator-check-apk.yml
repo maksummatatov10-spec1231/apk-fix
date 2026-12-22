@@ -75,19 +75,20 @@ jobs:
           set +o pipefail
           {
             set -x
-            /opt/android-sdk/cmdline-tools/latest/bin/avdmanager list device | head -20
-            echo no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
+            yes no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
               -n test -k "${IMAGE}" --force
             echo "create exit: $?"
-            ls -l ~/.android/avd/ 2>/dev/null
+            find /home/runner /opt/android-sdk -maxdepth 6 -name "test.ini" 2>/dev/null
+            find /home/runner /opt/android-sdk -maxdepth 7 -name "test.avd" -type d 2>/dev/null
+            ls -la /home/runner/.android/avd/ 2>/dev/null
           } > /tmp/avd-log.txt 2>&1
-          STATUS=$?
           cat /tmp/avd-log.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           bash tools/report.sh /tmp/avd-log.txt ci/emulator-apk-avd.log || true
-          [ -d ~/.android/avd/test.avd ]
+          INI=$(grep -m1 "test.ini$" /tmp/avd-log.txt)
+          [ -n "$INI" ]
 
       - name: Boot emulator and test APK
         shell: bash
@@ -96,6 +97,9 @@ jobs:
         run: |
           set -uo pipefail
           export PATH="$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
+          INI=$(find /home/runner /opt/android-sdk -maxdepth 6 -name "test.ini" 2>/dev/null | head -n1)
+          export ANDROID_AVD_HOME="$(dirname "$INI")"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"
           nohup $ANDROID_SDK_ROOT/emulator/emulator -avd test -no-window -no-audio -gpu swiftshader_indirect -accel on > out/emulator.log 2>&1 &
           timeout 240 adb wait-for-device
           for i in $(seq 1 80); do
