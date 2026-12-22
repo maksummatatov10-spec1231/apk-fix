@@ -34,12 +34,16 @@ def copy_assets(src: Path, dst: Path, force: bool, only: set | None = None):
     package = 'com.zyb.modmenu'
     package_dir = dst / 'com/zyb/modmenu'
     package_dir.mkdir(parents=True, exist_ok=True)
-    for src_file in sorted(src.glob('*.smali')):
+    for src_file in sorted(list(src.glob('*.smali')) + list(src.glob('*.smali.tmpl'))):
         if only is not None and src_file.name not in only:
             continue
-        dst_file = package_dir / src_file.name
+        name = src_file.name
+        if name.endswith('.tmpl'):
+            name = name[:-5]
+        dst_file = package_dir / name
         if force or not dst_file.exists():
-            shutil.copyfile(src_file, dst_file)
+            text = substitute(src_file.read_text(), 'com.zyb.modmenu', 'Deltarune')
+            dst_file.write_text(text)
     for src_file in sorted(src.glob('*.xml')):
         rel = src_file.relative_to(src)
         dst_file = dst.parent / 'res' / rel
@@ -76,29 +80,44 @@ def rewrite_inner_invoke(dex_dir: Path):
 
 def check_invoke_and_registers(smali_dir: Path):
     defined = set()
+    class_of = {}
     for smali in smali_dir.rglob('*.smali'):
-        for m in FUNC_RE.finditer(smali.read_text()):
-            defined.add(m.group(1))
+        text = smali.read_text()
+        cm = re.search(r'^\.class[^\n]*? (L[a-zA-Z0-9_/$]+;)', text, re.M)
+        if not cm:
+            continue
+        cls = cm.group(1)
+        class_of[smali] = cls
+        for m in re.finditer(r'^\.method[^\n]*? ([^\s(]+\([^\s]*)$', text, re.M):
+            defined.add(cls + '->' + m.group(1))
     problems = []
     for smali in smali_dir.rglob('*.smali'):
         text = smali.read_text()
         if 'Lcom/zyb/modmenu/' not in text:
             continue
-        for m in re.finditer(r'invoke-\w+ \{([^}]+)\}, (Lcom/zyb/modmenu/[^;]+;->[^\s]+)', text):
-            if m.group(2) not in defined:
-                problems.append(f'unknown invoke: {m.group(2)} (in {smali})')
+        for m in re.finditer(r'invoke-\w+(?:/range)? \{[^}]+\}, (Lcom/zyb/modmenu/[^;]+;->[^\s]+)', text):
+            if m.group(1) not in defined:
+                problems.append(f'unknown invoke: {m.group(1)} (in {smali})')
         cur_locals = 0
+        cur_regs = None
         for line in text.splitlines():
-            lm = re.match(r'^\.locals (\d+)', line)
+            lm = re.match(r'^\s*\.locals (\d+)', line)
             if lm:
                 cur_locals = int(lm.group(1))
-            vm = re.match(r'^\s*invoke-\w+ \{([^}]+)\}', line)
+                cur_regs = None
+            rm2 = re.match(r'^\s*\.registers (\d+)', line)
+            if rm2:
+                cur_regs = int(rm2.group(1))
+            vm = re.match(r'^\s*invoke-\w+(?:/range)? \{([^}]+)\}', line)
             if vm:
                 for reg in vm.group(1).split(','):
                     reg = reg.strip()
                     rm = re.match(r'^v(\d+)$', reg)
-                    if rm and int(rm.group(1)) >= cur_locals:
-                        problems.append(f'register {reg} >= .locals {cur_locals}: {line.strip()} (in {smali})')
+                    if rm:
+                        n = int(rm.group(1))
+                        limit = cur_regs if cur_regs is not None else cur_locals
+                        if n >= limit:
+                            problems.append(f'register {reg} >= limit {limit}: {line.strip()} (in {smali})')
     return problems
 
 
