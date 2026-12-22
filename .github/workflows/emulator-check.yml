@@ -163,6 +163,9 @@ jobs:
             if [ -s "$f" ]; then
               cp "$f" "ci/emulator/$(basename "$f")"
               gh release upload v1.5.1-mod-menu "$f" --clobber || true
+              # Через Contents API: скриншот попадает в репозиторий даже при
+              # гонке с другим CI-коммитом.
+              bash tools/report.sh "$f" "ci/emulator/$(basename "$f")" || true
             fi
           done
           git config user.name "github-actions[bot]"

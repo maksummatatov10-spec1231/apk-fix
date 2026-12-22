@@ -48,10 +48,20 @@ def main():
     try:
         from rapidocr_onnxruntime import RapidOCR
         engine = RapidOCR()
-        res, _ = engine(path)
+        result = engine(path)
+        # 不同 версии возвращают (results, elapse) или просто results
+        res = result[0] if isinstance(result, tuple) else result
         if res:
             print('ocr (%d boxes):' % len(res))
-            for box, text, score in res[:40]:
+            for item in res[:40]:
+                # сам кортеж может быть (box, text, score) или (box, text)
+                box = item[0]
+                text = item[1]
+                score = item[2] if len(item) > 2 else 0.0
+                try:
+                    score = float(score)
+                except (TypeError, ValueError):
+                    score = 0.0
                 print('  %.2f  %s' % (score, text))
         else:
             print('ocr: no text found')
