@@ -1,8 +1,4 @@
 === emulator.log tail
-INFO         |   androidboot.qemu.avd_name=test
-INFO         |   androidboot.qemu.camera_hq_edge_processing=0
-INFO         |   androidboot.qemu.camera_protocol_ver=1
-INFO         |   androidboot.qemu.cpuvulkan.version=4202496
 INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
 INFO         |   androidboot.qemu.gltransport.name=pipe
 INFO         |   androidboot.qemu.hwcodec.avcdec=2
@@ -17,7 +13,7 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f9dbc001000 as it is in the protected range from 0x7f9d3c000000 to 0x7f9dbc200000
+WARNING: cannnot unmap ptr 0x7f8ad8a01000 as it is in the protected range from 0x7f8a58a00000 to 0x7f8ad8c00000
 INFO         | Monitoring duration of emulator setup.
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
@@ -27,11 +23,15 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 27758 ms
+INFO         | Boot completed in 33142 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 108
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 190
+ERROR        | Failed to bind to texture: invalid color buffer.
 
 apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797956096
+время: 1797964970
 
 $ adb install -r -t Hello-Zombie.apk
 Performing Streamed Install
@@ -41,25 +41,24 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 3957)
+процесс жив: true (pid 3754)
 меню найдено: false
 
 === НАЙДЕНЫ ОШИБКИ (crash.txt) ===
-12-22 16:14:39.797   326   326 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
-12-22 16:14:39.799   326   326 I AndroidRuntime: Using default boot image
-12-22 16:14:39.799   326   326 I AndroidRuntime: Leaving lock profiling enabled
-12-22 16:14:50.907   816   816 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-22 16:14:59.803   523   692 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:01.481  1000  1000 W com.google.protobuf.a: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:03.380   876  2319 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:08.428  1057  1057 I NearbyShared: java.lang.NoSuchMethodException: android.bluetooth.BluetoothAdapter.registerBluetoothConnectionCallback [interface java.util.concurrent.Executor, class android.bluetooth.BluetoothAdapter$BluetoothConnectionCallback]
-12-22 16:15:09.987   749   775 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:11.779  1060  1181 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:19.567  3841  3865 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 18:42:34.089   325   325 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-22 18:42:34.091   325   325 I AndroidRuntime: Using default boot image
+12-22 18:42:34.092   325   325 I AndroidRuntime: Leaving lock profiling enabled
+12-22 18:42:46.729   821   821 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 18:42:55.241   518   687 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 18:42:57.817  1015  1015 W com.google.protobuf.a: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 18:42:58.292   912  2009 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 18:43:05.915  1051  1051 I NearbyShared: java.lang.NoSuchMethodException: android.bluetooth.BluetoothAdapter.registerBluetoothConnectionCallback [interface java.util.concurrent.Executor, class android.bluetooth.BluetoothAdapter$BluetoothConnectionCallback]
+12-22 18:43:10.485   746  1150 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 18:43:11.771  1060  1079 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
 
 ИТОГ: ОК, скриншоты готовы
 apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797956130
+время: 1797965008
 
 $ adb install -r -t out/Hello-Zombie-mod-menu.apk
 Performing Streamed Install
@@ -69,13 +68,11 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 6349)
+процесс жив: true (pid 5764)
 меню найдено: true
 
 === НАЙДЕНЫ ОШИБКИ (crash.txt) ===
-12-22 16:15:34.189  5353  5367 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-22 16:15:39.385  5163  5179 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:40.443   523  1451 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
-12-22 16:15:40.455  5839  5839 I NearbyShared: java.lang.NoSuchMethodException: android.bluetooth.BluetoothAdapter.registerBluetoothConnectionCallback [interface java.util.concurrent.Executor, class android.bluetooth.BluetoothAdapter$BluetoothConnectionCallback]
+12-22 18:43:39.547  5360  5378 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 18:43:40.293  5487  5506 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
 
 ИТОГ: ОК, скриншоты готовы
