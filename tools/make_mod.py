@@ -159,7 +159,13 @@ MODMENU = r'''.class public Lcom/zyb/modmenu/ModMenu;
 .end method
 
 .method public static start(Landroid/app/Activity;)V
-    .locals 1
+    .locals 2
+
+    const-string v0, "MODMENU"
+
+    const-string v1, "start"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     new-instance v0, Lcom/zyb/modmenu/ModMenu$3;
 
@@ -579,6 +585,14 @@ BUILD = r'''.class Lcom/zyb/modmenu/ModMenu$3;
 .method public run()V
     .locals 8
 
+    # v0/v1 — свободные регистры, дальше они всё равно перезаписываются.
+    # В logcat будет видно, дошёл ли код до постройки меню.
+    const-string v0, "MODMENU"
+
+    const-string v1, "run: build view tree"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     iget-object v0, p0, Lcom/zyb/modmenu/ModMenu$3;->val$activity:Landroid/app/Activity;
 
     sget-object v1, Lcom/zyb/modmenu/ModMenu;->root:Landroid/widget/FrameLayout;
@@ -801,6 +815,12 @@ __BUTTONS__
     invoke-direct {v3, v4, v4}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v3}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    const-string v5, "MODMENU"
+
+    const-string v6, "view attached"
+
+    invoke-static {v5, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     invoke-static {}, Lcom/zyb/modmenu/ModMenu;->refresh()V
 
