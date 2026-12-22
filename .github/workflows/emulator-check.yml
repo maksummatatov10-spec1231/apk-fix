@@ -86,6 +86,10 @@ jobs:
             find / -name 'test.ini' -o -name 'test.avd' 2>/dev/null | head
             export ANDROID_AVD_HOME="$HOME/.android/avd"
             mkdir -p "$ANDROID_AVD_HOME"
+            # -accel off is refused by the emulator; force TCG (software CPU)
+            # explicitly, otherwise it exits immediately with
+            # "Software CPU emulation (-accel off) is not supported".
+            export ANDROID_I_WANT_MY_TCG=yes
             nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
               -wipe-data -gpu swiftshader_indirect -accel off -cores 4 -memory 3072 -port 5554 \
               > out/emulator.log 2>&1 &
