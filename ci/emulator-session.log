@@ -1,6 +1,4 @@
 === emulator.log tail
-INFO         |   androidboot.qemu.camera_protocol_ver=1
-INFO         |   androidboot.qemu.cpuvulkan.version=4202496
 INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
 INFO         |   androidboot.qemu.gltransport.name=pipe
 INFO         |   androidboot.qemu.hwcodec.avcdec=2
@@ -15,7 +13,7 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f342b201000 as it is in the protected range from 0x7f33ab200000 to 0x7f342b400000
+WARNING: cannnot unmap ptr 0x7ff681001000 as it is in the protected range from 0x7ff601000000 to 0x7ff681200000
 INFO         | Monitoring duration of emulator setup.
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
@@ -25,13 +23,15 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 38580 ms
+INFO         | Boot completed in 34721 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 153
+ERROR        | Failed to find ColorBuffer: 99
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 194
 ERROR        | Failed to bind to texture: invalid color buffer.
 
 apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797955235
+время: 1797955636
 
 $ adb install -r -t Hello-Zombie.apk
 Performing Streamed Install
@@ -41,16 +41,24 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-перезапуск #2: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
-Warning: Activity not started, intent has been delivered to currently running top-most instance.
-
-
-процесс жив: true (pid 3802)
+процесс жив: true (pid 3920)
 меню найдено: false
+
+=== НАЙДЕНЫ ОШИБКИ (crash.txt) ===
+12-22 16:06:55.865   329   329 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-22 16:06:55.868   329   329 I AndroidRuntime: Using default boot image
+12-22 16:06:55.868   329   329 I AndroidRuntime: Leaving lock profiling enabled
+12-22 16:07:09.987   870   870 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 16:07:22.993   527   695 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 16:07:23.819  1006  1006 W com.google.protobuf.a: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 16:07:26.991   921  2275 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 16:07:29.681  1064  1064 I NearbyShared: java.lang.NoSuchMethodException: android.bluetooth.BluetoothAdapter.registerBluetoothConnectionCallback [interface java.util.concurrent.Executor, class android.bluetooth.BluetoothAdapter$BluetoothConnectionCallback]
+12-22 16:07:33.371   752  1527 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 16:07:38.439  1071  1101 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
 
 ИТОГ: ОК, скриншоты готовы
 apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797955277
+время: 1797955681
 
 $ adb install -r -t out/Hello-Zombie-mod-menu.apk
 Performing Streamed Install
@@ -70,6 +78,38 @@ Success
 меню найдено: false
 
 === НАЙДЕНЫ ОШИБКИ (crash.txt) ===
-12-22 16:01:38.046   524  1199 I ActivityManager: Process com.zyb.hello.zombie (pid 5427) has died: cch CRE 
+12-22 16:08:04.572  4533  4635 W dex2oat64: Verification error in void com.zyb.modmenu.ModMenu.buildUi(android.content.Context)
+12-22 16:08:04.572  4533  4635 W dex2oat64: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context) failed to verify: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context): [0xEA] register v6 has type Imprecise Constant: 0x7fffffff but expected Reference: android.view.View$OnClickListener
+12-22 16:08:09.593  5468  5493 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 16:08:11.322  5659  5674 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 16:08:15.487   527  1452 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 16:08:15.899  5203  5416 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: FATAL EXCEPTION: GLThread 52
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 6094
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: java.lang.VerifyError: Verifier rejected class com.zyb.modmenu.ModMenu: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context) failed to verify: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context): [0xEA] register v6 has type Imprecise Constant: 0x7fffffff but expected Reference: android.view.View$OnClickListener (declaration of 'com.zyb.modmenu.ModMenu' appears in /data/app/~~4uPij_g0Ovcm_kC2DOS1oA==/com.zyb.hello.zombie-2VH9lPXtReLh6iWJkHkReQ==/base.apk)
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: 	at com.zyb.modmenu.ModMenu.start(Unknown Source:0)
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: 	at com.zyb.loveball.HelloZombieGame.create(Unknown Source:6)
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: 	at com.badlogic.gdx.backends.android.AndroidGraphics.onSurfaceChanged(AndroidGraphics.java:312)
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1557)
+12-22 16:08:20.116  6094  6149 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-22 16:08:21.776  6015  6015 I NearbyShared: java.lang.NoSuchMethodException: android.bluetooth.BluetoothAdapter.registerBluetoothConnectionCallback [interface java.util.concurrent.Executor, class android.bluetooth.BluetoothAdapter$BluetoothConnectionCallback]
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: FATAL EXCEPTION: GLThread 55
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 6367
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: java.lang.VerifyError: Verifier rejected class com.zyb.modmenu.ModMenu: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context) failed to verify: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context): [0xEA] register v6 has type Imprecise Constant: 0x7fffffff but expected Reference: android.view.View$OnClickListener (declaration of 'com.zyb.modmenu.ModMenu' appears in /data/app/~~4uPij_g0Ovcm_kC2DOS1oA==/com.zyb.hello.zombie-2VH9lPXtReLh6iWJkHkReQ==/base.apk)
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: 	at com.zyb.modmenu.ModMenu.start(Unknown Source:0)
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: 	at com.zyb.loveball.HelloZombieGame.create(Unknown Source:6)
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: 	at com.badlogic.gdx.backends.android.AndroidGraphics.onSurfaceChanged(AndroidGraphics.java:312)
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1557)
+12-22 16:08:22.079  6367  6412 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-22 16:08:22.228  6441  6441 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: FATAL EXCEPTION: GLThread 52
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 6575
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: java.lang.VerifyError: Verifier rejected class com.zyb.modmenu.ModMenu: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context) failed to verify: void com.zyb.modmenu.ModMenu.buildUi(android.content.Context): [0xEA] register v6 has type Imprecise Constant: 0x7fffffff but expected Reference: android.view.View$OnClickListener (declaration of 'com.zyb.modmenu.ModMenu' appears in /data/app/~~4uPij_g0Ovcm_kC2DOS1oA==/com.zyb.hello.zombie-2VH9lPXtReLh6iWJkHkReQ==/base.apk)
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: 	at com.zyb.modmenu.ModMenu.start(Unknown Source:0)
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: 	at com.zyb.loveball.HelloZombieGame.create(Unknown Source:6)
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: 	at com.badlogic.gdx.backends.android.AndroidGraphics.onSurfaceChanged(AndroidGraphics.java:312)
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1557)
+12-22 16:08:24.291  6575  6620 E AndroidRuntime: 	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+12-22 16:08:24.916  6656  6656 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
 
 ИТОГ: ПРОВАЛ
