@@ -15,7 +15,7 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fba84401000 as it is in the protected range from 0x7fba04400000 to 0x7fba84600000
+WARNING: cannnot unmap ptr 0x7f8e24601000 as it is in the protected range from 0x7f8da4600000 to 0x7f8e24800000
 INFO         | Monitoring duration of emulator setup.
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
@@ -25,13 +25,13 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 33302 ms
+INFO         | Boot completed in 38884 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 112
+ERROR        | Failed to find ColorBuffer: 175
 ERROR        | Failed to bind to texture: invalid color buffer.
 
 apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797946483
+время: 1797946739
 
 $ adb install -r -t Hello-Zombie.apk
 Performing Streamed Install
@@ -41,20 +41,22 @@ Success
 перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
 
-процесс жив: true (pid 3785)
+процесс жив: true (pid 3936)
 меню найдено: false
-
-=== НАЙДЕНЫ ОШИБКИ (crash.txt) ===
-12-22 13:34:36.646   520   604 I ActivityManager: Process WebViewLoader-x86_64 (pid 819) has died: psvc PER 
 
 ИТОГ: ОК, скриншоты готовы
 apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
-время: 1797946523
+время: 1797946785
 
 $ adb install -r -t out/Hello-Zombie-mod-menu.apk
 Performing Streamed Install
-adb: failed to install out/Hello-Zombie-mod-menu.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.zyb.hello.zombie signatures do not match previously installed version; ignoring!]
+Success
+ (exit true)
 
- (exit false)
+перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
 
-ИТОГ: установка не удалась
+
+процесс жив: true (pid 5869)
+меню найдено: true
+
+ИТОГ: ОК, скриншоты готовы
