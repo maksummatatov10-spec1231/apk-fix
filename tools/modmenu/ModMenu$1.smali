@@ -137,6 +137,13 @@
     goto/16 :goto_end
 
     :cond_a
+    const/16 v1, 0x21
+
+    if-ne v0, v1, :cond_b
+
+    invoke-static {}, Lcom/zyb/modmenu/ModMenu;->toggleMenu()V
+
+    :cond_b
     goto/16 :goto_end
 
     :cond_5

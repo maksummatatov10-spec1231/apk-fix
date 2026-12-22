@@ -31,25 +31,41 @@ if os.path.exists(DST):
 shutil.copytree(SRC, DST)
 
 def button(label, vid, field=None):
+    """Compact rounded button rendered by ModMenu.btn() helper."""
     s = []
-    s.append('    new-instance v4, Landroid/widget/Button;')
+    s.append('    const-string v4, "%s"' % label)
     s.append('')
-    s.append('    invoke-direct {v4, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V')
+    s.append('    const/16 v5, 0x%x' % vid)
     s.append('')
-    s.append('    const-string v5, "%s"' % label)
+    s.append('    invoke-static {v0, v4, v5, v6}, Lcom/zyb/modmenu/ModMenu;->btn(Landroid/content/Context;Ljava/lang/CharSequence;ILandroid/view/View$OnClickListener;)Landroid/widget/Button;')
     s.append('')
-    s.append('    invoke-virtual {v4, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V')
+    s.append('    move-result-object v4')
     s.append('')
     if field:
         s.append('    sput-object v4, Lcom/zyb/modmenu/ModMenu;->%s:Landroid/widget/Button;' % field)
         s.append('')
-    s.append('    const/16 v5, 0x%x' % vid)
-    s.append('')
-    s.append('    invoke-virtual {v4, v5}, Landroid/widget/Button;->setId(I)V')
-    s.append('')
     s.append('    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V')
     s.append('')
-    s.append('    invoke-virtual {v4, v6}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V')
+    return '\n'.join(s)
+
+
+def toggle(label, vid, checked, field=None):
+    """iOS-style switch rendered by ModMenu.sw() helper (listener v6 = $3)."""
+    s = []
+    s.append('    const-string v4, "%s"' % label)
+    s.append('')
+    s.append('    const/16 v5, 0x%x' % vid)
+    s.append('')
+    s.append('    const/4 v7, 0x%d' % (1 if checked else 0))
+    s.append('')
+    s.append('    invoke-static {v0, v4, v5, v7, v6}, Lcom/zyb/modmenu/ModMenu;->sw(Landroid/content/Context;Ljava/lang/CharSequence;IZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;')
+    s.append('')
+    s.append('    move-result-object v4')
+    s.append('')
+    if field:
+        s.append('    sput-object v4, Lcom/zyb/modmenu/ModMenu;->%s:Landroid/widget/Switch;' % field)
+        s.append('')
+    s.append('    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V')
     s.append('')
     return '\n'.join(s)
 
@@ -60,21 +76,25 @@ def rd(name):
 
 
 btns = []
-btns.append(button('\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043c\u043e\u043d\u0435\u0442\u044b', 0xb))
+btns.append(button('\\u0423\\u0441\\u0442\\u0430\\u043d\\u043e\\u0432\\u0438\\u0442\\u044c \\u043c\\u043e\\u043d\\u0435\\u0442\\u044b', 0xb))
 btns.append(button('+10000', 0x2))
-btns.append(button('\u041c\u0430\u043a\u0441. \u043c\u043e\u043d\u0435\u0442\u044b', 0x3))
-btns.append(button('', 0x4, field='hintBtn'))
-btns.append(button('', 0x5, field='adsBtn'))
-btns.append(button('\u0412\u0441\u0435 \u0437\u0432\u0451\u0437\u0434\u044b = 3', 0x6))
-btns.append(button('\u0421\u043a\u0440\u044b\u0442\u044c', 0x7))
+btns.append(button('\\u041c\\u0430\\u043a\\u0441. \\u043c\\u043e\\u043d\\u0435\\u0442\\u044b', 0x3))
+btns.append(button('\\u0412\\u0441\\u0435 \\u0437\\u0432\\u0451\\u0437\\u0434\\u044b = 3', 0x6))
+btns.append(button('\\u0421\\u043a\\u0440\\u044b\\u0442\\u044c', 0x7))
 
-MODMENU = rd('ModMenu.smali.tmpl').replace('__BUTTONS__', '\n'.join(btns))
+togs = []
+togs.append(toggle('\\u041f\\u043e\\u0434\\u0441\\u043a\\u0430\\u0437\\u043a\\u0438 \\u0431\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e', 0x4, True, field='swHint'))
+togs.append(toggle('\\u0420\\u0435\\u043a\\u043b\\u0430\\u043c\\u0430 \\u0432\\u044b\\u043a\\u043b', 0x5, True, field='swAds'))
+
+MODMENU = rd('ModMenu.smali.tmpl').replace('__BUTTONS__', '\n'.join(btns)).replace('__TOGGLES__', '\n'.join(togs))
 CLICK = rd('ModMenu$1.smali')
 DRAG = rd('ModMenu$2.smali')
 SERVICE = rd('ModMenuService.smali')
 RECHECK = rd('ModMenu$5.smali')
 REFRESH_RUNNABLE = rd('ModMenu$4.smali')
 UI_RUNNABLE = rd('ModMenu$6.smali')
+TOGGLE_LISTENER = rd('ModMenu$3.smali')
+FOCUS_LISTENER = rd('ModMenu$7.smali')
 
 w('smali/com/zyb/modmenu/ModMenu.smali', MODMENU)
 w('smali/com/zyb/modmenu/ModMenuService.smali', SERVICE)
@@ -83,6 +103,8 @@ w('smali/com/zyb/modmenu/ModMenu$2.smali', DRAG)
 w('smali/com/zyb/modmenu/ModMenu$4.smali', REFRESH_RUNNABLE)
 w('smali/com/zyb/modmenu/ModMenu$5.smali', RECHECK)
 w('smali/com/zyb/modmenu/ModMenu$6.smali', UI_RUNNABLE)
+w('smali/com/zyb/modmenu/ModMenu$3.smali', TOGGLE_LISTENER)
+w('smali/com/zyb/modmenu/ModMenu$7.smali', FOCUS_LISTENER)
 
 # ---------------- patch HelloZombieGame.create ----------------
 patch('smali/com/zyb/loveball/HelloZombieGame.smali',
