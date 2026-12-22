@@ -702,11 +702,11 @@ def main():
     text = text.replace('__BUTTONS__', make_buttons_block())
     text = text.replace('__TOGGLES__', make_toggles_block())
     # store EditText reference after it is added to the panel
-    anchor = '    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V\n'
+    anchor = '    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V\n'
     if anchor in text:
         text = text.replace(anchor, anchor + '\n    sput-object v4, Lcom/zyb/modmenu/ModMenu;->inputField:Landroid/widget/EditText;\n', 1)
     else:
-        raise SystemExit('EditText addView anchor not found')
+        raise SystemExit('EditText focus anchor not found')
     # extra fields
     fields = (
         '    .field public static inputField:Landroid/widget/EditText;\n\n'

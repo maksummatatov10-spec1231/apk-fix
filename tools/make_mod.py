@@ -65,6 +65,11 @@ def toggle(label, vid, checked, field=None):
     if field:
         s.append('    sput-object v4, Lcom/zyb/modmenu/ModMenu;->%s:Landroid/widget/Switch;' % field)
         s.append('')
+    if field and checked:
+        s.append('    const/4 v3, 0x1')
+        s.append('')
+        s.append('    sput-boolean v3, Lcom/zyb/modmenu/ModMenu;->%s:Z' % field)
+        s.append('')
     s.append('    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V')
     s.append('')
     return '\n'.join(s)
@@ -86,7 +91,7 @@ togs = []
 togs.append(toggle('\\u041f\\u043e\\u0434\\u0441\\u043a\\u0430\\u0437\\u043a\\u0438 \\u0431\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e', 0x4, True, field='swHint'))
 togs.append(toggle('\\u0420\\u0435\\u043a\\u043b\\u0430\\u043c\\u0430 \\u0432\\u044b\\u043a\\u043b', 0x5, True, field='swAds'))
 
-MODMENU = rd('ModMenu.smali.tmpl').replace('__BUTTONS__', '\n'.join(btns)).replace('__TOGGLES__', '\n'.join(togs))
+MODMENU = rd('ModMenu.smali.tmpl').replace('__APP_NAME__', 'Hello Zombie').replace('__BUTTONS__', '\n'.join(btns)).replace('__TOGGLES__', '\n'.join(togs))
 CLICK = rd('ModMenu$1.smali')
 DRAG = rd('ModMenu$2.smali')
 SERVICE = rd('ModMenuService.smali')
