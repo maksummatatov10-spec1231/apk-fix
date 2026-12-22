@@ -1,1 +1,1 @@
-build trigger v27 190618
+build trigger v28 bubble-fix 191040
