@@ -39,8 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          gh release download "${{ github.event.inputs.release }}" -R "${{ github.repository }}" \
-            -p "${{ github.event.inputs.asset }}" -D out
+          gh release download "${{ github.event.inputs.release || 'v1.0-deltarune-mod' }}" -R "${{ github.repository }}" \
+            -p "${{ github.event.inputs.asset || 'Deltarune-mod-menu.apk' }}" -D out
           ls -l out
           md5sum out/*.apk
 
@@ -85,7 +85,7 @@ jobs:
           APK=$(ls out/*.apk | head -1)
           adb install -r -g "$APK" | tee out/install.log
           echo "=== launching"
-          adb shell am start -n "${{ github.event.inputs.package }}/${{ github.event.inputs.activity }}" | tee out/launch.log
+          adb shell am start -n "${{ github.event.inputs.package || 'org.hndteam.deltarune' }}/${{ github.event.inputs.activity || 'org.hndteam.deltarune.RunnerActivity' }}" | tee out/launch.log
           sleep 25
           adb exec-out screencap -p > out/boot1.png
           sleep 25
