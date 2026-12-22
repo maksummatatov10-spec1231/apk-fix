@@ -73,6 +73,10 @@
 
     iput v2, v1, Landroid/view/WindowManager$LayoutParams;->y:I
 
+    const-string v2, "ModMenu"
+
+    invoke-virtual {v1, v2}, Landroid/view/WindowManager$LayoutParams;->setTitle(Ljava/lang/CharSequence;)V
+
     const-string v2, "window"
 
     invoke-virtual {p0, v2}, Landroid/app/Service;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;

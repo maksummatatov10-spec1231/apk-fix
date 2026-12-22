@@ -113,6 +113,8 @@ jobs:
             echo "sdk=$(A shell getprop ro.build.version.sdk | tr -d '\r')"
             echo "abi=$(A shell getprop ro.product.cpu.abi | tr -d '\r')"
             echo "abilist=$(A shell getprop ro.product.cpu.abilist | tr -d '\r')"
+            A shell settings put global hide_error_dialogs 1
+            A shell settings put global anr_show_background 0
             A logcat -c
             for TAG in orig mod; do
               if [ "$TAG" = orig ]; then APK=Hello-Zombie.apk; else APK=out/Hello-Zombie-mod-menu.apk; fi
@@ -136,18 +138,20 @@ jobs:
               for attempt in 1 2 3; do
                 A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
                 echo "launch attempt $attempt exit=$?"
-                for i in $(seq 1 24); do
-                  if LOGIN | grep -q "MODMENU: view attached"; then
-                    echo "menu attached after $((i*5))s"
+                for i in $(seq 1 30); do
+                  if timeout 20 adb logcat -d -s MODMENU:I 2>/dev/null | grep -q "view attached"; then
+                    echo "menu attached after $((i*6))s"
                     ATTACHED=1
                     break
                   fi
-                  sleep 5
+                  sleep 6
                 done
                 if [ "$ATTACHED" = 1 ]; then break; fi
                 echo "attempt $attempt: attached=$ATTACHED pid=$(A shell pidof com.zyb.hello.zombie)"
               done
               echo "attached=$ATTACHED"
+              A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
+              sleep 8
               timeout 90 adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
               echo "screencap size=$(stat -c%s out/${TAG}.png 2>/dev/null)"
               echo "=== [$TAG] logcat MODMENU"
@@ -157,7 +161,7 @@ jobs:
               echo "=== [$TAG] window focus"
               A shell dumpsys window windows | grep -iE "mCurrentFocus|mFocusedApp" | head -6
               echo "=== [$TAG] overlay window (mod menu)"
-              A shell dumpsys window windows | grep -iE "Window #|mOwnerUid|zyb.hello.zombie" | grep -B2 -A2 -i "zyb.hello.zombie" | head -30
+              A shell dumpsys window windows | grep -iE "Window #|mOwnerUid|zyb.hello.zombie|ModMenu|modmenu" | grep -B2 -A2 -iE "zyb.hello.zombie|ModMenu|modmenu" | head -30
               echo "=== [$TAG] activity stack"
               A shell dumpsys activity activities | grep -iE "ResumedActivity|topResumedActivity" | head -6
               echo "=== [$TAG] view hierarchy of the top activity"
