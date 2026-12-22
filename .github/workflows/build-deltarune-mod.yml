@@ -35,22 +35,10 @@ jobs:
       - name: Download Deltarune APK (ch. 1-5)
         shell: bash
         run: |
-          TOKEN=$(curl -s -X POST "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t/export?mimeType=application/vnd.android.package-archive" -o /dev/null -w '%{http_code}')
-          if [ "$TOKEN" = "200" ]; then
-            curl -sL "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t/export?mimeType=application/vnd.android.package-archive" -o deltarune.apk
-          else
-            curl -s "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t?key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk" > meta.json
-            python3 -c "
-          import json
-          d = json.load(open('meta.json'))
-          print('status:', d.get('error', {}).get('status', 'OK'))
-          for f in d.get('files', []):
-              print(f['id'], f['name'], f['size'])
-          "
-            exit 1
-          fi
+          curl -sL "https://www.googleapis.com/drive/v3/files/1LrzZYIHhwm4xd7r_6bdCJbNHjvcFnX0t?alt=media&key=AIzaSyDGsOZQmtQkbmAZvI33AL4aXKGhJ4ZiTOk" -o deltarune.apk
           file deltarune.apk | tee deltarune-info.txt
           ls -l deltarune.apk
+          unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' || exit 1
 
       - name: Decompile and build mod
         shell: bash
