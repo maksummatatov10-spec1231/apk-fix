@@ -1,4 +1,4 @@
-=== Tue Dec 22 04:24:03 UTC 2026 image=system-images;android-31;google_apis;x86_64
+=== Tue Dec 22 04:58:23 UTC 2026 image=system-images;android-31;google_apis;x86_64
 === binaries
 /opt/android-sdk/platform-tools/adb
 /opt/android-sdk/cmdline-tools/latest/bin/avdmanager
@@ -8,13 +8,54 @@ Loading local repository...                                                     
 Auto-selecting single ABI x86_64
 avdmanager exit=0
 === emulator start
-emulator pid=2436
+emulator pid=2632
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
 List of devices attached
 
 === wait for device
 wait-for-device exit=124
-sdk=
-abi=
-abilist=
+sdk=adb: no devices/emulators found
+abi=adb: no devices/emulators found
+abilist=adb: no devices/emulators found
+- waiting for device -
+=== [orig] install Hello-Zombie.apk
+adb: no devices/emulators found
+adb: no devices/emulators found
+install exit=1
+=== [orig] launch
+adb: no devices/emulators found
+launch exit=1
+screencap size=0
+=== [orig] logcat
+=== [orig] process alive?
+adb: no devices/emulators found
+=== [orig] logcat (verify / modmenu / fatal)
+=== [orig] crash file (mod diagnostic build)
+adb: no devices/emulators found
+adb: no devices/emulators found
+=== [orig] screenshot analysis
+cannot read out/orig.png as an image: UnidentifiedImageError("cannot identify image file 'out/orig.png'")
+=== [mod] install out/Hello-Zombie-mod-menu.apk
+adb: no devices/emulators found
+adb: no devices/emulators found
+install exit=1
+=== [mod] launch
+adb: no devices/emulators found
+launch exit=1
+screencap size=0
+=== [mod] logcat
+=== [mod] process alive?
+adb: no devices/emulators found
+=== [mod] logcat (verify / modmenu / fatal)
+=== [mod] crash file (mod diagnostic build)
+adb: no devices/emulators found
+adb: no devices/emulators found
+=== [mod] screenshot analysis
+cannot read out/mod.png as an image: UnidentifiedImageError("cannot identify image file 'out/mod.png'")
+=== emulator.log tail
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [test], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file test.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
