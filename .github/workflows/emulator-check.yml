@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  IMAGE: "system-images;android-31;google_apis;x86_64"
+  IMAGE: "system-images;android-31;default;x86_64"
 
 jobs:
   boot:
@@ -119,48 +119,43 @@ jobs:
               echo "=== [$TAG] launch"
               A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
               echo "launch exit=$?"
-              sleep 30
-              # Под TCG системный System UI иногда показывает свой диалог ANR и
-              # перекрывает игру. Закрываем его и возвращаем приложение на передний план.
-              A shell uiautomator dump /sdcard/anr.xml >/dev/null 2>&1
-              A shell cat /sdcard/anr.xml | tr '>' '>\n' | grep -oE 'text="(Close app|Wait|Ожидание|Закрыть)"' | head -4
-              A shell input keyevent 66
-              sleep 3
-              A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
-              echo "relaunch exit=$?"
-              sleep 40
-              A shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -5
-              timeout 60 adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
+              # Ждём появления нашего логa, а не фиксированную паузу: под TCG всё
+              # медленно, и кадр нужно снять именно когда меню уже построено.
+              A logcat -c
+              ATTACHED=0
+              for i in $(seq 1 30); do
+                if LOGIN | grep -q "MODMENU: view attached"; then
+                  echo "menu attached after $((i*5))s"
+                  ATTACHED=1
+                  break
+                fi
+                sleep 5
+              done
+              echo "attached=$ATTACHED"
+              timeout 90 adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
               echo "screencap size=$(stat -c%s out/${TAG}.png 2>/dev/null)"
-              echo "=== [$TAG] logcat"
-              LOGIN | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB|PackageManager|INSTALL|Unity|Ads" | tail -150
+              echo "=== [$TAG] logcat MODMENU"
+              LOGIN | grep -iE "MODMENU|modmenu" | tail -40
               echo "=== [$TAG] process alive?"
               A shell pidof com.zyb.hello.zombie
-              echo "=== [$TAG] logcat MODMENU"
-              LOGIN | grep -iE "MODMENU|modmenu|zyb.modmenu" | tail -40
               echo "=== [$TAG] window focus"
-              A shell dumpsys window windows | grep -iE "mCurrentFocus|mFocusedApp|Window #" | head -20
+              A shell dumpsys window windows | grep -iE "mCurrentFocus|mFocusedApp" | head -6
               echo "=== [$TAG] activity stack"
-              A shell dumpsys activity activities | grep -iE "ResumedActivity|topResumedActivity|Hist #|mResumed" | head -12
+              A shell dumpsys activity activities | grep -iE "ResumedActivity|topResumedActivity" | head -6
               echo "=== [$TAG] view hierarchy of the top activity"
-              A shell dumpsys activity top | sed -n '/View Hierarchy/,/^$/p' | head -60
+              A shell dumpsys activity top | sed -n '/View Hierarchy/,/^$/p' | head -80
               echo "=== [$TAG] ui hierarchy (mod menu views)"
               A shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
               A shell cat /sdcard/ui.xml | tr '>' '>\n' | grep -oE 'text="[^"]+"' | head -40
-              echo "=== [$TAG] logcat (verify / modmenu / fatal)"
-              LOGIN | grep -iE "VerifyError|modmenu|AndroidRuntime|FATAL" | tail -60
-              echo "=== [$TAG] crash file (mod diagnostic build)"
+              echo "=== [$TAG] logcat"
+              LOGIN | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB|Unity|Ads" | tail -120
+              echo "=== [$TAG] logcat (verify / fatal)"
+              LOGIN | grep -iE "VerifyError|AndroidRuntime|FATAL|Exception" | tail -40
+              echo "=== [$TAG] crash file"
               A shell ls -l /sdcard/Android/data/com.zyb.hello.zombie/files/crash/
               A shell cat /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt | head -40
               echo "=== [$TAG] screenshot analysis"
-              # analyze_screen.py сам обрезает хвост после IEND: screencap
-              # иногда присылает лишний байт, PIL такой PNG не открывает.
               python3 tools/analyze_screen.py "out/${TAG}.png" || true
-              # Ещё один кадр через минуту: игра могла быть ещё в заставке.
-              sleep 45
-              timeout 60 adb exec-out screencap -p > "out/${TAG}-late.png" 2>/dev/null
-              echo "late screencap size=$(stat -c%s out/${TAG}-late.png 2>/dev/null)"
-              python3 tools/analyze_screen.py "out/${TAG}-late.png" || true
             done
             echo "=== emulator.log tail"
             tail -30 out/emulator.log
