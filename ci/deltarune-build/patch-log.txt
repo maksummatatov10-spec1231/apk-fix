@@ -1,8 +1,8 @@
 copied 9 smali files
 inner calls fixed: 0
 ModMenu injected: 24
-RunnerJNILib.Init call not found
-make_mod exit: 1
-usage: check_smali.py [-h] --root ROOT [--scoped]
-check_smali.py: error: the following arguments are required: --root
-check_smali exit: 2
+patched RunnerActivity: /tmp/dr-apk/smali/org/hndteam/deltarune/RunnerActivity.smali True
+all invocations and registers ok
+make_mod exit: 0
+checked 0 smali files, 0 out-of-range register references
+check_smali exit: 0
