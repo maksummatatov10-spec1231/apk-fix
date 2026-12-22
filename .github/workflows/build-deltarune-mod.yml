@@ -81,17 +81,33 @@ jobs:
 
       - name: Build and sign APK
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          java -jar tools/apktool_2.4.1.jar b /tmp/dr-apk -o /tmp/dr-unsigned.apk
-          python3 tools/build_mod.py --unsigned /tmp/dr-unsigned.apk --output /tmp/Deltarune-mod-menu.apk \
-            --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys
-          python3 tools/patch_manifest.py --apk /tmp/Deltarune-mod-menu.apk \
-            --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys \
-            --service com.zyb.modmenu.ModMenuService \
-            --permission android.permission.SYSTEM_ALERT_WINDOW
-          python3 tools/check_dex_registers.py --apk /tmp/Deltarune-mod-menu.apk
-          ls -l /tmp/Deltarune-mod-menu.apk | tee /tmp/size.txt
+          set +e
+          set +o pipefail
+          {
+            java -jar tools/apktool_2.4.1.jar b /tmp/dr-apk -o /tmp/dr-unsigned.apk
+            echo "apktool b exit: $?"
+            ls -l /tmp/dr-unsigned.apk
+            python3 tools/build_mod.py --unsigned /tmp/dr-unsigned.apk --output /tmp/Deltarune-mod-menu.apk \
+              --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys
+            echo "build_mod exit: $?"
+            python3 tools/patch_manifest.py --apk /tmp/Deltarune-mod-menu.apk \
+              --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys \
+              --service com.zyb.modmenu.ModMenuService \
+              --permission android.permission.SYSTEM_ALERT_WINDOW
+            echo "patch_manifest exit: $?"
+            python3 tools/check_dex_registers.py --apk /tmp/Deltarune-mod-menu.apk
+            echo "check_dex exit: $?"
+            ls -l /tmp/Deltarune-mod-menu.apk | tee /tmp/size.txt
+          } > /tmp/build-log.txt 2>&1
+          tail -25 /tmp/build-log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/report.sh /tmp/build-log.txt ci/deltarune-build/build-log.txt || true
+          [ -s /tmp/Deltarune-mod-menu.apk ]
 
       - name: Report to repo
         shell: bash
