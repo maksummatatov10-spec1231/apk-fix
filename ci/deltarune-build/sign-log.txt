@@ -1,9 +1,9 @@
 == build-tools r34
   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100 58.38M 100 58.38M   0      0 165.4M      0                              0100 58.38M 100 58.38M   0      0 165.4M      0                              0100 58.38M 100 58.38M   0      0 165.3M      0                              0
+  0      0   0      0   0      0      0      0                              0100 58.38M 100 58.38M   0      0 298.6M      0                              0100 58.38M 100 58.38M   0      0 298.6M      0                              0100 58.38M 100 58.38M   0      0 298.5M      0                              0
 build-tools: /tmp/android-build-tools/android-14
--rw-r--r-- 1 runner runner 2546 Dec 22 19:06 ci/keys/modmenu.ks
+-rw-r--r-- 1 runner runner 2546 Dec 22 19:11 ci/keys/modmenu.ks
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/tmp/android-build-tools/android-14/lib/apksigner.jar)
 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
@@ -57,4 +57,4 @@ targetSdkVersion:'34'
   uses-implied-feature: name='android.hardware.bluetooth' reason='requested android.permission.BLUETOOTH permission, and targetSdkVersion > 4'
 native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
 verify exit: 0
--rw-r--r-- 1 runner runner 407038819 Dec 22 19:07 /tmp/Deltarune-mod-menu.apk
+-rw-r--r-- 1 runner runner 407038837 Dec 22 19:12 /tmp/Deltarune-mod-menu.apk
