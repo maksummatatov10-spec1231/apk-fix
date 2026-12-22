@@ -215,7 +215,8 @@ MODMENU = r'''.class public Lcom/zyb/modmenu/ModMenu;
 .end method
 
 .method public static refresh()V
-    .locals 2
+    # Needs v0, v1 and v2 (coin text: StringBuilder + int arg), so 3 locals.
+    .locals 3
 
     sget-object v0, Lcom/zyb/modmenu/ModMenu;->coinText:Landroid/widget/TextView;
 
