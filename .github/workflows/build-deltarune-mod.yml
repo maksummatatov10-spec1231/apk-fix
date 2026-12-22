@@ -60,10 +60,24 @@ jobs:
 
       - name: Apply mod patch
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          python3 tools/make_mod_deltarune.py --smali-dir /tmp/dr-apk/smali
-          python3 tools/check_smali.py --smali-dir /tmp/dr-apk/smali --scoped
+          set +e
+          set +o pipefail
+          {
+            python3 tools/make_mod_deltarune.py --smali-dir /tmp/dr-apk/smali
+            echo "make_mod exit: $?"
+            python3 tools/check_smali.py --smali-dir /tmp/dr-apk/smali --scoped
+            echo "check_smali exit: $?"
+          } > /tmp/patch-log.txt 2>&1
+          STATUS=$?
+          cat /tmp/patch-log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/report.sh /tmp/patch-log.txt ci/deltarune-build/patch-log.txt || true
+          exit 1
 
       - name: Build and sign APK
         shell: bash
