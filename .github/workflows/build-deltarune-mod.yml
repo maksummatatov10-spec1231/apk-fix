@@ -50,14 +50,25 @@ jobs:
         run: |
           unzip -l deltarune.apk | grep -E 'assets/ch[05]\.win' || exit 1
 
-      - name: Decompile and build mod
+      - name: Decompile APK
         shell: bash
         run: |
           set -e
           java -version 2>&1 | head -1
           java -jar tools/apktool_2.4.1.jar d -f -r deltarune.apk -o /tmp/dr-apk
+          ls /tmp/dr-apk/smali | head
+
+      - name: Apply mod patch
+        shell: bash
+        run: |
+          set -e
           python3 tools/make_mod_deltarune.py --smali-dir /tmp/dr-apk/smali
           python3 tools/check_smali.py --smali-dir /tmp/dr-apk/smali --scoped
+
+      - name: Build and sign APK
+        shell: bash
+        run: |
+          set -e
           java -jar tools/apktool_2.4.1.jar b /tmp/dr-apk -o /tmp/dr-unsigned.apk
           python3 tools/build_mod.py --unsigned /tmp/dr-unsigned.apk --output /tmp/Deltarune-mod-menu.apk \
             --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys
