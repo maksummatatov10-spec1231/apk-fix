@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           python3 -m pip install --upgrade pip
-          pip install Pillow
+          pip install Pillow cryptography
           sudo apt-get update
           sudo apt-get install -y openjdk-17-jdk-headless
 
@@ -98,7 +98,7 @@ jobs:
               --service com.zyb.modmenu.ModMenuService \
               --permission android.permission.SYSTEM_ALERT_WINDOW
             echo "patch_manifest exit: $?"
-            python3 tools/check_dex_registers.py --apk /tmp/Deltarune-mod-menu.apk
+            python3 tools/check_dex_registers.py /tmp/Deltarune-mod-menu.apk
             echo "check_dex exit: $?"
             ls -l /tmp/Deltarune-mod-menu.apk | tee /tmp/size.txt
           } > /tmp/build-log.txt 2>&1
