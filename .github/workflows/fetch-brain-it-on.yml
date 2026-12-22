@@ -27,29 +27,49 @@ jobs:
           curl -fSL --retry 3 --retry-delay 3 --connect-timeout 20 \
             -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" \
             "$URL" -o "$OUT"
-          echo "size=$(stat -c%s "$OUT")"
-          echo "sha256=$(sha256sum "$OUT" | cut -d' ' -f1)"
-          echo "md5=$(md5sum "$OUT" | cut -d' ' -f1)"
+          {
+            echo "size=$(stat -c%s "$OUT")"
+            echo "sha256=$(sha256sum "$OUT" | cut -d' ' -f1)"
+            echo "md5=$(md5sum "$OUT" | cut -d' ' -f1)"
+          } > ci-brain-hashes.txt
+          cat ci-brain-hashes.txt
 
       - name: Inspect the archive
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p ci/brain-it-on
+          cp ci-brain-hashes.txt ci/brain-it-on/hashes.txt
           unzip -l Brain-It-On-fixed.apk > ci/brain-it-on/contents.txt
           rm -rf /tmp/dex && mkdir -p /tmp/dex
           unzip -o -j Brain-It-On-fixed.apk 'classes*.dex' -d /tmp/dex > /tmp/unzip.log 2>&1 || true
           ls -l /tmp/dex > ci/brain-it-on/dex-sizes.txt
           echo "total_bytes=$(du -cb /tmp/dex/classes*.dex 2>/dev/null | tail -1 | cut -f1)" >> ci/brain-it-on/dex-sizes.txt
+          mkdir -p /tmp/native
+          unzip -o -j Brain-It-On-fixed.apk 'lib/*' -d /tmp/native > /tmp/unzip-lib.log 2>&1 || true
+          ls -lR /tmp/native > ci/brain-it-on/native-sizes.txt || true
+          cp /tmp/dex/classes5.dex ci/brain-it-on/classes5.dex
+          if [ -f /tmp/native/libGETMODSAPK.so ]; then
+            mkdir -p ci/brain-it-on/lib
+            cp /tmp/native/libGETMODSAPK.so ci/brain-it-on/lib/
+          fi
+          ls -l ci/brain-it-on/lib >> ci/brain-it-on/native-sizes.txt || true
 
-      - name: Decode without resources and look for the mod
+      - name: Decode without resources and collect the mod smali
         shell: bash
         run: |
           set -euo pipefail
           java -jar tools/apktool_2.4.1.jar d -r -f -o /tmp/bout Brain-It-On-fixed.apk
+          cp /tmp/bout/AndroidManifest.xml ci/brain-it-on/AndroidManifest.xml
+          cp /tmp/bout/apktool.yml ci/brain-it-on/apktool.yml
           find /tmp/bout -maxdepth 3 -type d | sort > ci/brain-it-on/smali-dirs.txt
           grep -ril "modmenu" /tmp/dex > ci/brain-it-on/dex-modmenu-hits.txt || true
-          grep -ril "mod" /tmp/dex > ci/brain-it-on/dex-mod-hits.txt || true
+          sz=$(du -sm /tmp/bout/smali_classes5 2>/dev/null | cut -f1 || echo 0)
+          echo "smali_classes5_MB=$sz" > ci/brain-it-on/smali-classes5-size.txt
+          if [ "$sz" -lt 40 ]; then
+            cp -r /tmp/bout/smali_classes5 ci/brain-it-on/smali_classes5
+            find ci/brain-it-on/smali_classes5 -name '*.smali' | wc -l >> ci/brain-it-on/smali-classes5-size.txt
+          fi
 
       - name: Commit the report
         shell: bash
@@ -57,9 +77,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          rm -f ci-brain-hashes.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add ci/brain-it-on
-          git commit -m "CI report: Brain It On fixed APK inspection" || true
+          git commit -m "CI report: Brain It On mod-menu sources (classes5.dex, lib, smali)" || true
           git push origin HEAD
