@@ -65,6 +65,16 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Create AVD
+        shell: bash
+        env:
+          ANDROID_SDK_ROOT: /opt/android-sdk
+        run: |
+          set -euo pipefail
+          echo no | /opt/android-sdk/cmdline-tools/latest/bin/avdmanager create avd \
+            -n test -k "${IMAGE}" -d pixel_4 --force
+          ls -l ~/.android/avd/
+
       - name: Boot emulator and test APK
         shell: bash
         env:
