@@ -1,4 +1,4 @@
-=== Tue Dec 22 08:39:39 UTC 2026 image=system-images;android-31;default;x86_64
+=== Tue Dec 22 08:57:56 UTC 2026 image=system-images;android-31;google_apis;x86_64
 === binaries
 /opt/android-sdk/platform-tools/adb
 /opt/android-sdk/cmdline-tools/latest/bin/avdmanager
@@ -8,10 +8,10 @@ Loading local repository...                                                     
 Auto-selecting single ABI x86_64
 avdmanager exit=0
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 22 08:39 .
-drwxr-xr-x 3 runner runner 4096 Dec 22 08:39 ..
-drwxr-xr-x 2 runner runner 4096 Dec 22 08:39 test.avd
--rw-r--r-- 1 runner runner   81 Dec 22 08:39 test.ini
+drwxr-xr-x 3 runner runner 4096 Dec 22 08:57 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 08:57 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 08:57 test.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 08:57 test.ini
 avd.ini.encoding=UTF-8
 path=/home/runner/.android/avd/test.avd
 target=android-31
@@ -21,12 +21,12 @@ Available Android Virtual Devices:
     Name: test
   Device: pixel_5 (Google)
     Path: /home/runner/.android/avd/test.avd
-  Target: Default Android System Image
-          Based on: Android 12.0 ("S") Tag/ABI: default/x86_64
+  Target: Google APIs (Google Inc.)
+          Based on: Android 12.0 ("S") Tag/ABI: google_apis/x86_64
   Sdcard: 512 MB
 /home/runner/.android/avd/test.ini
 /home/runner/.android/avd/test.avd
-emulator pid=2554
+emulator pid=2681
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
 List of devices attached
@@ -34,237 +34,266 @@ emulator-5554	offline
 
 === wait for device
 wait-for-device exit=0
-BOOT_COMPLETED after 160s
+BOOT_COMPLETED after 370s
 sdk=31
 abi=x86_64
-abilist=x86_64
+abilist=x86_64,arm64-v8a
 === [orig] install Hello-Zombie.apk
 Failure [DELETE_FAILED_INTERNAL_ERROR]
 Performing Streamed Install
-adb: failed to install Hello-Zombie.apk: Failure [INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113]
-
-install exit=1
+Success
+install exit=0
 === [orig] launch
 Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
-Error type 3
-Error: Activity class {com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher} does not exist.
-launch exit=0
+launch attempt 1 exit=0
+attempt 1: attached=0 pid=
+cmd: Can't find service: activity
+launch attempt 2 exit=20
+attempt 2: attached=0 pid=
+Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+launch attempt 3 exit=0
+attempt 3: attached=0 pid=
 attached=0
-screencap size=363221
+screencap size=309245
 === [orig] logcat MODMENU
 === [orig] process alive?
 === [orig] window focus
 === [orig] activity stack
-    mResumedActivity: ActivityRecord{16641f7 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t11}
-  ResumedActivity: ActivityRecord{16641f7 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t11}
+    mResumedActivity: ActivityRecord{50638a7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}
+  ResumedActivity: ActivityRecord{50638a7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}
 === [orig] view hierarchy of the top activity
     View Hierarchy:
-      DecorView@cae0183[QuickstepLauncher]
-        android.widget.LinearLayout{8debf00 V.E...... ........ 0,0-1080,2340}
-          android.view.ViewStub{f098339 G.E...... ......I. 0,0-0,0 #10201b0 android:id/action_mode_bar_stub}
-          android.widget.FrameLayout{41e6d7e V.E...... ........ 0,0-1080,2340 #1020002 android:id/content}
-            com.android.launcher3.LauncherRootView{3c532df V.E...... ........ 0,0-1080,2340 #7f0900f1 app:id/launcher}
-              com.android.launcher3.dragndrop.DragLayer{7f0cb2c V.E...... ........ 0,0-1080,2340 #7f0900a4 app:id/drag_layer}
-                com.android.launcher3.views.AccessibilityActionsView{f7619f5 V.E...... ........ 0,145-1080,2208}
-                com.android.launcher3.Workspace{9afe38a V.ED..... ........ 0,0-1080,2340 #7f0901cd app:id/workspace}
-                  com.android.launcher3.CellLayout{df41dfb V.ED..... ........ 22,167-1058,1785}
-                    com.android.launcher3.ShortcutAndWidgetContainer{d356e18 V.E...... ........ 16,0-1020,1618}
-                      com.android.launcher3.qsb.QsbContainerView{5db6071 V.E...... ........ 0,0-1005,323 #7f090140 app:id/search_container_workspace}
-                        android.widget.FrameLayout{f9f5d94 V.E...... ........ 0,0-1005,323}
-                          com.android.launcher3.qsb.QsbWidgetHostView{e30ae56 VFE...... R....... 0,0-1005,323 #7f090122 app:id/qsb_widget}
-                            android.widget.RelativeLayout{c5c9ed7 V.E...... ........ 0,0-1005,323}
-                              android.widget.LinearLayout{d1f53c4 V.E...... ........ 0,59-1005,264 #7f070011 app:id/search_plate}
-                                android.widget.ImageView{f7492ad V.ED..C.. ........ 26,36-158,168 #7f070010 app:id/search_icon}
-                                android.widget.TextView{82159e2 VFED..C.. ........ 158,43-966,162 #7f070014 app:id/search_widget_text}
-                                android.widget.LinearLayout{6625173 G.E...... ......I. 0,0-0,0 #7f07001f app:id/voice_search_hint_container}
-                                  android.widget.ImageView{e9fe830 VFED..C.. ......ID 0,0-0,0 #7f07001e app:id/voice_search_hint_close_button}
-                                  android.widget.LinearLayout{7f4aca9 VFE...C.. ......I. 0,0-0,0 #7f07001d app:id/voice_search_hint}
-                                    android.widget.TextView{37f322e V.ED..... ......I. 0,0-0,0}
-                                    android.widget.TextView{c0691cf V.ED..... ......ID 0,0-0,0 #7f070020 app:id/voice_search_hint_text}
-                                android.widget.ImageButton{453575c GFED..C.. ......I. 0,0-0,0 #7f070015 app:id/search_widget_voice_btn}
-                      com.android.launcher3.views.DoubleShadowBubbleTextView{9426a65 VFED..CL. ........ 201,1292-402,1615 #5}
-                com.android.launcher3.Hotseat{cd0433a V.ED..... ........ 0,1851-1080,2340 #7f0900dc app:id/hotseat}
-                  com.android.launcher3.ShortcutAndWidgetContainer{2047beb V.E...... ........ 38,22-1042,196}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{c6c8d48 VFED..CL. ........ 0,0-201,174 #1}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{af447e1 VFED..CL. ........ 201,0-402,174 #2}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{ef5906 VFED..CL. ........ 603,0-804,174 #3}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{3acebc7 VFED..CL. ........ 804,0-1005,174 #4}
-                  android.view.View{36135f4 V.ED..... ........ 37,298-1043,298}
-                com.android.launcher3.pageindicators.WorkspacePageIndicator{d8c811d V.ED..... ........ 0,1785-1080,1851 #7f090113 app:id/page_indicator}
-                com.android.launcher3.DropTargetBar{d97ff92 I.E...... ......ID 11,167-1069,310 #7f0900a5 app:id/drop_target_bar}
-                  com.android.launcher3.DeleteDropTarget{6827d63 V.ED..... ......ID 113,0-415,143 #7f090094 app:id/delete_target_text}
-                  com.android.launcher3.SecondaryDropTarget{555bd60 V.ED..... ......ID 636,0-950,143 #7f0901a3 app:id/uninstall_target_text}
-                com.android.launcher3.views.ScrimView{d751219 V.ED..... ........ 0,0-1080,2340 #7f090134 app:id/scrim_view}
-                com.android.launcher3.allapps.LauncherAllAppsContainerView{eb282de I.ED..... ......ID 0,0-1080,2340 #7f09006a app:id/apps_view}
-                  com.android.launcher3.allapps.AllAppsRecyclerView{b958cbf VFED..... ......ID 0,277-1080,2340 #7f090067 app:id/apps_list_view}
-                    com.android.launcher3.BubbleTextView{fbfac4b VFED..CL. ......ID 37,83-238,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{272791a VFED..CL. ......ID 238,83-439,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{8964bc5 VFED..CL. ......ID 439,83-640,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{eae623c VFED..CL. ......ID 640,83-841,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{cd7c2f VFED..CL. ......ID 841,83-1043,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{e7fca0e VFED..CL. ......ID 37,406-238,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{b7b3809 VFED..CL. ......ID 238,406-439,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{d060510 VFED..CL. ......ID 439,406-640,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{f0d55d3 VFED..CL. ......ID 640,406-841,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{9fe33c2 VFED..CL. ......ID 841,406-1043,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{a77280d VFED..CL. ......ID 37,729-238,1052 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{6a362a4 VFED..CL. ......ID 238,729-439,1052 #7f0900e1 app:id/icon}
-                  com.android.launcher3.allapps.FloatingHeaderView{d99df36 V.E...... ......ID 0,277-1080,393 #7f09005d app:id/all_apps_header}
-                    com.android.launcher3.appprediction.PredictionRowView{a494f8c G.E...... ......I. 0,0-0,0 #7f09011e app:id/prediction_row}
-                      com.android.launcher3.BubbleTextView{9bbb6d5 GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{45feeea GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{aa035db GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{901d878 GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{a8deb51 GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                    com.android.launcher3.appprediction.AppsDividerView{dc60fb6 G.ED..... ......I. 0,0-0,0 #7f090066 app:id/apps_divider_view}
-                    com.android.launcher3.workprofile.PersonalWorkSlidingTabStrip{2e254b7 G.E...... ......I. 0,0-0,0 #7f090179 app:id/tabs}
-                      android.widget.Button{cb80424 VFED..C.. ......I. 0,0-0,0 #7f090177 app:id/tab_personal}
-                      android.widget.Button{374eb8d VFED..C.. ......I. 0,0-0,0 #7f090178 app:id/tab_work}
-                  com.android.launcher3.allapps.search.AppsSearchContainerLayout{49b7142 VFED..CL. ......ID 44,211-1035,343 #7f09013e app:id/search_container_all_apps}
-                  android.widget.TextView{dbd8553 V.ED..... ......ID 822,277-1028,448 #7f0900b4 app:id/fast_scroller_popup}
-                  com.android.launcher3.views.RecyclerViewFastScroller{9833e90 V.ED..... ......ID 992,277-1152,2340 #7f0900b3 app:id/fast_scroller}
-                com.android.quickstep.views.LauncherRecentsView{d51b389 I.ED..... ......I. 0,0-1080,2340 #7f090111 app:id/overview_panel}
-                com.android.quickstep.views.SplitPlaceholderView{5735f8e G.E...... ......ID 0,0-0,0 #7f09015f app:id/split_placeholder}
-                com.android.quickstep.views.OverviewActionsView{f1123af I.E...... ......ID 0,2032-1080,2340 #7f090110 app:id/overview_actions_view}
-                  android.widget.LinearLayout{b85b3bc V.E...... ......ID 0,22-1080,154 #7f090037 app:id/action_buttons}
-                    android.widget.Space{418ff45 I.ED..... ......I. 0,0-540,3}
-                    android.widget.Button{c9e69a GFED..C.. ......I. 0,0-0,0 #7f09004d app:id/action_screenshot}
-                    android.widget.Space{f564bcb I.ED..... ......I. 540,0-1080,3}
-                    android.widget.Button{cd84fa8 GFED..C.. ......I. 0,0-0,0 #7f09004f app:id/action_share}
-                    android.widget.Space{44f4ac1 G.ED..... ......I. 0,0-0,0 #7f09010c app:id/oav_three_button_space}
-    Looper (main, tid 2) {cfd266}
-      (Total messages: 0, polling=false, quitting=false)
-    AutofillManager:
-      sessionId: 2147483647
-      state: UNKNOWN
-      context: com.android.launcher3.uioverrides.QuickstepLauncher@f6e1198
-sed: couldn't flush stdout: Broken pipe
+      DecorView@9c96c1e[NexusLauncherActivity]
+        android.widget.LinearLayout{6e85cff V.E...... ........ 0,0-1080,2340}
+          android.view.ViewStub{97f7acc G.E...... ......I. 0,0-0,0 #10201b0 android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{879a115 V.E...... ........ 0,0-1080,2340 #1020002 android:id/content}
+            com.android.launcher3.LauncherRootView{61c2c2a V.E...... ........ 0,0-1080,2340 #7f0a0117 app:id/launcher}
+              com.android.launcher3.dragndrop.DragLayer{1efca1b V.E...... ........ 0,0-1080,2340 #7f0a00bc app:id/drag_layer}
+                com.android.launcher3.views.AccessibilityActionsView{e8f77b8 V.E...... ........ 0,145-1080,2208}
+                com.android.launcher3.Workspace{9e03991 V.ED..... ........ 0,0-1080,2340 #7f0a022b app:id/workspace}
+                  com.android.launcher3.CellLayout{d28e0f6 V.ED..... ........ 22,167-1058,1718}
+                    com.android.launcher3.ShortcutAndWidgetContainer{336ecf7 V.E...... ........ 16,0-1020,1551}
+                      com.google.android.apps.nexuslauncher.smartspace.SmartspaceViewContainer{ab85031 V.E...... ........ 0,0-1005,310 #7f0a0171 app:id/search_container_workspace}
+                        com.google.android.systemui.smartspace.BcSmartspaceView{8a05764 V.E...... ........ 44,12-1005,298 #7f0a007b app:id/bc_smartspace_view}
+                          androidx.viewpager.widget.ViewPager{23dddcd VFED...L. ........ 0,0-961,286 #7f0a0198 app:id/smartspace_card_pager}
+                            com.google.android.systemui.smartspace.BcSmartspaceCard{77a1682 VFE...C.. ........ 0,0-961,286}
+                              android.widget.RelativeLayout{c636193 V.E...... ........ 0,44-961,182}
+                                com.google.android.systemui.smartspace.IcuDateTextView{8bd85d0 V.ED..... ........ 0,0-961,64 #7f0a0097 app:id/clock}
+                                com.google.android.systemui.smartspace.DoubleShadowTextView{65789c9 V.ED..... ........ 0,86-0,138 #7f0a01bc app:id/subtitle_text}
+                                android.widget.LinearLayout{9b718ce I.E...... ......I. 0,86-0,86 #7f0a019a app:id/smartspace_extras_group}
+                                  android.widget.ImageView{9d883ef G.ED..... ......I. 0,0-0,0 #7f0a01a0 app:id/spacer_dot}
+                                  android.widget.ImageView{33d2efc G.ED..... ......I. 0,0-0,0 #7f0a005d app:id/alarm_icon}
+                                  com.google.android.systemui.smartspace.DoubleShadowTextView{845f985 G.ED..... ......I. 0,0-0,0 #7f0a005e app:id/alarm_text}
+                                  android.widget.ImageView{9aff3da G.ED..... ......I. 0,0-0,0 #7f0a00b4 app:id/dnd_icon}
+                          com.google.android.systemui.smartspace.PageIndicator{d3700b G.E...... ......I. 0,0-0,0 #7f0a019b app:id/smartspace_page_indicator}
+                com.android.launcher3.Hotseat{9ac3ee8 V.ED..... ........ 0,1751-1080,2340 #7f0a00fe app:id/hotseat}
+                  com.android.launcher3.ShortcutAndWidgetContainer{8f1a901 V.E...... ........ 38,0-1042,168}
+                    com.android.launcher3.views.DoubleShadowBubbleTextView{82973a6 VFED..CL. ........ 201,0-402,168 #1}
+                    com.android.launcher3.views.DoubleShadowBubbleTextView{34701e7 VFED..CL. ........ 603,0-804,168 #2}
+                  com.google.android.apps.nexuslauncher.qsb.QsbLayout{b6bd6f0 VFE...CL. ........ 69,247-1011,420}
+                    android.widget.ImageView{77a6194 V.ED..... ........ 44,53-110,119 #7f0a00dd app:id/g_icon}
+                    android.widget.LinearLayout{54ed43d V.E...... ........ 793,-17-942,190}
+                      com.google.android.apps.nexuslauncher.qsb.AssistantIconView{6439eee V.ED..C.. ........ 0,0-149,207 #7f0a012b app:id/mic_icon}
+                      android.widget.ImageButton{b692432 GFED..C.. ......I. 0,0-0,0 #7f0a011a app:id/lens_icon}
+                com.android.launcher3.pageindicators.WorkspacePageIndicator{577d583 V.ED..... ........ 0,1685-1080,1751 #7f0a0142 app:id/page_indicator}
+                com.android.launcher3.DropTargetBar{d660300 I.E...... ......ID 11,167-1069,310 #7f0a00bd app:id/drop_target_bar}
+                  com.android.launcher3.DeleteDropTarget{b597739 V.ED..... ......ID 113,0-415,143 #7f0a00a9 app:id/delete_target_text}
+                  com.android.launcher3.SecondaryDropTarget{681517e V.ED..... ......ID 636,0-950,143 #7f0a01f6 app:id/uninstall_target_text}
+                com.android.launcher3.views.ScrimView{15846df V.ED..... ........ 0,0-1080,2340 #7f0a0165 app:id/scrim_view}
+                com.android.launcher3.allapps.LauncherAllAppsContainerView{7a84f2c I.ED..... ......ID 0,0-1080,2340 #7f0a0071 app:id/apps_view}
+                  com.android.launcher3.allapps.AllAppsRecyclerView{2d14df5 VFED..... ......ID 0,263-1080,2340 #7f0a006e app:id/apps_list_view}
+                    com.android.launcher3.BubbleTextView{57dff43 VFED..CL. ......ID 37,102-238,412 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{1eadcf2 VFED..CL. ......ID 238,102-440,412 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{dd4f7fd VFED..CL. ......ID 440,102-641,412 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{cf7bc54 VFED..CL. ......ID 641,102-842,412 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{4ca0fa7 VFED..CL. ......ID 842,102-1043,412 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{e3d2066 VFED..CL. ......ID 37,412-238,722 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{50910c1 VFED..CL. ......ID 238,412-440,722 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{4e56da8 VFED..CL. ......ID 440,412-641,722 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{50d21cb VFED..CL. ......ID 641,412-842,722 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{e5e549a VFED..CL. ......ID 842,412-1043,722 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{ea26545 VFED..CL. ......ID 37,722-238,1032 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{a5cf1bc VFED..CL. ......ID 238,722-440,1032 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{de699af VFED..CL. ......ID 440,722-641,1032 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{8fced8e VFED..CL. ......ID 641,722-842,1032 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{5f0b989 VFED..CL. ......ID 842,722-1043,1032 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{c29c90 VFED..CL. ......ID 37,1032-238,1342 #7f0a0104 app:id/icon}
+                    com.android.launcher3.BubbleTextView{3079b53 VFED..CL. ......ID 238,1032-440,1342 #7f0a0104 app:id/icon}
+                  com.android.launcher3.allapps.FloatingHeaderView{7c04e25 V.E...... ......ID 0,263-1080,379 #7f0a0063 app:id/all_apps_header}
+                    com.android.launcher3.appprediction.PredictionRowView{95d078a G.E...... ......I. 0,0-0,0 #7f0a014d app:id/prediction_row}
+                      com.android.launcher3.BubbleTextView{3a471fb GFED..CL. ......I. 0,0-0,0 #7f0a0104 app:id/icon}
+                      com.android.launcher3.BubbleTextView{ae13218 GFED..CL. ......I. 0,0-0,0 #7f0a0104 app:id/icon}
+                      com.android.launcher3.BubbleTextView{5b5d471 GFED..CL. ......I. 0,0-0,0 #7f0a0104 app:id/icon}
+                      com.android.launcher3.BubbleTextView{58c1256 GFED..CL. ......I. 0,0-0,0 #7f0a0104 app:id/icon}
+                      com.android.launcher3.BubbleTextView{ebe32d7 GFED..CL. ......I. 0,0-0,0 #7f0a0104 app:id/icon}
+                    com.android.launcher3.appprediction.AppsDividerView{3c357c4 G.ED..... ......I. 0,0-0,0 #7f0a006d app:id/apps_divider_view}
+                    com.android.launcher3.workprofile.PersonalWorkSlidingTabStrip{48246ad G.E...... ......I. 0,0-0,0 #7f0a01c5 app:id/tabs}
+                      android.widget.Button{3cefde2 VFED..C.. ......I. 0,0-0,0 #7f0a01c3 app:id/tab_personal}
+                      android.widget.Button{f492573 VFED..C.. ......I. 0,0-0,0 #7f0a01c4 app:id/tab_work}
+                  com.google.android.apps.nexuslauncher.allapps.DeviceSearchInputView{5802c30 VFE...C.. ......ID 0,173-1080,346 #7f0a016f app:id/search_container_all_apps}
+                    android.widget.FrameLayout{229a0a9 VFE...... ......ID 37,30-1043,173}
+                      android.widget.TextView{663162e V.ED..... ......ID 0,0-1006,143 #7f0a00fa app:id/hint}
+                      com.google.android.apps.nexuslauncher.search.FallbackSearchInputView{e86a5cf VFED..CL. ......ID 0,0-1006,143 #7f0a010f app:id/input}
+                      android.widget.ImageButton{2f3db5c VFED..C.. ......ID 863,0-1006,143 #7f0a0037 app:id/action_btn}
+                  android.widget.TextView{3d29e65 V.ED..... ......ID 822,263-1028,434 #7f0a00ce app:id/fast_scroller_popup}
+                  com.android.launcher3.views.RecyclerViewFastScroller{40e673a V.ED..... ......ID 992,263-1152,2340 #7f0a00cd app:id/fast_scroller}
+                com.android.quickstep.views.LauncherRecentsView{e71cfeb I.ED..... ......I. 0,0-1080,2340 #7f0a0140 app:id/overview_panel}
+                com.android.quickstep.views.SplitPlaceholderView{e915148 G.E...... ......ID 0,0-0,0 #7f0a01a6 app:id/split_placeholder}
+                com.google.android.apps.nexuslauncher.overview.NexusOverviewActionsView{53bbe1 I.E...... ......ID 0,2032-1080,2340 #7f0a013f app:id/overview_actions_view}
+                  android.widget.LinearLayout{7ebbd06 V.E...... ......ID 0,22-1080,154 #7f0a0038 app:id/action_buttons}
+                    android.widget.Space{b9b7fc7 I.ED..... ......I. 0,0-210,132 #7f0a019e app:id/space_start_screenshot}
 === [orig] ui hierarchy (mod menu views)
-text="System UI isn't responding"
-text="Close app"
-text="Wait"
 === [orig] logcat
-12-22 08:44:38.885   580   630 W ActivityManager: Unable to launch app com.android.providers.downloads/10035 for provider com.android.providers.downloads.documents: launching app became null
-12-22 08:44:38.958  1616  1679 E ActivityThread: Failed to find provider info for com.android.providers.downloads.documents
-12-22 08:44:38.996  1616  1679 W ProvidersCache: Failed to load some roots from com.android.providers.downloads.documents
-12-22 08:44:38.996  1616  1679 W ProvidersCache: android.os.RemoteException: Failed to acquire provider for com.android.providers.downloads.documents
-12-22 08:44:39.174   362   985 E IPCThreadState: attemptIncStrongHandle(117): Not supported
-12-22 08:44:39.178   362   983 E IPCThreadState: attemptIncStrongHandle(116): Not supported
-12-22 08:44:40.046   830   835 W ndroid.systemu: Suspending all threads took: 14.551ms
-12-22 08:44:48.391   580   586 W system_server: Suspending all threads took: 8.284ms
-12-22 08:44:54.898  1799  1799 I DownloadManager: Upgrading downloads database from version 0 to version 114, which will destroy all old data
-12-22 08:44:59.436   993  1000 W rkstack.proces: Suspending all threads took: 94.543ms
-12-22 08:45:00.827   814  1217 D HeadsetPhoneState: sendDeviceStateChanged. mService=0 mSignal=0 mRoam=0 mBatteryCharge=5
-12-22 08:45:00.827   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:45:00.827   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:45:06.690   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|17303299|com.android.wifi|1000
-12-22 08:45:06.969   362   804 E IPCThreadState: attemptIncStrongHandle(114): Not supported
-12-22 08:45:06.970   362   804 E IPCThreadState: attemptIncStrongHandle(102): Not supported
-12-22 08:45:06.970   362   804 E IPCThreadState: attemptIncStrongHandle(110): Not supported
-12-22 08:45:06.970   362   804 E IPCThreadState: attemptIncStrongHandle(104): Not supported
-12-22 08:45:06.971   362   804 E IPCThreadState: attemptIncStrongHandle(105): Not supported
-12-22 08:45:06.971   362   804 E IPCThreadState: attemptIncStrongHandle(111): Not supported
-12-22 08:45:06.971   362   804 E IPCThreadState: attemptIncStrongHandle(103): Not supported
-12-22 08:45:06.971   362   804 E IPCThreadState: attemptIncStrongHandle(108): Not supported
-12-22 08:45:06.971   362   804 E IPCThreadState: attemptIncStrongHandle(109): Not supported
-12-22 08:45:06.977   362   985 E IPCThreadState: attemptIncStrongHandle(112): Not supported
-12-22 08:45:06.978   362   985 E IPCThreadState: attemptIncStrongHandle(106): Not supported
-12-22 08:45:06.972   362   804 E IPCThreadState: attemptIncStrongHandle(107): Not supported
-12-22 08:45:07.127   362   983 E IPCThreadState: attemptIncStrongHandle(113): Not supported
-12-22 08:45:07.659   830   830 D InterruptionStateProvider: No heads up: unimportant notification: -1|android|55|null|1000
-12-22 08:45:08.400   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
-12-22 08:45:09.723   830   830 D InterruptionStateProvider: No heads up: unimportant notification: -1|android|55|null|1000
-12-22 08:45:11.694   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|17303299|com.android.wifi|1000
-12-22 08:45:16.084   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
-12-22 08:45:16.262   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
-12-22 08:45:18.468   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
-12-22 08:45:18.603  1799  1809 W d.process.medi: Suspending all threads took: 18.730ms
-12-22 08:45:19.368  1948  2000 D BluetoothHeadset: Proxy object connected
-12-22 08:45:21.979   814  1217 D HeadsetPhoneState: sendDeviceStateChanged. mService=0 mSignal=0 mRoam=0 mBatteryCharge=5
-12-22 08:45:21.979   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:45:21.980   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:45:25.619   830   830 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|13|PreBootBroadcaster|1000
-12-22 08:45:34.281   814  1217 D HeadsetPhoneState: sendDeviceStateChanged. mService=0 mSignal=0 mRoam=0 mBatteryCharge=5
-12-22 08:45:34.281   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:45:34.281   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:45:38.155   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:45:38.156   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:45:39.746   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:45:39.746   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:45:59.945   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:45:59.945   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:46:01.280   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:46:01.281   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:46:02.915   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:46:02.915   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:46:06.432   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:46:06.432   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:46:08.877  2339  2349 W droid.messagin: Suspending all threads took: 109.562ms
-12-22 08:46:16.528   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:46:16.528   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:46:27.565   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:46:27.566   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:46:39.955   814  1217 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
-12-22 08:46:39.955   814  1217 W HeadsetPhoneState: startListenForPhoneState, no event to listen
-12-22 08:48:07.715  2707  2707 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 08:48:07.753  2707  2707 I AndroidRuntime: Using default boot image
-12-22 08:48:07.753  2707  2707 I AndroidRuntime: Leaving lock profiling enabled
-12-22 08:48:08.726  2707  2707 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-22 08:48:10.350  2707  2707 D AndroidRuntime: Shutting down VM
+12-22 09:12:04.077   578   944 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher} from uid 2000
+12-22 09:12:05.603   884   948 D StartingSurfaceDrawer: addSplashScreen com.zyb.hello.zombie theme=1030007 task=12 suggestType=3
+12-22 09:12:17.862   578   628 I ActivityManager: Start proc 2838:com.zyb.hello.zombie/u0a145 for pre-top-activity {com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher}
+12-22 09:12:19.723   578   648 E AppHibernationService: Package com.zyb.hello.zombie is not installed for user 0
+12-22 09:12:19.835   578   648 E AppHibernationService: Package com.zyb.hello.zombie is not installed for any user
+12-22 09:12:29.475   578   616 D CompanionDeviceManagerService: onPackageModified(packageName = com.zyb.hello.zombie)
+12-22 09:12:29.777   578   616 D CompanionDeviceManagerService: onPackageModified(packageName = com.zyb.hello.zombie)
+12-22 09:12:35.251   578  1299 E ActivityManager:   92% 2838/com.zyb.hello.zombie: 43% user + 48% kernel / faults: 8781 minor 43 major
+12-22 09:12:49.609   578  1299 E ActivityManager:   83% 2838/com.zyb.hello.zombie: 49% user + 33% kernel / faults: 5723 minor 8 major
+12-22 09:12:57.122   578  1271 I ActivityManager: Start proc 3101:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService0:0}
+12-22 09:13:02.940   578  1299 E ActivityManager:   67% 2838/com.zyb.hello.zombie: 39% user + 28% kernel / faults: 2660 minor 61 major
+12-22 09:13:08.227   578   628 I ActivityManager: Start proc 3206:com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:0/u0i1 for  {com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService1:0}
+12-22 09:13:25.068   578  1299 E ActivityManager:   79% 2838/com.zyb.hello.zombie: 26% user + 52% kernel / faults: 6669 minor 64 major
+12-22 09:13:39.219   578   627 W ActivityManager: Timeout executing service: ServiceRecord{3a94fd4 u0 com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService1:0}
+12-22 09:13:39.434   578  1299 E ActivityManager:   120% 2838/com.zyb.hello.zombie: 38% user + 81% kernel / faults: 3463 minor 60 major
+12-22 09:13:45.807   578   645 E VerityUtils: Failed to measure fs-verity, errno 1: /data/app/~~N2-OBGrCdk3QDHh1dYgLwg==/com.zyb.hello.zombie-N1N371JMwqhnyvCTMZ8HMQ==/base.apk
+12-22 09:14:12.008   578  1299 E ActivityManager:   71% 2838/com.zyb.hello.zombie: 25% user + 45% kernel / faults: 2922 minor 55 major
+12-22 09:14:25.959   578  1299 E ActivityManager:   80% 2838/com.zyb.hello.zombie: 19% user + 60% kernel / faults: 273 minor 95 major
+12-22 09:14:33.439   578   628 I ActivityManager: Start proc 3801:android.process.media/u0a63 for broadcast {com.android.providers.downloads/com.android.providers.downloads.DownloadReceiver}
+12-22 09:14:39.297   578  1299 E ActivityManager:   78% 2838/com.zyb.hello.zombie: 21% user + 57% kernel / faults: 541 minor 113 major
+12-22 09:14:55.549   578  1299 W ActivityManager: Dumping Java threads failed, initiating native stack dump.
+12-22 09:15:00.810   578  1299 E ActivityManager: Reason: executing service com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService1:0
+12-22 09:15:00.810   578  1299 E ActivityManager:   59% 2838/com.zyb.hello.zombie: 24% user + 35% kernel / faults: 3564 minor 5 major
+12-22 09:15:03.162   578  1578 W ActivityManager: Scheduling restart of crashed service com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService1:0 in 1000ms for connection
+12-22 09:15:07.617   578  1936 I ActivityManager: Start proc 4022:com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:0/u0i2 for  {com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService1:0}
+12-22 09:15:11.842   578   628 I ActivityManager: Start proc 4040:com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:1/u0i3 for  {com.zyb.hello.zombie/org.chromium.content.app.SandboxedProcessService1:1}
+12-22 09:15:13.482   578   627 E ActivityManager: Timeout waiting for provider com.google.android.gms/10101 for provider com.google.android.chimera;com.google.android.gms.chimera caller=ProcessRecord{acac09 2838:com.zyb.hello.zombie/u0a145}
+12-22 09:15:16.147   578  1299 E ActivityManager:   48% 2838/com.zyb.hello.zombie: 18% user + 30% kernel / faults: 1535 minor 3 major
+12-22 09:15:19.419   578   578 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-22 09:15:19.419   578   578 E AndroidRuntime: java.lang.IllegalStateException: Lost network stack
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.net.ConnectivityModuleConnector.maybeCrashWithTerribleFailure(ConnectivityModuleConnector.java:335)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.net.ConnectivityModuleConnector.access$400(ConnectivityModuleConnector.java:51)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.net.ConnectivityModuleConnector$ModuleServiceConnection.onServiceDisconnected(ConnectivityModuleConnector.java:281)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.app.LoadedApk$ServiceDispatcher.doDeath(LoadedApk.java:2097)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2112)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at com.android.server.SystemServer.run(SystemServer.java:903)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at com.android.server.SystemServer.main(SystemServer.java:610)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-22 09:15:19.419   578   578 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:981)
+12-22 09:15:25.608   884   972 E AndroidRuntime: FATAL EXCEPTION: SysUiBg
+12-22 09:15:25.608   884   972 E AndroidRuntime: Process: com.android.systemui, PID: 884
+12-22 09:15:25.608   884   972 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:25.614   900  2790 E AndroidRuntime: FATAL EXCEPTION: RoleControllerService
+12-22 09:15:25.614   900  2790 E AndroidRuntime: Process: com.google.android.permissioncontroller, PID: 900
+12-22 09:15:25.614   900  2790 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:25.816  3980  3980 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:25.816  3980  3980 E AndroidRuntime: Process: com.google.android.inputmethod.latin, PID: 3980
+12-22 09:15:25.816  3980  3980 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:25.879  2838  2838 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:25.879  2838  2838 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 2838
+12-22 09:15:25.879  2838  2838 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.045  2838  3045 E AndroidRuntime: FATAL EXCEPTION: GoogleApiHandler
+12-22 09:15:26.045  2838  3045 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 2838
+12-22 09:15:26.045  2838  3045 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.050  3980  4100 E AndroidRuntime: FATAL EXCEPTION: GoogleApiHandler
+12-22 09:15:26.050  3980  4100 E AndroidRuntime: Process: com.google.android.inputmethod.latin, PID: 3980
+12-22 09:15:26.050  3980  4100 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.121  3007  3007 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.121  3007  3007 E AndroidRuntime: Process: com.google.android.googlequicksearchbox:interactor, PID: 3007
+12-22 09:15:26.121  3007  3007 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.168  3906  3961 E AndroidRuntime: FATAL EXCEPTION: Worker-1
+12-22 09:15:26.168  3906  3961 E AndroidRuntime: Process: android.process.acore, PID: 3906
+12-22 09:15:26.168  3906  3961 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.191  2924  2924 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.191  2924  2924 E AndroidRuntime: Process: com.android.phone, PID: 2924
+12-22 09:15:26.191  2924  2924 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.320  4097  4097 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.320  4097  4097 E AndroidRuntime: PID: 4097
+12-22 09:15:26.320  4097  4097 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.359  3967  3967 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.359  3967  3967 E AndroidRuntime: Process: com.google.android.googlequicksearchbox:search, PID: 3967
+12-22 09:15:26.359  3967  3967 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.509  4040  4040 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.509  4040  4040 E AndroidRuntime: Process: com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:1, PID: 4040
+12-22 09:15:26.509  4040  4040 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.647  2838  3307 E AndroidRuntime: FATAL EXCEPTION: AdWorker(ClientSingle) #1
+12-22 09:15:26.647  2838  3307 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 2838
+12-22 09:15:26.647  2838  3307 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:16:30.320  4406  4406 I SystemServerInitThreadPool: Creating instance with 4 threads
+12-22 09:17:18.703  4406  4406 I SettingsState: 	at com.android.providers.settings.SettingsState.readStateSyncLocked(SettingsState.java:1008)
+12-22 09:19:06.853  4406  4406 V StorageManagerService: Package com.android.providers.downloads does not have legacy storage
+12-22 09:19:06.997  4406  4406 V StorageManagerService: Package com.android.providers.downloads.ui does not have legacy storage
+12-22 09:19:07.448  4406  4406 V StorageManagerService: Package com.zyb.hello.zombie does not have legacy storage
+12-22 09:19:51.286  4593  4932 E AndroidRuntime: FATAL EXCEPTION: pool-4-thread-1
+12-22 09:19:51.286  4593  4932 E AndroidRuntime: Process: com.android.systemui, PID: 4593
+12-22 09:19:51.286  4593  4932 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:19:51.674  4945  4945 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:19:51.674  4945  4945 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 4945
+12-22 09:19:51.674  4945  4945 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:20:43.592  5122  5122 I SystemServerInitThreadPool: Creating instance with 4 threads
+12-22 09:21:25.413  5122  5122 I SettingsState: 	at com.android.providers.settings.SettingsState.readStateSyncLocked(SettingsState.java:1008)
+12-22 09:21:28.841  5122  5140 W ShortcutManager: 	at com.android.server.policy.ModifierShortcutManager.loadShortcuts(ModifierShortcutManager.java:176)
 === [orig] logcat (verify / fatal)
-12-22 08:46:09.519  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:09.609  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:10.822  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:10.914  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:12.868  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:12.973  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:13.035   580   684 E RoleControllerManager: java.util.concurrent.TimeoutException
-12-22 08:46:14.102  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:14.170  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:15.103  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:18.121  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:18.185  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:18.464  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:19.677  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:32.298  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:32.353  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:33.462  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:34.581  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:37.723  1768  2082 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=3000, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1683165143, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/Andromeda.ogg, _size=24973, album=ringtones, genre=null, is_alarm=0, title=Andromeda, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
-12-22 08:46:37.723  1768  2082 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
-12-22 08:46:37.734  1768  2082 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=10170, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1683165143, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=192000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/Perseus.ogg, _size=236343, album=ringtones, genre=null, is_alarm=0, title=Perseus, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
-12-22 08:46:37.734  1768  2082 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
-12-22 08:46:38.881  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:42.397  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:42.486  1948  1948 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsRegistrationCallbackAdapter: MmTelFeature isnot available! (code: 1)
-12-22 08:46:45.722  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:47.703  1948  1948 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: CapabilityCallbackManager - MmTelFeature binder is dead. (code: 1)
-12-22 08:46:53.031  1768  2082 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=5000, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=pdx, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1683165143, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=2d214aR2, xmp=[], year=null, _data=/product/media/audio/ringtones/hydra.ogg, _size=22962, album=ringtones, genre=null, is_alarm=0, title=Hydra, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
-12-22 08:46:53.031  1768  2082 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
-12-22 08:47:00.854  1768  2082 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=1000, is_ringtone=0, album_artist=null, resolution=null, orientation=null, artist=Unknown, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1683165143, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=1, bitrate=80000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/notifications/Arcturus.ogg, _size=7933, album=notifications, genre=Unknown, is_alarm=0, title=Arcturus, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
-12-22 08:47:00.854  1768  2082 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
-12-22 08:47:07.226  1768  1795 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
-12-22 08:47:07.269  1768  1795 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
-12-22 08:47:07.337  1768  2082 W ModernMediaScanner: Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
-12-22 08:47:07.349  1768  2082 W ModernMediaScanner: Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
-12-22 08:48:07.715  2707  2707 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 08:48:07.753  2707  2707 I AndroidRuntime: Using default boot image
-12-22 08:48:07.753  2707  2707 I AndroidRuntime: Leaving lock profiling enabled
-12-22 08:48:08.726  2707  2707 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-22 08:48:10.350  2707  2707 D AndroidRuntime: Shutting down VM
+12-22 09:15:26.191  2924  2924 E AndroidRuntime: Process: com.android.phone, PID: 2924
+12-22 09:15:26.191  2924  2924 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.320  4097  4097 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.320  4097  4097 E AndroidRuntime: PID: 4097
+12-22 09:15:26.320  4097  4097 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.359  3967  3967 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.359  3967  3967 E AndroidRuntime: Process: com.google.android.googlequicksearchbox:search, PID: 3967
+12-22 09:15:26.359  3967  3967 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.509  4040  4040 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:15:26.509  4040  4040 E AndroidRuntime: Process: com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:1, PID: 4040
+12-22 09:15:26.509  4040  4040 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:15:26.647  2838  3307 E AndroidRuntime: FATAL EXCEPTION: AdWorker(ClientSingle) #1
+12-22 09:15:26.647  2838  3307 E AndroidRuntime: Process: com.zyb.hello.zombie, PID: 2838
+12-22 09:15:26.647  2838  3307 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:16:38.356  4406  4440 W SystemConfig: java.io.FileNotFoundException: /vendor/etc/public.libraries.txt: open failed: ENOENT (No such file or directory)
+12-22 09:16:38.356  4406  4440 W SystemConfig: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-22 09:17:17.313  4406  4499 E SystemServer: Exception preloading default resources
+12-22 09:17:17.313  4406  4499 E SystemServer: java.lang.ArrayIndexOutOfBoundsException: length=0; index=0
+12-22 09:17:18.703  4406  4406 I SettingsState: java.lang.Exception
+12-22 09:17:45.555  4406  4499 I UsbDeviceManager: java.util.NoSuchElementException
+12-22 09:17:57.734  4406  4406 E DisplayPowerController[0]: failed to set up display white-balance: java.lang.IllegalStateException: cannot find sensor com.google.sensor.color
+12-22 09:18:16.563  4406  4459 W ProcessCpuTracker: Failed to stat(/proc/4623): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:18:30.083  4406  4723 W ProcessCpuTracker: Failed to stat(/proc/4708): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:18:30.098  4406  4723 W ProcessCpuTracker: Failed to stat(/proc/4716): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:18:30.100  4406  4723 W ProcessCpuTracker: Failed to stat(/proc/4719): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:18:49.364  4406  4737 W ProcessCpuTracker: Failed to stat(/proc/4624): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:19:12.814  4406  4439 W ProcessCpuTracker: Failed to stat(/proc/4827): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:19:12.816  4406  4439 W ProcessCpuTracker: Failed to stat(/proc/4829): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12-22 09:19:51.286  4593  4932 E AndroidRuntime: FATAL EXCEPTION: pool-4-thread-1
+12-22 09:19:51.286  4593  4932 E AndroidRuntime: Process: com.android.systemui, PID: 4593
+12-22 09:19:51.286  4593  4932 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:19:51.674  4945  4945 E AndroidRuntime: FATAL EXCEPTION: main
+12-22 09:19:51.674  4945  4945 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 4945
+12-22 09:19:51.674  4945  4945 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 09:20:50.203  5122  5146 W SystemConfig: java.io.FileNotFoundException: /vendor/etc/public.libraries.txt: open failed: ENOENT (No such file or directory)
+12-22 09:20:50.203  5122  5146 W SystemConfig: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-22 09:21:24.137  5122  5204 E SystemServer: Exception preloading default resources
+12-22 09:21:24.137  5122  5204 E SystemServer: java.lang.ArrayIndexOutOfBoundsException: length=0; index=0
+12-22 09:21:25.413  5122  5122 I SettingsState: java.lang.Exception
+12-22 09:21:28.841  5122  5140 W ShortcutManager: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.talk/com.google.android.talk.SigningInActivity}
 === [orig] crash file
 ls: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/: No such file or directory
 cat: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt: No such file or directory
 === [orig] screenshot analysis
-[0;93m2026-12-22 08:48:14.706730940 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 size: 1080x2340
 dominant colours (count, rgb):
-     193  rgb(95, 67, 77)  #5f434d
-     136  rgb(231, 231, 234)  #e7e7ea
-     110  rgb(70, 44, 57)  #462c39
-      99  rgb(10, 3, 16)  #0a0310
-      88  rgb(87, 66, 76)  #57424c
-      85  rgb(52, 24, 43)  #34182b
+     222  rgb(94, 65, 75)  #5e414b
+     136  rgb(228, 227, 231)  #e4e3e7
+     105  rgb(67, 32, 50)  #432032
+      88  rgb(65, 49, 58)  #41313a
+      86  rgb(22, 9, 25)  #160919
+      82  rgb(89, 64, 76)  #59404c
 ascii (dark = #):
   ##++++++########################++++++##
   ++++++++++++++++++++++++++++++++++++++++
@@ -274,211 +303,33 @@ ascii (dark = #):
   ++++++++++++++++++++++++++++++++++++++++
   ++++++++++++++++++++++++++++++++++++++++
   ++++++++++++++++++++++++++++++++++++++++
-  +++  ......  . ... ..........        +#+
+  +++. ....  ...... ... .........     .+#+
   ++.                                  +##
-  +++                                  +##
-  +#+                                  +##
-  +++++++++++++++++++++++++++++++++++++###
-  ###########+++##########################
+  ++.                                  +##
+  +++.                                .+##
+  ++##+++++++++++++++++++++++++++++++#####
   ########################################
   ########################################
-  ###++++###+++++##########+++++####++####
+  ############################+###########
   ########################################
+  ###++++++++++++++++++++++++++++++++++###
   ########################################
-  ########+######################+########
+  ##############################+#########
 ocr (6 boxes):
-  0.79  8:48
-  0.85  Google
-  0.86  System Ul isn't responding
-  0.89  Close app
-  0.76  Wait
-  0.87  Gallery
+  0.74  9:44
+  0.51  3G
+  0.81  Tue, Dec 22
+  0.92  Pixel Launcher isn't responding
+  0.88  Close app
+  0.70  Wait
 === [mod] install out/Hello-Zombie-mod-menu.apk
-Failure [DELETE_FAILED_INTERNAL_ERROR]
+Success
 Performing Streamed Install
-adb: failed to install out/Hello-Zombie-mod-menu.apk: Failure [INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113]
-
-install exit=1
+Success
+install exit=0
 === [mod] launch
 Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
-Error type 3
-Error: Activity class {com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher} does not exist.
-launch exit=0
-attached=0
-screencap size=363948
-=== [mod] logcat MODMENU
-=== [mod] process alive?
-=== [mod] window focus
-=== [mod] activity stack
-    mResumedActivity: ActivityRecord{16641f7 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t11}
-  ResumedActivity: ActivityRecord{16641f7 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t11}
-=== [mod] view hierarchy of the top activity
-    View Hierarchy:
-      DecorView@cae0183[QuickstepLauncher]
-        android.widget.LinearLayout{8debf00 V.E...... ........ 0,0-1080,2340}
-          android.view.ViewStub{f098339 G.E...... ......I. 0,0-0,0 #10201b0 android:id/action_mode_bar_stub}
-          android.widget.FrameLayout{41e6d7e V.E...... ........ 0,0-1080,2340 #1020002 android:id/content}
-            com.android.launcher3.LauncherRootView{3c532df V.E...... ........ 0,0-1080,2340 #7f0900f1 app:id/launcher}
-              com.android.launcher3.dragndrop.DragLayer{7f0cb2c V.E...... ........ 0,0-1080,2340 #7f0900a4 app:id/drag_layer}
-                com.android.launcher3.views.AccessibilityActionsView{f7619f5 V.E...... ........ 0,145-1080,2208}
-                com.android.launcher3.Workspace{9afe38a V.ED..... ........ 0,0-1080,2340 #7f0901cd app:id/workspace}
-                  com.android.launcher3.CellLayout{df41dfb V.ED..... ........ 22,167-1058,1785}
-                    com.android.launcher3.ShortcutAndWidgetContainer{d356e18 V.E...... ........ 16,0-1020,1618}
-                      com.android.launcher3.qsb.QsbContainerView{5db6071 V.E...... ........ 0,0-1005,323 #7f090140 app:id/search_container_workspace}
-                        android.widget.FrameLayout{f9f5d94 V.E...... ........ 0,0-1005,323}
-                          com.android.launcher3.qsb.QsbWidgetHostView{e30ae56 VFE...... R....... 0,0-1005,323 #7f090122 app:id/qsb_widget}
-                            android.widget.RelativeLayout{c5c9ed7 V.E...... ........ 0,0-1005,323}
-                              android.widget.LinearLayout{d1f53c4 V.E...... ........ 0,59-1005,264 #7f070011 app:id/search_plate}
-                                android.widget.ImageView{f7492ad V.ED..C.. ........ 26,36-158,168 #7f070010 app:id/search_icon}
-                                android.widget.TextView{82159e2 VFED..C.. ........ 158,43-966,162 #7f070014 app:id/search_widget_text}
-                                android.widget.LinearLayout{6625173 G.E...... ......I. 0,0-0,0 #7f07001f app:id/voice_search_hint_container}
-                                  android.widget.ImageView{e9fe830 VFED..C.. ......ID 0,0-0,0 #7f07001e app:id/voice_search_hint_close_button}
-                                  android.widget.LinearLayout{7f4aca9 VFE...C.. ......I. 0,0-0,0 #7f07001d app:id/voice_search_hint}
-                                    android.widget.TextView{37f322e V.ED..... ......I. 0,0-0,0}
-                                    android.widget.TextView{c0691cf V.ED..... ......ID 0,0-0,0 #7f070020 app:id/voice_search_hint_text}
-                                android.widget.ImageButton{453575c GFED..C.. ......I. 0,0-0,0 #7f070015 app:id/search_widget_voice_btn}
-                      com.android.launcher3.views.DoubleShadowBubbleTextView{9426a65 VFED..CL. ........ 201,1292-402,1615 #5}
-                com.android.launcher3.Hotseat{cd0433a V.ED..... ........ 0,1851-1080,2340 #7f0900dc app:id/hotseat}
-                  com.android.launcher3.ShortcutAndWidgetContainer{2047beb V.E...... ........ 38,22-1042,196}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{c6c8d48 VFED..CL. ........ 0,0-201,174 #1}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{af447e1 VFED..CL. ........ 201,0-402,174 #2}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{ef5906 VFED..CL. ........ 603,0-804,174 #3}
-                    com.android.launcher3.views.DoubleShadowBubbleTextView{3acebc7 VFED..CL. ........ 804,0-1005,174 #4}
-                  android.view.View{36135f4 V.ED..... ........ 37,298-1043,298}
-                com.android.launcher3.pageindicators.WorkspacePageIndicator{d8c811d V.ED..... ........ 0,1785-1080,1851 #7f090113 app:id/page_indicator}
-                com.android.launcher3.DropTargetBar{d97ff92 I.E...... ......ID 11,167-1069,310 #7f0900a5 app:id/drop_target_bar}
-                  com.android.launcher3.DeleteDropTarget{6827d63 V.ED..... ......ID 113,0-415,143 #7f090094 app:id/delete_target_text}
-                  com.android.launcher3.SecondaryDropTarget{555bd60 V.ED..... ......ID 636,0-950,143 #7f0901a3 app:id/uninstall_target_text}
-                com.android.launcher3.views.ScrimView{d751219 V.ED..... ........ 0,0-1080,2340 #7f090134 app:id/scrim_view}
-                com.android.launcher3.allapps.LauncherAllAppsContainerView{eb282de I.ED..... ......ID 0,0-1080,2340 #7f09006a app:id/apps_view}
-                  com.android.launcher3.allapps.AllAppsRecyclerView{b958cbf VFED..... ......ID 0,277-1080,2340 #7f090067 app:id/apps_list_view}
-                    com.android.launcher3.BubbleTextView{fbfac4b VFED..CL. ......ID 37,83-238,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{272791a VFED..CL. ......ID 238,83-439,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{8964bc5 VFED..CL. ......ID 439,83-640,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{eae623c VFED..CL. ......ID 640,83-841,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{cd7c2f VFED..CL. ......ID 841,83-1043,406 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{e7fca0e VFED..CL. ......ID 37,406-238,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{b7b3809 VFED..CL. ......ID 238,406-439,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{d060510 VFED..CL. ......ID 439,406-640,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{f0d55d3 VFED..CL. ......ID 640,406-841,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{9fe33c2 VFED..CL. ......ID 841,406-1043,729 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{a77280d VFED..CL. ......ID 37,729-238,1052 #7f0900e1 app:id/icon}
-                    com.android.launcher3.BubbleTextView{6a362a4 VFED..CL. ......ID 238,729-439,1052 #7f0900e1 app:id/icon}
-                  com.android.launcher3.allapps.FloatingHeaderView{d99df36 V.E...... ......ID 0,277-1080,393 #7f09005d app:id/all_apps_header}
-                    com.android.launcher3.appprediction.PredictionRowView{a494f8c G.E...... ......I. 0,0-0,0 #7f09011e app:id/prediction_row}
-                      com.android.launcher3.BubbleTextView{9bbb6d5 GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{45feeea GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{aa035db GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{901d878 GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                      com.android.launcher3.BubbleTextView{a8deb51 GFED..CL. ......I. 0,0-0,0 #7f0900e1 app:id/icon}
-                    com.android.launcher3.appprediction.AppsDividerView{dc60fb6 G.ED..... ......I. 0,0-0,0 #7f090066 app:id/apps_divider_view}
-                    com.android.launcher3.workprofile.PersonalWorkSlidingTabStrip{2e254b7 G.E...... ......I. 0,0-0,0 #7f090179 app:id/tabs}
-                      android.widget.Button{cb80424 VFED..C.. ......I. 0,0-0,0 #7f090177 app:id/tab_personal}
-                      android.widget.Button{374eb8d VFED..C.. ......I. 0,0-0,0 #7f090178 app:id/tab_work}
-                  com.android.launcher3.allapps.search.AppsSearchContainerLayout{49b7142 VFED..CL. ......ID 44,211-1035,343 #7f09013e app:id/search_container_all_apps}
-                  android.widget.TextView{dbd8553 V.ED..... ......ID 822,277-1028,448 #7f0900b4 app:id/fast_scroller_popup}
-                  com.android.launcher3.views.RecyclerViewFastScroller{9833e90 V.ED..... ......ID 992,277-1152,2340 #7f0900b3 app:id/fast_scroller}
-                com.android.quickstep.views.LauncherRecentsView{d51b389 I.ED..... ......I. 0,0-1080,2340 #7f090111 app:id/overview_panel}
-                com.android.quickstep.views.SplitPlaceholderView{5735f8e G.E...... ......ID 0,0-0,0 #7f09015f app:id/split_placeholder}
-                com.android.quickstep.views.OverviewActionsView{f1123af I.E...... ......ID 0,2032-1080,2340 #7f090110 app:id/overview_actions_view}
-                  android.widget.LinearLayout{b85b3bc V.E...... ......ID 0,22-1080,154 #7f090037 app:id/action_buttons}
-                    android.widget.Space{418ff45 I.ED..... ......I. 0,0-540,3}
-                    android.widget.Button{c9e69a GFED..C.. ......I. 0,0-0,0 #7f09004d app:id/action_screenshot}
-                    android.widget.Space{f564bcb I.ED..... ......I. 540,0-1080,3}
-                    android.widget.Button{cd84fa8 GFED..C.. ......I. 0,0-0,0 #7f09004f app:id/action_share}
-                    android.widget.Space{44f4ac1 G.ED..... ......I. 0,0-0,0 #7f09010c app:id/oav_three_button_space}
-    Looper (main, tid 2) {cfd266}
-      (Total messages: 0, polling=false, quitting=false)
-    AutofillManager:
-      sessionId: 2147483647
-      state: UNKNOWN
-      context: com.android.launcher3.uioverrides.QuickstepLauncher@f6e1198
-sed: couldn't flush stdout: Broken pipe
-=== [mod] ui hierarchy (mod menu views)
-text="System UI isn't responding"
-text="Close app"
-text="Wait"
-=== [mod] logcat
-12-22 08:50:57.897  2862  2862 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 08:50:57.937  2862  2862 I AndroidRuntime: Using default boot image
-12-22 08:50:57.938  2862  2862 I AndroidRuntime: Leaving lock profiling enabled
-12-22 08:50:58.846  2862  2862 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-22 08:51:00.395  2862  2862 D AndroidRuntime: Shutting down VM
-=== [mod] logcat (verify / fatal)
-12-22 08:50:57.897  2862  2862 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-22 08:50:57.937  2862  2862 I AndroidRuntime: Using default boot image
-12-22 08:50:57.938  2862  2862 I AndroidRuntime: Leaving lock profiling enabled
-12-22 08:50:58.846  2862  2862 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-22 08:51:00.395  2862  2862 D AndroidRuntime: Shutting down VM
-=== [mod] crash file
-ls: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/: No such file or directory
-cat: /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt: No such file or directory
-=== [mod] screenshot analysis
-[0;93m2026-12-22 08:51:03.271288294 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-size: 1080x2340
-dominant colours (count, rgb):
-     193  rgb(95, 67, 77)  #5f434d
-     136  rgb(231, 231, 234)  #e7e7ea
-     110  rgb(70, 44, 57)  #462c39
-      99  rgb(10, 3, 16)  #0a0310
-      87  rgb(87, 66, 76)  #57424c
-      85  rgb(52, 24, 43)  #34182b
-ascii (dark = #):
-  ##++++++########################++++++##
-  ++++++++++++++++++++++++++++++++++++++++
-  ++++++++++++++++++++++++++++++++++++++++
-  ++++++++++++++++++++++++++++++++++++++++
-  ++++++++++++++++++++++++++++++++++++++++
-  ++++++++++++++++++++++++++++++++++++++++
-  ++++++++++++++++++++++++++++++++++++++++
-  ++++++++++++++++++++++++++++++++++++++++
-  +++  ......  . ... ..........        +#+
-  ++.                                  +##
-  +++                                  +##
-  +#+                                  +##
-  +++++++++++++++++++++++++++++++++++++###
-  ###########+++##########################
-  ########################################
-  ########################################
-  ###++++###+++++##########+++++####++####
-  ########################################
-  ########################################
-  ########+######################+########
-ocr (6 boxes):
-  0.79  8:50
-  0.85  Google
-  0.86  System Ul isn't responding
-  0.89  Close app
-  0.76  Wait
-  0.87  Gallery
-=== emulator.log tail
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1080x2340
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
-INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=5b2b8e8100634f9df7a10bc101c9f04a2ad5b621bc7fcdec6019ab737183d2cc
-INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6208
-INFO         |   androidboot.veritymode=enforcing
-TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
-TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
-TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
-TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
-TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
-TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
-TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
-TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]
-WARNING: cannnot unmap ptr 0x7f572be01000 as it is in the protected range from 0x7f566be00000 to 0x7f572c000000
-INFO         | Monitoring duration of emulator setup.
-INFO         | Activated packet streamer for bluetooth emulation
-INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
-INFO         | setDisplayActiveConfig: id:0, 1080x2340
-INFO         | emulatorSetupEnvironment: Environment scene is not required
-USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
-WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 210085 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+launch attempt 1 exit=0
+attempt 1: attached=0 pid=
+Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+launch attempt 2 exit=0
