@@ -99,6 +99,13 @@ jobs:
               adb logcat -d 2>/dev/null | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB|PackageManager|INSTALL|Unity|Ads" | tail -150
               echo "=== [$TAG] process alive?"
               adb shell pidof com.zyb.hello.zombie 2>/dev/null
+              echo "=== [$TAG] logcat (verify / modmenu / fatal)"
+              adb logcat -d 2>/dev/null | grep -iE "VerifyError|modmenu|AndroidRuntime|FATAL" | tail -60
+              echo "=== [$TAG] crash file (mod diagnostic build)"
+              adb shell ls -l /sdcard/Android/data/com.zyb.hello.zombie/files/crash/ 2>/dev/null
+              adb shell cat /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt 2>/dev/null | head -40
+              echo "=== [$TAG] screenshot analysis"
+              python3 tools/analyze_screen.py "out/${TAG}.png" || true
             done
             echo "=== emulator.log tail"
             tail -30 out/emulator.log
