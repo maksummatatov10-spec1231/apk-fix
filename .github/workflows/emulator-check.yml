@@ -70,9 +70,22 @@ jobs:
             echo "=== binaries"
             which adb avdmanager emulator
             echo "=== avdmanager create"
-            echo no | avdmanager create avd -n test -k "${IMAGE}" --device "pixel_5" --force 2>&1
+            export ANDROID_AVD_HOME="$HOME/.android/avd"
+            mkdir -p "$ANDROID_AVD_HOME"
+            echo no | avdmanager create avd -n test -k "${IMAGE}" --device "pixel_5" \
+              --force 2>&1
             echo "avdmanager exit=$?"
+            ls -la "$ANDROID_AVD_HOME" 2>&1
+            cat "$ANDROID_AVD_HOME/test.ini" 2>&1
             echo "=== emulator start"
+            # The AVD must live where the emulator looks for it: the runner's
+            # $HOME is /home/runner, while avdmanager wrote to $HOME/.android/avd
+            # under whatever HOME it saw.  Point ANDROID_AVD_HOME explicitly.
+            echo "HOME=$HOME ANDROID_AVD_HOME=${ANDROID_AVD_HOME:-<unset>}"
+            avdmanager list avd 2>&1 | head -20
+            find / -name 'test.ini' -o -name 'test.avd' 2>/dev/null | head
+            export ANDROID_AVD_HOME="$HOME/.android/avd"
+            mkdir -p "$ANDROID_AVD_HOME"
             nohup emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
               -wipe-data -gpu swiftshader_indirect -accel off -cores 4 -memory 3072 -port 5554 \
               > out/emulator.log 2>&1 &
