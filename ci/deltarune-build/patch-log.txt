@@ -1,0 +1,8 @@
+copied 9 smali files
+inner calls fixed: 0
+ModMenu injected: 24
+RunnerJNILib.Init call not found
+make_mod exit: 1
+usage: check_smali.py [-h] --root ROOT [--scoped]
+check_smali.py: error: the following arguments are required: --root
+check_smali exit: 2
