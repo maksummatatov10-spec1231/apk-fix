@@ -90,11 +90,9 @@ jobs:
             java -jar tools/apktool_2.4.1.jar b /tmp/dr-apk -o /tmp/dr-unsigned.apk
             echo "apktool b exit: $?"
             ls -l /tmp/dr-unsigned.apk
-            python3 tools/build_mod.py --unsigned /tmp/dr-unsigned.apk --output /tmp/Deltarune-mod-menu.apk \
-              --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys
+            python3 tools/build_mod.py --input deltarune.apk --dex /tmp/dr-unsigned.apk --output /tmp/Deltarune-mod-menu.apk --key-dir ci/keys
             echo "build_mod exit: $?"
-            python3 tools/patch_manifest.py --apk /tmp/Deltarune-mod-menu.apk \
-              --zipalign tools/zipalign --apksigner tools/apksigner --key-dir ci/keys \
+            python3 tools/patch_manifest.py --input /tmp/Deltarune-mod-menu.apk --output /tmp/Deltarune-mod-menu.apk \
               --service com.zyb.modmenu.ModMenuService \
               --permission android.permission.SYSTEM_ALERT_WINDOW
             echo "patch_manifest exit: $?"
