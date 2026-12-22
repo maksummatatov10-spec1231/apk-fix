@@ -56,6 +56,7 @@ struct Entry {
     method: u16,
     comp: Vec<u8>,
     uncomp_size: u32,
+    crc: u32,
 }
 
 fn deflate(data: &[u8]) -> Vec<u8> {
@@ -95,6 +96,7 @@ fn main() {
         let mut data = Vec::with_capacity(e.size() as usize);
         e.read_to_end(&mut data).unwrap_or_else(|err| die(&format!("read {}: {}", name, err)));
         let stored = e.compression() == CompressionMethod::Stored;
+        let crc = crc32(&data);
         let (comp, method) = if stored {
             (data, 0u16)
         } else {
@@ -105,6 +107,7 @@ fn main() {
             method,
             comp,
             uncomp_size: e.size() as u32,
+            crc,
         });
     }
 
@@ -112,6 +115,7 @@ fn main() {
     let new_dex = deflate(&dex);
     match entries.iter_mut().find(|e| e.name == "classes.dex") {
         Some(slot) => {
+            slot.crc = crc32(&dex);
             slot.comp = new_dex;
             slot.method = 8;
             slot.uncomp_size = dex.len() as u32;
@@ -123,6 +127,7 @@ fn main() {
                 method: 8,
                 comp: new_dex,
                 uncomp_size: dex.len() as u32,
+                crc: crc32(&dex),
             });
             println!("apkmod: added classes.dex ({} bytes)", dex.len());
         }
@@ -139,7 +144,7 @@ fn main() {
         let align: u32 = if is_so && e.method == 0 { PAGE } else { WORD };
         let name = e.name.as_bytes();
         let extra = extra_for(name.len(), align);
-        let crc = crc32(&e.comp);
+        let crc = e.crc;
         let comp_len = e.comp.len() as u32;
 
         let mut lh = Vec::with_capacity(30);

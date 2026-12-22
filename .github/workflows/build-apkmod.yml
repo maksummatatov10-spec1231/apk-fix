@@ -68,8 +68,7 @@ jobs:
           set -euo pipefail
           APKMOD=tools/apkmod/target/release/apkmod
           "$APKMOD" Hello-Zombie.apk /tmp/hz/mod-classes.dex rust.apk
-          "$APKMOD" Hello-Zombie.apk /tmp/hz/mod-classes.dex python.apk 2>/dev/null || true
-          # Сравним с питоновским сборщиком: набор записей и выравнивание.
+          # Сравним с питоновским сборщиком: набор записей и содержимое dex.
           python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
             --output python.apk --key-dir /tmp/hz/keys | tail -3
           python3 - <<'PY'
