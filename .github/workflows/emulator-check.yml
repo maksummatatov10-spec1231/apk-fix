@@ -60,6 +60,11 @@ jobs:
           set -u
           export PATH="/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/opt/android-sdk/cmdline-tools/latest/bin:$PATH"
           LOG=out/session.log
+          # Every adb call is bounded: without KVM the emulator can sit in a
+          # half-booted state where `adb shell` blocks forever, and an unbounded
+          # call would burn the whole job without producing a log.
+          A() { timeout 60 adb "$@" 2>&1; }
+          LOGIN() { timeout 30 adb logcat -d 2>/dev/null; }
           {
             echo "=== $(date -u) image=${IMAGE}"
             echo "=== binaries"
@@ -73,41 +78,41 @@ jobs:
               > out/emulator.log 2>&1 &
             echo "emulator pid=$!"
             sleep 20
-            adb devices
+            A devices
             echo "=== wait for device"
             timeout 240 adb wait-for-device
             echo "wait-for-device exit=$?"
             for i in $(seq 1 45); do
-              b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              b=$(A shell getprop sys.boot_completed | tr -d '\r')
               if [ "$b" = "1" ]; then echo "BOOT_COMPLETED after $((i*10))s"; break; fi
               sleep 10
             done
-            echo "sdk=$(adb shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r')"
-            echo "abi=$(adb shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r')"
-            echo "abilist=$(adb shell getprop ro.product.cpu.abilist 2>/dev/null | tr -d '\r')"
-            adb logcat -c 2>/dev/null
+            echo "sdk=$(A shell getprop ro.build.version.sdk | tr -d '\r')"
+            echo "abi=$(A shell getprop ro.product.cpu.abi | tr -d '\r')"
+            echo "abilist=$(A shell getprop ro.product.cpu.abilist | tr -d '\r')"
+            A logcat -c
             for TAG in orig mod; do
               if [ "$TAG" = orig ]; then APK=Hello-Zombie.apk; else APK=out/Hello-Zombie-mod-menu.apk; fi
               echo "=== [$TAG] install $APK"
-              adb uninstall com.zyb.hello.zombie 2>&1
-              adb install -r -t "$APK" 2>&1
+              A uninstall com.zyb.hello.zombie
+              A install -r -t "$APK"
               echo "install exit=$?"
               echo "=== [$TAG] launch"
-              adb shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher 2>&1
+              A shell am start -n com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher
               echo "launch exit=$?"
               sleep 25
-              adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | head -5
-              adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
+              A shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -5
+              timeout 60 adb exec-out screencap -p > "out/${TAG}.png" 2>"out/${TAG}.screencap.err"
               echo "screencap size=$(stat -c%s out/${TAG}.png 2>/dev/null)"
               echo "=== [$TAG] logcat"
-              adb logcat -d 2>/dev/null | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB|PackageManager|INSTALL|Unity|Ads" | tail -150
+              LOGIN | grep -iE "zombie|AndroidRuntime|FATAL|doodle|ZYB|PackageManager|INSTALL|Unity|Ads" | tail -150
               echo "=== [$TAG] process alive?"
-              adb shell pidof com.zyb.hello.zombie 2>/dev/null
+              A shell pidof com.zyb.hello.zombie
               echo "=== [$TAG] logcat (verify / modmenu / fatal)"
-              adb logcat -d 2>/dev/null | grep -iE "VerifyError|modmenu|AndroidRuntime|FATAL" | tail -60
+              LOGIN | grep -iE "VerifyError|modmenu|AndroidRuntime|FATAL" | tail -60
               echo "=== [$TAG] crash file (mod diagnostic build)"
-              adb shell ls -l /sdcard/Android/data/com.zyb.hello.zombie/files/crash/ 2>/dev/null
-              adb shell cat /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt 2>/dev/null | head -40
+              A shell ls -l /sdcard/Android/data/com.zyb.hello.zombie/files/crash/
+              A shell cat /sdcard/Android/data/com.zyb.hello.zombie/files/crash/hz_crash.txt | head -40
               echo "=== [$TAG] screenshot analysis"
               python3 tools/analyze_screen.py "out/${TAG}.png" || true
             done
@@ -116,6 +121,7 @@ jobs:
           } > "$LOG" 2>&1
           cat "$LOG"
           exit 0
+        timeout-minutes: 40
 
       - name: Upload results
         if: always()
