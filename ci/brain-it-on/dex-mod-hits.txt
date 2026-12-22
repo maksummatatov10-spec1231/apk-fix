@@ -1,0 +1,5 @@
+/tmp/dex/classes3.dex
+/tmp/dex/classes5.dex
+/tmp/dex/classes4.dex
+/tmp/dex/classes2.dex
+/tmp/dex/classes.dex

@@ -1,0 +1,7 @@
+total 30804
+-rw-r--r-- 1 runner runner 8671216 Jan  1  1981 classes.dex
+-rw-r--r-- 1 runner runner 8222388 Dec 14 17:25 classes2.dex
+-rw-r--r-- 1 runner runner 7669792 Jan  1  1981 classes3.dex
+-rw-r--r-- 1 runner runner 6648416 Jan  1  1981 classes4.dex
+-rw-r--r-- 1 runner runner  320824 Mar 20  2026 classes5.dex
+total_bytes=31532636
