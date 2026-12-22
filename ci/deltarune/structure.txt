@@ -1,0 +1,79 @@
+apk: deltarune.apk
+size: 407142589
+md5: ede6592695f72db88a7dc262b1718196
+entries: 555
+package: org.hndteam.deltarune
+app_name: Deltarune
+version_name: 7.1.1
+version_code: 7001001
+min_sdk: 16
+target_sdk: 34
+permissions: ['android.permission.BLUETOOTH', 'android.permission.INTERNET', 'android.permission.RECORD_AUDIO']
+launchable: org.hndteam.deltarune.RunnerActivity
+manifest_error: AttributeError("'APK' object has no attribute 'activities'")
+assets_count: 126
+assets_total_size: 425950911
+
+== dex ==
+  classes.dex                                 2857796 bytes  classes=2486
+
+== assets top-level ==
+  ch5_lang
+  mus
+  vid
+
+== biggest entries ==
+     229452616  assets/ch5.win
+      26161672  assets/vid/ch5_intro_ru.mp4
+      18041490  assets/ch0.win
+      10179958  assets/mus/field_of_hopes_insaneintherain_loop.ogg
+       9701520  lib/x86_64/libyoyo.so
+       9701520  lib/x86_64/libch5.so
+       9701520  lib/x86_64/libch0.so
+       9415864  lib/arm64-v8a/libyoyo.so
+       9415864  lib/arm64-v8a/libch5.so
+       9415864  lib/arm64-v8a/libch0.so
+       7974580  lib/armeabi-v7a/libyoyo.so
+       7974580  lib/armeabi-v7a/libch5.so
+       7974580  lib/armeabi-v7a/libch0.so
+       7025372  assets/ch5_audio1.dat
+       6561923  assets/mus/flower_castle.ogg
+       4664906  assets/mus/flowerman_arrangement.ogg
+       4520993  assets/vid/ch5_intro_en.mp4
+       4486049  assets/mus/pink.ogg
+       4482399  assets/vid/ch5_intro_jp.mp4
+       4262926  assets/mus/cliff.ogg
+       2882175  assets/mus/castle_top.ogg
+       2857796  classes.dex
+       2811718  assets/mus/piano_ambience.ogg
+       2750649  assets/mus/town.ogg
+       2723536  assets/mus/inappropriate_recycling.ogg
+       2631955  assets/mus/legend.ogg
+       2626672  assets/mus/field_of_hopes.ogg
+       2524463  assets/mus/festival_after.ogg
+       2516349  assets/mus/running_water.ogg
+       2334441  assets/mus/quiet_church.ogg
+       2197002  assets/mus/festival_night.ogg
+       2131749  assets/mus/blue_flower.ogg
+       2067296  assets/mus/flowery_sad.ogg
+       1948229  assets/mus/meeting_flower_orange.ogg
+       1936917  assets/mus/meeting_flower_cowboy.ogg
+       1928202  assets/ch5_lang/lang_ja.json
+       1898108  assets/game.droid
+       1892123  assets/mus/field_of_hopes_insaneintherain_intro.ogg
+       1872337  assets/mus/meeting_flower_orange_highpitch.ogg
+       1835051  assets/mus/battle.ogg
+
+== native libs ==
+  lib/arm64-v8a/libc++_shared.so
+  lib/arm64-v8a/libch0.so
+  lib/arm64-v8a/libch5.so
+  lib/arm64-v8a/libyoyo.so
+  lib/armeabi-v7a/libc++_shared.so
+  lib/armeabi-v7a/libch0.so
+  lib/armeabi-v7a/libch5.so
+  lib/armeabi-v7a/libyoyo.so
+  lib/x86_64/libc++_shared.so
+  lib/x86_64/libch0.so
+  lib/x86_64/libch5.so
+  lib/x86_64/libyoyo.so
