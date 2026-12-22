@@ -1,0 +1,60 @@
+== build-tools r34
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100 58.38M 100 58.38M   0      0 165.4M      0                              0100 58.38M 100 58.38M   0      0 165.4M      0                              0100 58.38M 100 58.38M   0      0 165.3M      0                              0
+build-tools: /tmp/android-build-tools/android-14
+-rw-r--r-- 1 runner runner 2546 Dec 22 19:06 ci/keys/modmenu.ks
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/tmp/android-build-tools/android-14/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+sign exit: 0
+build-tools: /tmp/android-build-tools/android-14
+--- aapt2 dump badging ---
+package: name='org.hndteam.deltarune' versionCode='7001001' versionName='7.1.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='23' compileSdkVersionCodename='6.0-2438415'
+install-location:'auto'
+sdkVersion:'16'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.BLUETOOTH'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'
+application-label:'Deltarune'
+application-label-af:'Deltarune'
+application-label-am:'Deltarune'
+application-label-ar:'Deltarune'
+application-label-as:'Deltarune'
+--- zipalign -c -p 4 ---
+zipalign OK
+--- apksigner verify ---
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/tmp/android-build-tools/android-14/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: O=zyb, CN=ModMenu
+Signer #1 certificate SHA-256 digest: 10b738677c822576cf51144c6d31d996c25eab8deee21e90ce9814a028bba5da
+Signer #1 certificate SHA-1 digest: e718eeb5fdccf8aae8695bae1b02fae2383c13a8
+Signer #1 certificate MD5 digest: aafb4f9f172e4f2e5e420e39fc293a15
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 875a759d0d45b0c4417c561a7037b295b080324ebaf28537e542da391c6b7e02
+Signer #1 public key SHA-1 digest: e57980b90c202e851dabe8c847d22dc887b8a097
+Signer #1 public key MD5 digest: c227488edbebb1f4a48178493459c438
+apksigner OK
+--- summary ---
+package: name='org.hndteam.deltarune' versionCode='7001001' versionName='7.1.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='23' compileSdkVersionCodename='6.0-2438415'
+sdkVersion:'16'
+targetSdkVersion:'34'
+  uses-implied-feature: name='android.hardware.bluetooth' reason='requested android.permission.BLUETOOTH permission, and targetSdkVersion > 4'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+verify exit: 0
+-rw-r--r-- 1 runner runner 407038819 Dec 22 19:07 /tmp/Deltarune-mod-menu.apk
