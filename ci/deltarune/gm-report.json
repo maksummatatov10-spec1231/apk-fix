@@ -1,0 +1,55 @@
+{
+ "apk": "deltarune.apk",
+ "data_files": {},
+ "save_key_hits": {
+  "filech": 0,
+  "dr.ini": 0,
+  "General": 124,
+  "SOUND": 348,
+  "LANG": 98,
+  "lang": 98,
+  "hp": 279,
+  "love": 2,
+  "room": 712,
+  "gold": 0,
+  "name": 1182,
+  "xp": 629,
+  "lv": 382,
+  "plot": 0,
+  "fun": 1166,
+  "weapon": 2,
+  "armor": 0,
+  "wond": 0,
+  "item": 86,
+  "dark": 12,
+  "light": 202,
+  "susie": 0,
+  "ralsei": 0,
+  "noelle": 0,
+  "kris": 0,
+  "save": 342,
+  "load": 912,
+  "ini_open": 8,
+  "ini_write": 6,
+  "ini_read": 6,
+  "game_save": 8,
+  "options": 44,
+  "volume": 56,
+  "fullscreen": 32,
+  "lang_default": 0
+ },
+ "native": {
+  "lib/arm64-v8a/libyoyo.so": {
+   "strings": 32447
+  },
+  "lib/armeabi-v7a/libyoyo.so": {
+   "strings": 32218
+  }
+ },
+ "data_files_list": [],
+ "native_libs": [
+  "lib/arm64-v8a/libyoyo.so",
+  "lib/armeabi-v7a/libyoyo.so",
+  "lib/x86_64/libyoyo.so"
+ ]
+}
