@@ -42,10 +42,22 @@ python3 tools/check_smali.py --root /tmp/hz/mod_out --scoped   # гейт про
 tools/apktool b /tmp/hz/mod_out -o /tmp/hz/mod.apk
 python3 tools/build_mod.py --input Hello-Zombie.apk --dex /tmp/hz/mod.apk \
     --output Hello-Zombie-mod-menu.apk --key-dir /tmp/hz/keys
+python3 tools/patch_manifest.py --input Hello-Zombie-mod-menu.apk \
+    --output work2.apk --permission android.permission.SYSTEM_ALERT_WINDOW \
+    --service com.zyb.modmenu.ModMenuService
 ```
 
 CI: `.github/workflows/build-hello-zombie-mod.yml` делает то же самое и
 публикует релиз `v1.5.1-mod-menu`.
+
+Меню — настоящий оверлей `WindowManager` (как в моде Brain It On), а не
+`addContentView`: `ModMenuService.onCreate` создаёт `WindowManager$LayoutParams`
+с типом `TYPE_APPLICATION_OVERLAY` (0x7f6) и вызывает `addView`. Панель
+перетаскивается за заголовок (`ModMenu$2` двигает окно через
+`updateViewLayout`). Разрешение `SYSTEM_ALERT_WINDOW` и объявление сервиса
+вставляются в бинарный `AndroidManifest.xml` через `tools/patch_manifest.py`
+(свой AXML-чанкер: пул строк + два start/end чанка). Smali-шаблоны меню —
+в `tools/modmenu/`.
 
 ## Проекты
 
