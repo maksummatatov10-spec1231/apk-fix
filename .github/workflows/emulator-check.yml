@@ -10,6 +10,16 @@ on:
       - "tools/patch_manifest.py"
       - "tools/apkmod/**"
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release tag to test'
+        default: 'v1.5.1-mod-menu'
+      asset:
+        description: 'APK asset name in that release'
+        default: 'Hello-Zombie-mod-menu.apk'
+      package:
+        description: 'Package to launch'
+        default: 'com.yourcompany.hello_zombie'
 
 permissions:
   contents: write
