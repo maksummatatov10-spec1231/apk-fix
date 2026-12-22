@@ -68,13 +68,163 @@ fn deflate(data: &[u8]) -> Vec<u8> {
 fn main() {
     let t0 = Instant::now();
     let args: Vec<String> = env::args().collect();
-    if args.len() != 4 {
-        eprintln!("usage: apkmod <input.apk> <mod.dex> <output.apk>");
+    if args.len() < 2 {
+        eprintln!("usage:");
+        eprintln!("  apkmod build <input.apk> <mod.dex> <output.apk>");
+        eprintln!("  apkmod test  <apk> --package <p> --activity <a> [--wait <sec>]");
         std::process::exit(2);
     }
-    let input = &args[1];
-    let dex_path = &args[2];
-    let output = &args[3];
+    match args[1].as_str() {
+        "build" => {
+            if args.len() != 5 {
+                eprintln!("usage: apkmod build <input.apk> <mod.dex> <output.apk>");
+                std::process::exit(2);
+            }
+            build(&args[2], &args[3], &args[4]);
+        }
+        "test" => {
+            if args.len() < 3 {
+                eprintln!("usage: apkmod test <apk> --package <p> --activity <a>");
+                std::process::exit(2);
+            }
+            test(&args[2], &args[3..]);
+        }
+        other => {
+            eprintln!("apkmod: неизвестная подкоманда '{}'", other);
+            std::process::exit(2);
+        }
+    }
+}
+
+/// Ставит APK через adb, запускает и пишет все ошибки в отчёт.
+///
+/// Это тот самый «мгновенный запуск с поимкой ошибки»: инструмент не
+/// гадает, что могло бы сломаться, а читает реальный logcat устройства.
+fn test(apk: &str, rest: &[String]) {
+    use std::process::Command;
+    let mut package = String::new();
+    let mut activity = String::new();
+    let mut wait: u64 = 25;
+    let mut i = 0;
+    while i < rest.len() {
+        match rest[i].as_str() {
+            "--package" if i + 1 < rest.len() => {
+                package = rest[i + 1].clone();
+                i += 2;
+            }
+            "--activity" if i + 1 < rest.len() => {
+                activity = rest[i + 1].clone();
+                i += 2;
+            }
+            "--wait" if i + 1 < rest.len() => {
+                wait = rest[i + 1].parse().unwrap_or(25);
+                i += 2;
+            }
+            _ => {
+                eprintln!("apkmod: неизвестный аргумент {}", rest[i]);
+                std::process::exit(2);
+            }
+        }
+    }
+    if package.is_empty() || activity.is_empty() {
+        eprintln!("apkmod: нужны --package и --activity");
+        std::process::exit(2);
+    }
+
+    let sh = |args: &[&str]| -> (bool, String) {
+        let out = Command::new("adb").args(args).output();
+        match out {
+            Ok(o) => {
+                let mut s = String::from_utf8_lossy(&o.stdout).to_string();
+                s.push_str(&String::from_utf8_lossy(&o.stderr));
+                (o.status.success(), s)
+            }
+            Err(e) => (false, format!("adb не запустился: {}", e)),
+        }
+    };
+
+    let report_path = "apkmod-report.txt";
+    let mut report = String::new();
+    report.push_str(&format!("apkmod test: {} ({} / {})\n", apk, package, activity));
+    report.push_str(&format!("время: {}\n", chrono_now()));
+
+    let (ok, out) = sh(&["devices"]);
+    report.push_str(&format!("\n$ adb devices\n{}\n", out));
+    if !out.contains("device") || out.trim().lines().count() < 2 {
+        report.push_str("\nИТОГ: устройство не найдено\n");
+        let _ = fs::write(report_path, &report);
+        print!("{}", report);
+        std::process::exit(1);
+    }
+
+    let (ok, out) = sh(&["install", "-r", "-t", apk]);
+    report.push_str(&format!("\n$ adb install -r -t {}\n{} (exit {})\n", apk, out, ok));
+    if !ok {
+        report.push_str("\nИТОГ: установка не удалась\n");
+        let _ = fs::write(report_path, &report);
+        print!("{}", report);
+        std::process::exit(1);
+    }
+
+    let _ = sh(&["logcat", "-c"]);
+    let component = format!("{}/{}", package, activity);
+    let (ok, out) = sh(&["shell", "am", "start", "-n", component.as_str()]);
+    report.push_str(&format!("\n$ adb shell am start -n {}/{}\n{} (exit {})\n",
+                             package, activity, out, ok));
+
+    // Секунда за секундой читаем logcat и ищем падение.
+    let bad_markers = ["FATAL EXCEPTION", "VerifyError", "NoSuchMethodError",
+                       "IllegalAccessError", "AndroidRuntime", "ClassNotFoundException",
+                       "UnsatisfiedLinkError", "has died"];
+    let mut found = String::new();
+    for sec in 0..wait {
+        std::thread::sleep(std::time::Duration::from_secs(1));
+        let (_ok, logs) = sh(&["logcat", "-d"]);
+        for line in logs.lines() {
+            if bad_markers.iter().any(|m| line.contains(m)) {
+                if !found.contains(line) {
+                    found.push_str(line);
+                    found.push('\n');
+                }
+            }
+        }
+        let (_ok, pid) = sh(&["shell", "pidof", package.as_str()]);
+        let pid = pid.trim().to_string();
+        if sec % 5 == 0 {
+            println!("apkmod: {}/{} s, pid={}", sec, wait, pid);
+        }
+        if !pid.is_empty() && sec > 5 {
+            break;               // живёт — дальше ждать незачем
+        }
+    }
+
+    let (_ok, pid) = sh(&["shell", "pidof", package.as_str()]);
+    let pid = pid.trim().to_string();
+    report.push_str(&format!("\nпроцесс жив: {} (pid {})\n", !pid.is_empty(), pid));
+    if !found.is_empty() {
+        report.push_str("\n=== НАЙДЕНЫ ОШИБКИ ===\n");
+        report.push_str(&found);
+        report.push_str("\nИТОГ: ПАДЕНИЕ\n");
+    } else {
+        report.push_str("\nИТОГ: ошибок в logcat нет\n");
+    }
+    let _ = fs::write(report_path, &report);
+    print!("{}", report);
+    if !found.is_empty() || pid.is_empty() {
+        std::process::exit(1);
+    }
+}
+
+fn chrono_now() -> String {
+    // без зависимостей: просто число секунд
+    let d = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|x| x.as_secs())
+        .unwrap_or(0);
+    format!("{}", d)
+}
+
+fn build(input: &str, dex_path: &str, output: &str) {
 
     let dex = fs::read(dex_path).unwrap_or_else(|e| die(&format!("read {}: {}", dex_path, e)));
     println!("apkmod: mod dex {} bytes", dex.len());
