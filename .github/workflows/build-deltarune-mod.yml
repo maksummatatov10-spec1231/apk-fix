@@ -32,6 +32,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openjdk-17-jdk-headless
 
+      - name: Ping report
+        shell: bash
+        run: |
+          echo "ping $(date -u)" > ping.txt
+          bash tools/report.sh ping.txt ci/deltarune-build/ping.txt && echo PING-OK || echo PING-FAIL
+          exit 0
+
       - name: Download Deltarune APK (ch. 1-5)
         shell: bash
         env:
