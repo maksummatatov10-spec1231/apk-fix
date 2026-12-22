@@ -1,52 +1,41 @@
 I: Using Apktool 2.4.1
 I: Checking whether sources has changed...
 I: Smaling smali folder into classes.dex...
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1137,0] mismatched input 'saveDir' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1148,0] mismatched input 'appFilesDir' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1174,0] mismatched input 'saveSet' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1232,0] mismatched input 'saveGet' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1302,0] mismatched input 'inputVal' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1330,0] mismatched input 'toast' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1352,0] mismatched input 'toast2' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1373,0] mismatched input 'actionClick' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1589,0] mismatched input 'toast3' expecting END_METHOD_DIRECTIVE
-../../../../../tmp/dr-apk/smali/com/zyb/modmenu/ModMenu.smali[1616,0] mismatched input 'actionToggle' expecting END_METHOD_DIRECTIVE
-Could not smali file: com/zyb/modmenu/ModMenu.smali
-apktool b exit: 1
-ls: cannot access '/tmp/dr-unsigned.apk': No such file or directory
+I: Checking whether resources has changed...
+I: Copying raw resources...
+I: Copying libs... (/lib)
+I: Building apk file...
+I: Copying unknown files/dir...
+I: Built apk...
+apktool b exit: 0
+-rw-r--r-- 1 runner runner 405776146 Dec 22 18:36 /tmp/dr-unsigned.apk
 input: deltarune.apk (407142589 bytes), 555 entries
-Traceback (most recent call last):
-  File "/home/runner/work/apk-fix/apk-fix/tools/build_mod.py", line 192, in <module>
-    main()
-  File "/home/runner/work/apk-fix/apk-fix/tools/build_mod.py", line 43, in main
-    zf_dex = zipfile.ZipFile(args.dex)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/zipfile.py", line 1337, in __init__
-    self.fp = io.open(file, filemode)
-              ^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/dr-unsigned.apk'
-build_mod exit: 1
-Traceback (most recent call last):
-  File "/home/runner/work/apk-fix/apk-fix/tools/patch_manifest.py", line 258, in <module>
-    main()
-  File "/home/runner/work/apk-fix/apk-fix/tools/patch_manifest.py", line 251, in main
-    manifest = zipfile.ZipFile(args.input).read("AndroidManifest.xml")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/zipfile.py", line 1337, in __init__
-    self.fp = io.open(file, filemode)
-              ^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Deltarune-mod-menu.apk'
-patch_manifest exit: 1
+classes.dex: 2857796 -> 2866892 bytes
+dropping META-INF/MANIFEST.MF
+rebuilt 554 entries, local bytes 406952055
+central directory: 64969 bytes
+signing key: ci/keys
+content digest: c22ebf126b81a63d360634bb26fd6086bdde42f46906cb2c0e546d8fc31e9c72
+output: /tmp/Deltarune-mod-menu.apk (407018604 bytes)
+verification: ZIP OK, v2 signature OK, content digest OK, classes.dex OK, alignment OK
+md5:    0daf6e0738f36a4024fee709b3cad68c
+sha1:   179d38aa2017c0d1cc0863dca1781d0e3e0b72cb
+sha256: 1023ac148ac022f574074e786c2394ef0ffc83009fa202c99f8da932f3e3a90d
+size:   407018604
+build_mod exit: 0
+rebuilt 554 entries, local bytes 406952055
+output: /tmp/Deltarune-mod-menu.apk (407016998 bytes)
+patched manifest: 9016 -> 9348 bytes
+patch_manifest exit: 0
 Traceback (most recent call last):
   File "/home/runner/work/apk-fix/apk-fix/tools/check_dex_registers.py", line 90, in <module>
     sys.exit(main())
              ^^^^^^
-  File "/home/runner/work/apk-fix/apk-fix/tools/check_dex_registers.py", line 77, in main
-    zf = zipfile.ZipFile(path)
-         ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/zipfile.py", line 1337, in __init__
-    self.fp = io.open(file, filemode)
-              ^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Deltarune-mod-menu.apk'
+  File "/home/runner/work/apk-fix/apk-fix/tools/check_dex_registers.py", line 79, in main
+    total_bad += check_dex(n, zf.read(n))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/apk-fix/apk-fix/tools/check_dex_registers.py", line 39, in check_dex
+    from androguard.core.dex import DEX
+ModuleNotFoundError: No module named 'androguard'
 check_dex exit: 1
-ls: cannot access '/tmp/Deltarune-mod-menu.apk': No such file or directory
+-rw-r--r-- 1 runner runner 407016998 Dec 22 18:36 /tmp/Deltarune-mod-menu.apk
