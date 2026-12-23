@@ -368,12 +368,12 @@ ACTION_CLICK = (
     '    move-result v4\n\n'
     '    if-eqz v4, :cond_kv1\n\n'
     '    :cond_kv0\n'
-    '    const-string v0, "Format: key=value"\n\n'
+    '    const-string v0, "Формат: ключ=значение"\n\n'
     '    invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :cond_kv1\n'
     '    invoke-static {v2, v3}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v4, "Saved: "\n\n'
+    '    const-string v4, "Сохранено: "\n\n'
     '    invoke-static {v4, v2, v3}, Lcom/zyb/modmenu/ModMenu;->toast3(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_tp\n'
@@ -381,13 +381,13 @@ ACTION_CLICK = (
     '    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z\n\n'
     '    move-result v1\n\n'
     '    if-eqz v1, :cond_tp1\n\n'
-    '    const-string v0, "Enter room id first"\n\n'
+    '    const-string v0, "Сначала введите id комнаты"\n\n'
     '    invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :cond_tp1\n'
     '    const-string v1, "room"\n\n'
     '    invoke-static {v1, v0}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v1, "Room set: "\n\n'
+    '    const-string v1, "Комната: "\n\n'
     '    invoke-static {v1, v0}, Lcom/zyb/modmenu/ModMenu;->toast2(Ljava/lang/String;Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_name\n'
@@ -395,13 +395,13 @@ ACTION_CLICK = (
     '    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z\n\n'
     '    move-result v1\n\n'
     '    if-eqz v1, :cond_nm1\n\n'
-    '    const-string v0, "Enter name first"\n\n'
+    '    const-string v0, "Сначала введите имя"\n\n'
     '    invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :cond_nm1\n'
     '    const-string v1, "name"\n\n'
     '    invoke-static {v1, v0}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v1, "Name set: "\n\n'
+    '    const-string v1, "Имя: "\n\n'
     '    invoke-static {v1, v0}, Lcom/zyb/modmenu/ModMenu;->toast2(Ljava/lang/String;Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_gold\n'
@@ -417,7 +417,7 @@ ACTION_CLICK = (
     '    move-result-object v1\n\n'
     '    const-string v2, "gold"\n\n'
     '    invoke-static {v2, v1}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v2, "Gold +10000 saved"\n\n'
+    '    const-string v2, "Золото +10000 сохранено"\n\n'
     '    invoke-static {v2}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n'
     '    :try_end_0\n'
     '    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n'
@@ -434,14 +434,14 @@ ACTION_CLICK = (
     '    const-string v0, "maxhp"\n\n'
     '    const-string v1, "999"\n\n'
     '    invoke-static {v0, v1}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v0, "HP / MAXHP = 999 saved"\n\n'
+    '    const-string v0, "HP / MAXHP = 999 сохранено"\n\n'
     '    invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :pswitch_goldmax\n'
     '    const-string v0, "gold"\n\n'
     '    const-string v1, "999999"\n\n'
     '    invoke-static {v0, v1}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v0, "Gold = 999999 saved"\n\n'
+    '    const-string v0, "Золото = 999999 сохранено"\n\n'
     '    invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    :goto_end\n'
     '    return-void\n\n'
@@ -454,7 +454,7 @@ ACTION_CLICK = (
     '    if-nez v2, :cond_hpf0\n\n'
     '    const-string v2, "hp"\n\n'
     '    invoke-static {v2, v1}, Lcom/zyb/modmenu/ModMenu;->saveSet(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    const-string v2, "HP = MAXHP saved"\n\n'
+    '    const-string v2, "HP = MAXHP сохранено"\n\n'
     '    invoke-static {v2}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :cond_hpf0\n'
@@ -519,7 +519,7 @@ ACTION_CLICK = (
     '    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z\n\n'
     '    move-result v2\n\n'
     '    if-eqz v2, :cond_macro1\n\n'
-    '    const-string v0, "Enter a number first"\n\n'
+    '    const-string v0, "Сначала введите число"\n\n'
     '    invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/String;)V\n\n'
     '    goto/32 :goto_end\n\n'
     '    :cond_macro1\n'
@@ -574,13 +574,13 @@ ACTION_TOGGLE = (
     '    sput-boolean p1, Lcom/zyb/modmenu/ModMenu;->godMode:Z\n\n'
     '    new-instance v0, Ljava/lang/StringBuilder;\n\n'
     '    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\n\n'
-    '    const-string v1, "God mode "\n\n'
+    '    const-string v1, "Бессмертие: "\n\n'
     '    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n'
     '    if-eqz p1, :cond_off\n\n'
-    '    const-string v1, "ON (GML phase)"\n\n'
+    '    const-string v1, "ВКЛ (GML)"\n\n'
     '    goto/32 :cond_show\n\n'
     '    :cond_off\n'
-    '    const-string v1, "OFF"\n\n'
+    '    const-string v1, "ВЫКЛ"\n\n'
     '    :cond_show\n'
     '    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n'
     '    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n'
@@ -591,13 +591,13 @@ ACTION_TOGGLE = (
     '    sput-boolean p1, Lcom/zyb/modmenu/ModMenu;->maxStats:Z\n\n'
     '    new-instance v0, Ljava/lang/StringBuilder;\n\n'
     '    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V\n\n'
-    '    const-string v1, "Max stats "\n\n'
+    '    const-string v1, "Макс. характеристики: "\n\n'
     '    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n'
     '    if-eqz p1, :cond_off2\n\n'
-    '    const-string v1, "ON (GML phase)"\n\n'
+    '    const-string v1, "ВКЛ (GML)"\n\n'
     '    goto/32 :cond_show2\n\n'
     '    :cond_off2\n'
-    '    const-string v1, "OFF"\n\n'
+    '    const-string v1, "ВЫКЛ"\n\n'
     '    :cond_show2\n'
     '    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n'
     '    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n\n'
@@ -611,34 +611,34 @@ ACTION_TOGGLE = (
 
 def make_buttons_block():
     parts = []
-    parts.append(smali_label('Save editor (filech* -> General)'))
-    parts.append(smali_button('SAVE key=value', 0x1))
-    parts.append(smali_button('TELEPORT (room id)', 0x2))
-    parts.append(smali_button('SET NAME', 0x3))
-    parts.append(smali_button('GOLD +10000', 0x4))
-    parts.append(smali_button('GOLD 999999', 0x6))
+    parts.append(smali_label('Сейв-редактор (General)'))
+    parts.append(smali_button('Сохранить ключ=значение', 0x1))
+    parts.append(smali_button('Телепорт (id комнаты)', 0x2))
+    parts.append(smali_button('Задать имя', 0x3))
+    parts.append(smali_button('Золото +10000', 0x4))
+    parts.append(smali_button('Золото 999999', 0x6))
     parts.append(smali_button('HP / MAXHP 999', 0x5))
-    parts.append(smali_label('Characters'))
-    parts.append(smali_button('HP FULL', 0x10))
+    parts.append(smali_label('Персонажи'))
+    parts.append(smali_button('Полное HP', 0x10))
     parts.append(smali_button('LOVE +1', 0x11))
-    parts.append(smali_button('LV = input', 0x12))
-    parts.append(smali_button('ATK = input', 0x13))
-    parts.append(smali_button('DEF = input', 0x14))
-    parts.append(smali_button('MAG = input', 0x15))
-    parts.append(smali_label('Progress / items'))
-    parts.append(smali_button('XP = input', 0x16))
-    parts.append(smali_button('PLOT = input', 0x17))
-    parts.append(smali_button('ITEM1 = input', 0x18))
-    parts.append(smali_button('WEAPON = input', 0x19))
-    parts.append(smali_button('ARMOR = input', 0x1a))
-    parts.append(smali_button('FUN = input', 0x1b))
-    parts.append(smali_label('Cheats (GML phase)'))
-    parts.append(smali_button('HIDE', 0x7))
+    parts.append(smali_button('LV = из поля', 0x12))
+    parts.append(smali_button('Атака = из поля', 0x13))
+    parts.append(smali_button('Защита = из поля', 0x14))
+    parts.append(smali_button('Магия = из поля', 0x15))
+    parts.append(smali_label('Прогресс и предметы'))
+    parts.append(smali_button('Опыт = из поля', 0x16))
+    parts.append(smali_button('Сюжет = из поля', 0x17))
+    parts.append(smali_button('Предмет 1 = из поля', 0x18))
+    parts.append(smali_button('Оружие = из поля', 0x19))
+    parts.append(smali_button('Броня = из поля', 0x1a))
+    parts.append(smali_button('FUN = из поля', 0x1b))
+    parts.append(smali_label('Читы'))
+    parts.append(smali_button('Скрыть меню', 0x7))
     return '\n'.join(parts)
 
 
 def make_toggles_block():
-    return smali_switch('God mode', 0x1) + smali_switch('Max stats', 0x2)
+    return smali_switch('Бессмертие (God mode)', 0x1) + smali_switch('Макс. характеристики', 0x2)
 
 
 NEW_LISTENER_1 = (
@@ -711,6 +711,7 @@ def main():
         text = text.replace(anchor, anchor + '\n    sput-object v4, Lcom/zyb/modmenu/ModMenu;->inputField:Landroid/widget/EditText;\n', 1)
     else:
         raise SystemExit('EditText focus anchor not found')
+    text = text.replace('\\u041a\\u043e\\u043b\\u0438\\u0447\\u0435\\u0441\\u0442\\u0432\\u043e \\u043c\\u043e\\u043d\\u0435\\u0442', 'Введите значение')
     # extra fields
     fields = (
         '.field public static inputField:Landroid/widget/EditText;\n\n'

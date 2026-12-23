@@ -400,15 +400,15 @@
     sput-object v1, Lcom/zyb/modmenu/ModMenu;->root:Landroid/widget/FrameLayout;
 
     # ---------- panel (compact card) ----------
-    new-instance v2, Landroid/widget/LinearLayout;
+    new-instance v8, Landroid/widget/LinearLayout;
 
-    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v8, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    sput-object v2, Lcom/zyb/modmenu/ModMenu;->panel:Landroid/widget/LinearLayout;
+    sput-object v8, Lcom/zyb/modmenu/ModMenu;->panel:Landroid/widget/LinearLayout;
 
     const/4 v3, 0x1
 
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v8, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
 
@@ -438,7 +438,7 @@
 
     iput v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     const-string v4, "#F01B2230"
 
@@ -452,7 +452,7 @@
 
     move-result-object v4
 
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     const/16 v4, 0xc
 
@@ -460,7 +460,7 @@
 
     move-result v4
 
-    invoke-virtual {v2, v4, v4, v4, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v8, v4, v4, v4, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     # ---------- title (drag handle) ----------
     new-instance v4, Landroid/widget/TextView;
@@ -479,7 +479,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     new-instance v5, Lcom/zyb/modmenu/ModMenu$2;
 
@@ -532,7 +532,60 @@
 
     invoke-virtual {v4, v5, v6, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    # ---------- scroll container ----------
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v9, Landroid/widget/ScrollView;
+
+    invoke-direct {v9, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v9, v3}, Landroid/widget/ScrollView;->setFillViewport(Z)V
+
+    invoke-virtual {v9, v3}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    iget v5, v4, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    mul-int/lit8 v5, v5, 0x3
+
+    div-int/lit8 v5, v5, 0x5
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v6, -0x1
+
+    invoke-direct {v4, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v9, v4}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v6, -0x1
+
+    const/4 v5, -0x2
+
+    invoke-direct {v4, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v9, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     # ---------- input (keyboard opens on tap) ----------
     new-instance v4, Landroid/widget/EditText;
@@ -597,7 +650,7 @@
 
     __TOGGLES__
 
-    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v1, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
     # ---------- floating bubble (always visible) ----------
     new-instance v2, Landroid/widget/TextView;
