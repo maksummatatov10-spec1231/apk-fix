@@ -1,2 +1,78 @@
 === emulator.log tail
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2340
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a4a3e20e863d19239c82bb94076d
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6208
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f753d201000 as it is in the protected range from 0x7f74bd200000 to 0x7f753d400000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+INFO         | setDisplayActiveConfig: id:0, 1080x2340
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 43856 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 182
+ERROR        | Failed to bind to texture: invalid color buffer.
 
+apkmod shot: Hello-Zombie.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
+время: 1798003799
+
+$ adb install -r -t Hello-Zombie.apk
+Performing Streamed Install
+Success
+ (exit true)
+
+перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+
+
+перезапуск #2: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+
+
+процесс жив: true (pid 3858)
+меню найдено: false
+
+=== НАЙДЕНЫ ОШИБКИ (crash.txt) ===
+12-23 05:29:30.100   327   327 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-23 05:29:30.103   327   327 I AndroidRuntime: Using default boot image
+12-23 05:29:30.103   327   327 I AndroidRuntime: Leaving lock profiling enabled
+12-23 05:29:48.897   828   828 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-23 05:30:01.268   524   696 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-23 05:30:05.315  1060  1060 W com.google.protobuf.a: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-23 05:30:07.224   894  1972 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-23 05:30:15.963  1028  1028 I NearbyShared: java.lang.NoSuchMethodException: android.bluetooth.BluetoothAdapter.registerBluetoothConnectionCallback [interface java.util.concurrent.Executor, class android.bluetooth.BluetoothAdapter$BluetoothConnectionCallback]
+12-23 05:30:24.033   751  1175 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+12-23 05:30:25.944  1030  1057 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+
+ИТОГ: ОК, скриншоты готовы
+apkmod shot: out/Hello-Zombie-mod-menu.apk (com.zyb.hello.zombie / com.llx.hpwheels.AndroidLauncher)
+время: 1798003845
+
+$ adb install -r -t out/Hello-Zombie-mod-menu.apk
+Performing Streamed Install
+Success
+ (exit true)
+
+перезапуск #1: Starting: Intent { cmp=com.zyb.hello.zombie/com.llx.hpwheels.AndroidLauncher }
+
+
+процесс жив: true (pid 5553)
+меню найдено: true
+
+ИТОГ: ОК, скриншоты готовы
