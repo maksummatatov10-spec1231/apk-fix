@@ -1,0 +1,71 @@
+name: Inspect Claude mod hook signatures
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ["ci/claude-hooks.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare APK + apktool
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-21-jdk-headless
+          curl -fSL -o /tmp/apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v3.1.0/apktool_3.1.0.jar
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          api = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/"
+          m = json.load(open(".apk-fetch/target2-manifest.json"))
+          with open("target2.apk", "wb") as out:
+              for p in m["parts"]:
+                  req = urllib.request.Request(api + p["sha"], headers={
+                      "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      out.write(base64.b64decode(json.loads(r.read().decode())["content"]))
+          PY
+          java -jar /tmp/apktool.jar d -r -f -o /tmp/t2 target2.apk > /tmp/dec.log 2>&1
+          tail -5 /tmp/dec.log
+
+      - name: Extract target smali
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p ci/claude-hooks
+          for cls in i59/f i59/g j07/bw g64/w d37/cl h24/n i96/g i96/f; do
+            for f in /tmp/t2/smali*/${cls}.smali; do
+              [ -f "$f" ] || continue
+              cp "$f" "ci/claude-hooks/$(echo $cls | tr '/' '_').smali"
+            done
+          done
+          {
+            echo "=== target methods ==="
+            grep -rnE '^\.method |^\.field public static final V|setEnabled|V:\[Lp77/h;' ci/claude-hooks/ | grep -E 'i59_f|i59_g|j07_bw|g64_w|V:|setEnabled' | head -60
+            echo "=== telem candidates ==="
+            find /tmp/t2/smali* -name '*.smali' | xargs grep -l 'browser-intake-us5-datadoghq.com' 2>/dev/null | head -10
+          } > ci/claude-hooks/summary.txt
+          cat ci/claude-hooks/summary.txt
+
+      - name: Commit
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/claude-hooks
+          git commit -m "CI report: Claude hook smali signatures" || true
+          git push origin HEAD
