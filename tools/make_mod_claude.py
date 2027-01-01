@@ -372,16 +372,6 @@ def main():
         if probs:
             for x in probs: print('FAIL', x)
             raise SystemExit('menu-only check failed')
-        (root / 'apktool.yml').write_text(
-            '!!brut.androlib.meta.MetaInfo\n'
-            'apkFileName: menu.apk\n'
-            'compressionType: false\n'
-            'doNotCompress: []\n'
-            'isFrameworkApk: false\n'
-            'usesFramework: null\n'
-            'sdkInfo: null\n'
-            'packageInfo: null\n'
-            'version: 3.1.0\n')
         print('menu-only kit ready:', len(list(pkg.glob('*.smali'))), 'classes')
         return
     if not args.smali_dir:
