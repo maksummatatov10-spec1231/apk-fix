@@ -2,8 +2,8 @@
 APK ready 74428765
 TIME fetch 6s
 menu-only kit ready: 9 classes
--rw-r--r-- 1 runner runner 12460 Jan  1 17:13 /tmp/classes8.dex
-TIME menu 15s
+-rw-r--r-- 1 runner runner 12460 Jan  1 17:15 /tmp/classes8.dex
+TIME menu 6s
 classes.dex
 classes2.dex
 classes3.dex
@@ -11,5 +11,5 @@ classes4.dex
 classes5.dex
 classes6.dex
 classes7.dex
-TIME baksmali 15s
+TIME baksmali 7s
 MainActivity not found in any dex
