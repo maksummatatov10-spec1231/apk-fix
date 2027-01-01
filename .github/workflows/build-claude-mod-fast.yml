@@ -22,6 +22,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          exec > >(tee /tmp/fast.log) 2>&1
           date +%s > /tmp/t0
           java -version 2>&1 | head -1
           curl -fSL -o /tmp/apktool.jar \
@@ -109,8 +110,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ci/claude-mod-fast
-          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt menu.log; do
-            [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$f" || true
+          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt menu.log /tmp/fast.log; do
+            [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$(basename "$f")" || true
           done
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
