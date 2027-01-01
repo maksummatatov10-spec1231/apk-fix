@@ -1,0 +1,82 @@
+name: Analyze target2 smali + rebuild test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ["ci/target2-smali.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reassemble target2 APK
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          api = f"https://api.github.com/repos/{repo}/git/blobs/"
+          m = json.load(open(".apk-fetch/target2-manifest.json"))
+          with open("target2.apk", "wb") as out:
+              for p in m["parts"]:
+                  req = urllib.request.Request(api + p["sha"], headers={
+                      "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      out.write(base64.b64decode(json.loads(r.read().decode())["content"]))
+          print("reassembled", os.path.getsize("target2.apk"))
+          PY
+
+      - name: Decompile with apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless
+          time java -jar tools/apktool_2.4.1.jar d -r -f -o /tmp/t2 target2.apk > /tmp/dec.log 2>&1 || {
+            cat /tmp/dec.log | tail -40; exit 1;
+          }
+          tail -20 /tmp/dec.log
+          grep -rn "internal_settings_bubble_enabled\|Bypass rate-limit\|UsageSimulationScreen\|getInternalSettingsBubbleEnabled" /tmp/t2/smali* | head -40 > /tmp/flags.txt || true
+          cp /tmp/t2/smali*/com/anthropic/claude/mainactivity/MainActivity.smali /tmp/MainActivity.smali 2>/dev/null || true
+          {
+            echo "=== apktool decompile ==="; tail -12 /tmp/dec.log
+            echo "=== flags hits ==="; cat /tmp/flags.txt
+            echo "=== MainActivity methods ==="; grep -nE '^\.method|onCreate|invoke-' /tmp/MainActivity.smali 2>/dev/null | head -60
+          } > /tmp/report.txt
+          cat /tmp/report.txt
+
+      - name: Rebuild test
+        shell: bash
+        run: |
+          set -uo pipefail
+          time java -jar tools/apktool_2.4.1.jar b -f -o /tmp/t2_rebuilt.apk /tmp/t2 > /tmp/rebuild.log 2>&1
+          RC=$?
+          tail -30 /tmp/rebuild.log
+          echo "REBUILD_RC=$RC" >> /tmp/report.txt
+          [ "$RC" = 0 ] && ls -l /tmp/t2_rebuilt.apk >> /tmp/report.txt || true
+
+      - name: Commit report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci/target2-smali
+          cp /tmp/report.txt ci/target2-smali/report.txt
+          [ -f /tmp/MainActivity.smali ] && cp /tmp/MainActivity.smali ci/target2-smali/MainActivity.smali || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/target2-smali
+          git commit -m "CI report: target2 smali analysis + rebuild test" || true
+          git push origin HEAD
