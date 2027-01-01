@@ -50,8 +50,10 @@ jobs:
           date +%s > /tmp/t2
 
           # 2. Surgical dex patching via dexlib2 (2 dex files only)
-          unzip -l /tmp/apktool.jar | grep -E 'dexlib2/(writer|builder|immutable)/' | head -40 | tee -a /tmp/fast.log
-          javac -cp /tmp/apktool.jar -d /tmp tools/DexFastPatch.java
+          unzip -l /tmp/apktool.jar | grep -E 'dexlib2/(writer|immutable/reference)/' > /tmp/jar_pkgs.txt || true
+          cat /tmp/jar_pkgs.txt >> /tmp/fast.log || true
+          javac -cp /tmp/apktool.jar -d /tmp tools/DexFastPatch.java 2>&1 | tee /tmp/javac.log || true
+          test -f /tmp/DexFastPatch.class
           unzip -p target2.apk classes.dex > /tmp/in_main.dex
           java -cp /tmp:/tmp/apktool.jar DexFastPatch /tmp/in_main.dex /tmp/out_main.dex main
           date +%s > /tmp/t3
@@ -108,7 +110,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ci/claude-mod-fast
-          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt menu.log /tmp/fast.log; do
+          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt menu.log /tmp/fast.log /tmp/javac.log /tmp/jar_pkgs.txt; do
             [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$(basename "$f")" || true
           done
           git config user.name "github-actions[bot]"
