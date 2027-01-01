@@ -38,13 +38,30 @@ jobs:
           PY
           md5sum incoming.apk
 
-      - name: Patch minSdkVersion to 31
+      - name: Patch minSdkVersion to 31 (standard + privacy edition)
         shell: bash
         run: |
           set -euo pipefail
           python3 tools/patch_claude.py --in incoming.apk --out Claude-Android12-unsigned.apk --min-sdk 31
           python3 tools/dump_axml.py --apk Claude-Android12-unsigned.apk --out ci-claude-manifest.txt
           head -4 ci-claude-manifest.txt
+          python3 tools/patch_claude.py --in incoming.apk --out Claude-Privacy-unsigned.apk --min-sdk 31 \
+            --strip-permission android.permission.health. \
+            --strip-permission android.permission.ACCESS_FINE_LOCATION \
+            --strip-permission android.permission.ACCESS_COARSE_LOCATION \
+            --strip-permission android.permission.READ_CALENDAR \
+            --strip-permission android.permission.WRITE_CALENDAR \
+            --strip-permission android.permission.DETECT_SCREEN_CAPTURE \
+            --strip-permission android.permission.HIDE_OVERLAY_WINDOWS \
+            --strip-permission android.permission.RECEIVE_BOOT_COMPLETED \
+            --strip-permission android.permission.WRITE_EXTERNAL_STORAGE \
+            --strip-permission com.android.vending.BILLING \
+            --strip-permission com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE \
+            --strip-component com.anthropic.claude.observability.EventFlushJob \
+            --strip-component androidx.health.platform.client.impl.sdkservice.HealthDataSdkService \
+            --strip-component com.anthropic.claude.update.InstallAppUpdateReceiver \
+            --strip-component com.anthropic.claude.firebase.fcm.AnthropicFirebaseMessagingService
+          python3 tools/dump_axml.py --apk Claude-Privacy-unsigned.apk --out ci-claude-privacy-manifest.txt
 
       - name: Align and sign
         shell: bash
@@ -59,7 +76,13 @@ jobs:
             --ks-pass pass:modmenu123 --key-pass pass:modmenu123 \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out Claude-Android12.apk Claude-Android12-aligned.apk
+          "$ZIPALIGN" -p -f 4 Claude-Privacy-unsigned.apk Claude-Privacy-aligned.apk
+          "$APKSIGNER" sign --ks ci/keys/modmenu.ks \
+            --ks-pass pass:modmenu123 --key-pass pass:modmenu123 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out Claude-Android12-Privacy.apk Claude-Privacy-aligned.apk
           "$APKSIGNER" verify --verbose --print-certs Claude-Android12.apk > ci-claude-signature.txt 2>&1
+          "$APKSIGNER" verify --verbose --print-certs Claude-Android12-Privacy.apk > ci-claude-privacy-signature.txt 2>&1
           AAPT="$(find "$SDK" -name aapt2 -o -name aapt 2>/dev/null | head -1)"
           "$AAPT" dump badging Claude-Android12.apk > ci-claude-badging.txt 2>&1
           head -4 ci-claude-badging.txt
@@ -73,9 +96,10 @@ jobs:
         run: |
           set -euo pipefail
           gh release create v1.0-claude-android12 --title "Claude Android 12 fixed" \
-            --notes "Официальный Claude 1.261124.19: понижен minSdkVersion 32 -> 31, переподписан (v1+v2+v3). Устанавливается на Android 12 (API 31)." \
-            Claude-Android12.apk || \
-          gh release upload v1.0-claude-android12 Claude-Android12.apk --clobber
+            --notes "Официальный Claude 1.261124.19: понижен minSdkVersion 32 -> 31, переподписан. Два варианта: Claude-Android12.apk (чистый фикс для Android 12) и Claude-Android12-Privacy.apk (убраны 55 лишних разрешений: Health Connect, геолокация, календарь, а также фоновые сервисы телеметрии/здоровья/push)." \
+            Claude-Android12.apk Claude-Android12-Privacy.apk || \
+          ( gh release upload v1.0-claude-android12 Claude-Android12.apk --clobber && \
+            gh release upload v1.0-claude-android12 Claude-Android12-Privacy.apk --clobber )
 
       - name: Commit report
         shell: bash
@@ -85,6 +109,8 @@ jobs:
           set -euo pipefail
           mkdir -p ci/claude-build
           cp ci-claude-manifest.txt ci/claude-build/manifest.txt
+          cp ci-claude-privacy-manifest.txt ci/claude-build/manifest-privacy.txt
+          cp ci-claude-privacy-signature.txt ci/claude-build/signature-privacy.txt
           cp ci-claude-signature.txt ci/claude-build/signature.txt
           cp ci-claude-badging.txt ci/claude-build/badging.txt
           cp ci-claude-md5.txt ci/claude-build/md5.txt

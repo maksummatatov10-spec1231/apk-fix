@@ -21,7 +21,18 @@ import patch_manifest as P  # noqa: E402
 SIGNATURE_SUFFIXES = (".SF", ".RSA", ".DSA", ".EC")
 
 
-def patch_axml(buf, min_sdk=None, strip_prefixes=()):
+def _attr_value(body, strings, target="name"):
+    as_, asz, ac = struct.unpack_from("<HHH", body, 24)
+    for i in range(ac):
+        ao = 16 + as_ + i * asz
+        ns, an, rv = struct.unpack_from("<III", body, ao)
+        attr = strings[an] if an < len(strings) else ""
+        if attr == target:
+            return strings[rv] if rv < len(strings) else ""
+    return None
+
+
+def patch_axml(buf, min_sdk=None, strip_prefixes=(), strip_components=()):
     if buf[:4] != b"\x03\x00\x08\x00":
         raise RuntimeError("not a binary AndroidManifest.xml")
     header, chunks = P.parse_chunks(buf)
@@ -35,27 +46,27 @@ def patch_axml(buf, min_sdk=None, strip_prefixes=()):
 
     removed = []
     out_chunks = []
-    skip_end = False
+    skip_depth = 0
     for ctype, body in chunks:
-        if skip_end and ctype == 0x0103:
-            skip_end = False
+        if skip_depth:
+            if ctype == 0x0102:
+                skip_depth += 1
+            elif ctype == 0x0103:
+                skip_depth -= 1
             continue
-        if ctype == 0x0102 and strip_prefixes:
+        if ctype == 0x0102:
             name_idx = struct.unpack_from("<I", body, 20)[0]
             elem = strings[name_idx] if name_idx < len(strings) else ""
-            if elem == "uses-permission":
-                as_, asz, ac = struct.unpack_from("<HHH", body, 24)
-                for i in range(ac):
-                    ao = 16 + as_ + i * asz
-                    ns, an, rv = struct.unpack_from("<III", body, ao)
-                    attr = strings[an] if an < len(strings) else ""
-                    if attr == "name":
-                        val = strings[rv] if rv < len(strings) else ""
-                        if any(val.startswith(pref) for pref in strip_prefixes):
-                            removed.append(val)
-                            skip_end = True
-                            break
-                if skip_end:
+            val = _attr_value(body, strings)
+            if elem == "uses-permission" and strip_prefixes and val:
+                if any(val.startswith(pref) for pref in strip_prefixes):
+                    removed.append(val)
+                    skip_depth = 1
+                    continue
+            if elem in ("service", "receiver", "activity", "provider") and strip_components and val:
+                if val in strip_components:
+                    removed.append(val)
+                    skip_depth = 1
                     continue
         out_chunks.append(bytes(body))
 
@@ -76,11 +87,12 @@ def main():
     ap.add_argument("--out", dest="dst", required=True)
     ap.add_argument("--min-sdk", type=int, default=None)
     ap.add_argument("--strip-permission", action="append", default=[])
+    ap.add_argument("--strip-component", action="append", default=[])
     a = ap.parse_args()
 
     zin = zipfile.ZipFile(a.src, "r")
     manifest = zin.read("AndroidManifest.xml")
-    patched, removed = patch_axml(manifest, a.min_sdk, a.strip_permission)
+    patched, removed = patch_axml(manifest, a.min_sdk, a.strip_permission, a.strip_component)
     print("minSdk:", a.min_sdk, "stripped permissions:", len(removed))
 
     zout = zipfile.ZipFile(a.dst, "w")
