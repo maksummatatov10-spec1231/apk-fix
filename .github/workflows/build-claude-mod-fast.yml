@@ -50,6 +50,7 @@ jobs:
           date +%s > /tmp/t2
 
           # 2. Surgical dex patching via dexlib2 (2 dex files only)
+          unzip -l /tmp/apktool.jar | grep -E 'dexlib2/(writer|builder|immutable)/' | head -40 | tee -a /tmp/fast.log
           javac -cp /tmp/apktool.jar -d /tmp tools/DexFastPatch.java
           unzip -p target2.apk classes.dex > /tmp/in_main.dex
           java -cp /tmp:/tmp/apktool.jar DexFastPatch /tmp/in_main.dex /tmp/out_main.dex main
