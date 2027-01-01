@@ -20,9 +20,9 @@ TELEMETRY = [
 def main():
     root = Path(sys.argv[1])
     main_file = None
-    cand = root / MAIN
-    if cand.exists():
-        main_file = cand
+    for cand in root.rglob('MainActivity.smali'):
+        if str(cand).replace('\\', '/').endswith(MAIN):
+            main_file = cand
     if main_file is None:
         sys.exit(3)
     text = main_file.read_text()

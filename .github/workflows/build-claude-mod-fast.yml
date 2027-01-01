@@ -54,17 +54,23 @@ jobs:
           ls -l /tmp/classes8.dex
           mark menu
 
-          # --- baksmali all dex in parallel, patch only the one holding MainActivity ---
-          mkdir -p /tmp/bak
+          # --- decode each dex in parallel via apktool (single-dex mini APKs, no resources) ---
+          mkdir -p /tmp/bak /tmp/mini
           unzip -l target2.apk | awk '{print $4}' | grep -E '^classes[0-9]*\.dex$' > /tmp/dexnames.txt
+          unzip -p target2.apk AndroidManifest.xml > /tmp/mini/AndroidManifest.xml
           cat /tmp/dexnames.txt
           while read d; do
-            unzip -p target2.apk "$d" > "/tmp/bak/in_$d"
-            ( java -cp $TOOL com.android.tools.smali.baksmali.Main disassemble -o "/tmp/bak/$d.d" "/tmp/bak/in_$d" \
-              || java -cp $TOOL com.android.tools.smali.baksmali.Main d -o "/tmp/bak/$d.d" "/tmp/bak/in_$d" ) > "/tmp/bak/$d.log" 2>&1 &
+            n=$(echo "$d" | tr -d '.')
+            mkdir -p "/tmp/mini/$n"
+            cp /tmp/mini/AndroidManifest.xml "/tmp/mini/$n/"
+            mkdir -p "/tmp/mini/$n/dexdir"
+            unzip -p target2.apk "$d" > "/tmp/mini/$n/dexdir/classes.dex"
+            ( cd "/tmp/mini/$n" && zip -q -r "/tmp/mini/$n.apk" AndroidManifest.xml dexdir/classes.dex -x '.*' ) || true
+            ( java -Xmx1g -jar $TOOL d -f -r -o "/tmp/bak/$d.d" "/tmp/mini/$n.apk" ) > "/tmp/bak/$d.log" 2>&1 &
           done < /tmp/dexnames.txt
           wait
-          mark baksmali
+          mark decode
+          for f in /tmp/bak/*.d; do echo "$f: $(find "$f" -name '*.smali' | wc -l) smali"; done
 
           TARGET=""
           while read d; do
@@ -79,9 +85,9 @@ jobs:
           echo "TARGET_DEX=$TARGET"
           mark hook
 
-          # --- reassemble ONE dex ---
-          ( java -cp $TOOL com.android.tools.smali.smali.Main assemble -o /tmp/new_main.dex "/tmp/bak/$TARGET.d" \
-            || java -cp $TOOL com.android.tools.smali.smali.Main a -o /tmp/new_main.dex "/tmp/bak/$TARGET.d" ) 2>&1 | tail -20
+          # --- reassemble ONLY the target dex ---
+          java -Xmx2g -jar $TOOL b -f -r -o /tmp/tgt_rebuilt.apk "/tmp/bak/$TARGET.d" > /tmp/tgt_build.log 2>&1 || { tail -40 /tmp/tgt_build.log; exit 1; }
+          unzip -p /tmp/tgt_rebuilt.apk classes.dex > /tmp/new_main.dex
           test -s /tmp/new_main.dex
           ls -l /tmp/new_main.dex
           mark assemble
@@ -138,10 +144,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p ci/claude-mod-fast
-          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt /tmp/fast.log /tmp/menu_build.log /tmp/jar_smali.txt; do
+          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt /tmp/fast.log /tmp/menu_build.log /tmp/tgt_build.log /tmp/jar_smali.txt; do
             [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$(basename "$f")" || true
           done
-          for f in /tmp/bak/*.log; do [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$(basename "$f")" || true; done
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
