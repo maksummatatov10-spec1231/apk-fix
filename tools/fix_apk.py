@@ -22,11 +22,6 @@ import tempfile
 import zlib
 import zipfile
 
-from cryptography import x509
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding, rsa
-from cryptography.x509.oid import NameOID
-
 CHUNK_SIZE = 1 << 20
 SIGNING_BLOCK_MAGIC = b"APK Sig Block 42"
 V2_PAIR_ID = 0x7109871a
@@ -177,6 +172,11 @@ def chunked_digest(sections):
 
 
 def generate_key_cert(key_dir):
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
+    from cryptography.x509.oid import NameOID
+
     os.makedirs(key_dir, exist_ok=True)
     key_path = os.path.join(key_dir, "fix_key.pem")
     cert_path = os.path.join(key_dir, "fix_cert.pem")

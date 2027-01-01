@@ -1,0 +1,96 @@
+name: Build Claude Android 12 fixed
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ["ci/claude-build.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reassemble incoming APK from git blobs
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          api = f"https://api.github.com/repos/{repo}/git/blobs/"
+          m = json.load(open(".apk-fetch/incoming-manifest.json"))
+          with open("incoming.apk", "wb") as out:
+              for p in m["parts"]:
+                  req = urllib.request.Request(api + p["sha"],
+                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      out.write(base64.b64decode(json.loads(r.read().decode())["content"]))
+          print("reassembled", os.path.getsize("incoming.apk"))
+          PY
+          md5sum incoming.apk
+
+      - name: Patch minSdkVersion to 31
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/patch_claude.py --in incoming.apk --out Claude-Android12-unsigned.apk --min-sdk 31
+          python3 tools/dump_axml.py --apk Claude-Android12-unsigned.apk --out ci-claude-manifest.txt
+          head -4 ci-claude-manifest.txt
+
+      - name: Align and sign
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          ZIPALIGN="$(find "$SDK" -name zipalign 2>/dev/null | head -1)"
+          APKSIGNER="$(find "$SDK" -name apksigner 2>/dev/null | head -1)"
+          echo "zipalign=$ZIPALIGN apksigner=$APKSIGNER"
+          "$ZIPALIGN" -p -f 4 Claude-Android12-unsigned.apk Claude-Android12-aligned.apk
+          "$APKSIGNER" sign --ks ci/keys/modmenu.ks \
+            --ks-pass pass:modmenu123 --key-pass pass:modmenu123 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out Claude-Android12.apk Claude-Android12-aligned.apk
+          "$APKSIGNER" verify --verbose --print-certs Claude-Android12.apk > ci-claude-signature.txt 2>&1
+          AAPT="$(find "$SDK" -name aapt2 -o -name aapt 2>/dev/null | head -1)"
+          "$AAPT" dump badging Claude-Android12.apk > ci-claude-badging.txt 2>&1
+          head -4 ci-claude-badging.txt
+          md5sum Claude-Android12.apk | tee ci-claude-md5.txt
+          ls -l Claude-Android12.apk
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create v1.0-claude-android12 --title "Claude Android 12 fixed" \
+            --notes "Официальный Claude 1.261124.19: понижен minSdkVersion 32 -> 31, переподписан (v1+v2+v3). Устанавливается на Android 12 (API 31)." \
+            Claude-Android12.apk || \
+          gh release upload v1.0-claude-android12 Claude-Android12.apk --clobber
+
+      - name: Commit report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci/claude-build
+          cp ci-claude-manifest.txt ci/claude-build/manifest.txt
+          cp ci-claude-signature.txt ci/claude-build/signature.txt
+          cp ci-claude-badging.txt ci/claude-build/badging.txt
+          cp ci-claude-md5.txt ci/claude-build/md5.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/claude-build
+          git commit -m "CI report: Claude Android 12 build" || true
+          git push origin HEAD
