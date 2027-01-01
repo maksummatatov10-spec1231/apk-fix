@@ -1,0 +1,140 @@
+name: Fetch & deeply analyze target2 APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-target2.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download APK from Google Drive
+        shell: bash
+        env:
+          ID: "1U0-_u1rHteV1Gs4F_VkWfy-NV78YqVW3"
+          OUT: "target2.apk"
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          ok=0
+          for url in \
+            "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" \
+            "https://drive.google.com/uc?export=download&id=${ID}&confirm=t" \
+            "https://drive.google.com/uc?export=download&id=${ID}" \
+            "https://drive.usercontent.google.com/download?id=${ID}&export=download" ; do
+            echo "== trying: ${url}"
+            rm -f "$OUT"
+            curl -fSL --retry 3 --retry-delay 3 --connect-timeout 30 \
+              -A "$UA" -c /tmp/gcookies.txt -b /tmp/gcookies.txt \
+              "$url" -o "$OUT" 2>&1 | tail -n 3 || true
+            if [ -f "$OUT" ]; then
+              sz=$(stat -c%s "$OUT" 2>/dev/null || echo 0)
+              magic=$(head -c 4 "$OUT" | od -A n -t x1 | tr -d ' \n')
+              echo "   size=${sz} magic=${magic}"
+              if [ "$magic" = "504b0304" ] && [ "$sz" -gt 1000000 ]; then
+                ok=1
+                break
+              fi
+            fi
+          done
+          [ "$ok" = 1 ] || { echo DOWNLOAD_FAILED; exit 1; }
+          {
+            echo "size=$(stat -c%s "$OUT")"
+            echo "md5=$(md5sum "$OUT" | cut -d' ' -f1)"
+            echo "sha256=$(sha256sum "$OUT" | cut -d' ' -f1)"
+          } | tee ci-hashes.txt
+
+      - name: Inspect archive, manifest, signature and strings
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p ci/target2
+          cp ci-hashes.txt ci/target2/hashes.txt
+          unzip -l target2.apk > ci/target2/contents.txt
+          unzip -Z1 target2.apk | grep -E '^assets/|^lib/' | head -300 > ci/target2/assets-libs.txt || true
+          unzip -Z1 target2.apk | grep -E '^classes[0-9]*\.dex$' > ci/target2/dex-list.txt || true
+
+          AAPT="$(find "$ANDROID_HOME" -name aapt2 -o -name aapt 2>/dev/null | head -1)"
+          [ -n "$AAPT" ] && "$AAPT" dump badging target2.apk > ci/target2/badging.txt 2>&1 || true
+          [ -n "$AAPT" ] && "$AAPT" dump permissions target2.apk > ci/target2/permissions.txt 2>&1 || true
+          [ -n "$AAPT" ] && "$AAPT" dump xmltree target2.apk AndroidManifest.xml > ci/target2/xmltree.txt 2>&1 || true
+          [ -n "$AAPT" ] && "$AAPT" dump --values resources target2.apk > ci/target2/resources.txt 2>&1 || true
+          APKSIGNER="$(find "$ANDROID_HOME" -name apksigner 2>/dev/null | head -1)"
+          [ -n "$APKSIGNER" ] && "$APKSIGNER" verify --verbose --print-certs target2.apk > ci/target2/signature.txt 2>&1 || true
+
+          java -jar tools/apktool_2.4.1.jar d -r -f -o /tmp/t2_dec target2.apk > ci/target2/apktool.log 2>&1 || true
+          [ -f /tmp/t2_dec/AndroidManifest.xml ] && cp /tmp/t2_dec/AndroidManifest.xml ci/target2/AndroidManifest.xml || true
+          [ -f /tmp/t2_dec/apktool.yml ] && cp /tmp/t2_dec/apktool.yml ci/target2/apktool.yml || true
+          find /tmp/t2_dec -maxdepth 2 -type d 2>/dev/null | sort > ci/target2/smali-dirs.txt || true
+          find /tmp/t2_dec -name '*.smali' 2>/dev/null | wc -l > ci/target2/smali-count.txt || true
+
+          python3 tools/analyze_dex.py --apk target2.apk --out /tmp/t2_dex > ci/target2/dex-analyze.txt 2>&1 || true
+          [ -f /tmp/t2_dex/android-methods.txt ] && cp /tmp/t2_dex/android-methods.txt ci/target2/android-methods.txt || true
+          [ -f /tmp/t2_dex/classes.txt ] && cp /tmp/t2_dex/classes.txt ci/target2/classes.txt || true
+
+          mkdir -p /tmp/t2_dex_raw && rm -f /tmp/t2_dex_raw/*
+          unzip -o -j target2.apk 'classes*.dex' -d /tmp/t2_dex_raw > /dev/null 2>&1 || true
+          cat /tmp/t2_dex_raw/*.dex | strings -n 5 > /tmp/t2_strings.txt || true
+          wc -l /tmp/t2_strings.txt > ci/target2/strings-count.txt || true
+          grep -iE 'subscription|premium|purchase|billing|receipt|entitlement|pro_plan|lifetime|quota|limit|paywall|restore|verify|receipt|license|trial|month|annual|200|9\.99|19\.99|49\.99|99\.99' /tmp/t2_strings.txt | sort -u | head -1200 > ci/target2/strings-hits.txt || true
+          grep -iE 'https?://[a-z0-9.-]+' /tmp/t2_strings.txt | grep -oE 'https?://[a-z0-9.-]+' | sort -u | head -300 > ci/target2/urls.txt || true
+          head -30 ci/target2/badging.txt 2>/dev/null || true
+          cat ci/target2/hashes.txt
+
+      - name: Upload APK parts as git blobs
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf parts && mkdir parts
+          split -b 30m -d --additional-suffix=.bin target2.apk parts/part_
+          python3 - <<'PY'
+          import base64, json, os, glob, hashlib, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          api = f"https://api.github.com/repos/{repo}"
+
+          def req(method, url, data=None):
+              h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                   "Content-Type": "application/json"}
+              r = urllib.request.Request(url, data=data, headers=h, method=method)
+              with urllib.request.urlopen(r, timeout=600) as resp:
+                  return json.loads(resp.read().decode())
+
+          manifest = {"name": "target2.apk", "size": os.path.getsize("target2.apk"),
+                      "md5": hashlib.md5(open("target2.apk", "rb").read()).hexdigest(), "parts": []}
+          for p in sorted(glob.glob("parts/part_*.bin")):
+              data = open(p, "rb").read()
+              res = req("POST", f"{api}/git/blobs",
+                        json.dumps({"content": base64.b64encode(data).decode(), "encoding": "base64"}).encode())
+              manifest["parts"].append({"file": os.path.basename(p), "size": len(data), "sha": res["sha"]})
+              print("uploaded", p, len(data), res["sha"], flush=True)
+          os.makedirs(".apk-fetch", exist_ok=True)
+          with open(".apk-fetch/target2-manifest.json", "w") as f:
+              json.dump(manifest, f, indent=2)
+          print("parts:", len(manifest["parts"]))
+          PY
+
+      - name: Commit report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -f ci-hashes.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/target2 .apk-fetch/target2-manifest.json
+          git commit -m "CI report: target2 APK deep analysis" || true
+          git push origin HEAD
