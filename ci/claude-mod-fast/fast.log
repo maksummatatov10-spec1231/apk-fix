@@ -2,214 +2,48 @@ openjdk version "25.0.5.1" 2026-11-17 LTS
   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
   0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
-  0      0   0      0   0      0      0      0                              0100 14.82M 100 14.82M   0      0 37.49M      0                              0100 14.82M 100 14.82M   0      0 37.48M      0                              0100 14.82M 100 14.82M   0      0 37.48M      0                              0
+  0      0   0      0   0      0      0      0                              0100 14.82M 100 14.82M   0      0 66.34M      0                              0100 14.82M 100 14.82M   0      0 66.33M      0                              0100 14.82M 100 14.82M   0      0 66.31M      0                              0
 APK ready 74428765
 menu-only kit ready: 9 classes
--rw-r--r-- 1 runner runner 12460 Jan  1 17:07 /tmp/classes8.dex
-tools/DexFastPatch.java:2: error: cannot find symbol
-import com.android.tools.smali.dexlib2.DexFileFactory;
-                                      ^
-  symbol:   class DexFileFactory
-  location: package com.android.tools.smali.dexlib2
-tools/DexFastPatch.java:5: error: cannot find symbol
-import com.android.tools.smali.dexlib2.iface.DexFile;
-                                            ^
-  symbol:   class DexFile
-  location: package com.android.tools.smali.dexlib2.iface
-tools/DexFastPatch.java:11: error: cannot find symbol
-import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef;
-                                                ^
-  symbol:   class ImmutableClassDef
-  location: package com.android.tools.smali.dexlib2.immutable
-tools/DexFastPatch.java:12: error: cannot find symbol
-import com.android.tools.smali.dexlib2.immutable.ImmutableField;
-                                                ^
-  symbol:   class ImmutableField
-  location: package com.android.tools.smali.dexlib2.immutable
-tools/DexFastPatch.java:13: error: cannot find symbol
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod;
-                                                ^
-  symbol:   class ImmutableMethod
-  location: package com.android.tools.smali.dexlib2.immutable
-tools/DexFastPatch.java:22: error: package com.android.tools.smali.dexlib2.writer.pool does not exist
-import com.android.tools.smali.dexlib2.writer.pool.DexPool;
-                                                  ^
-tools/DexFastPatch.java:36: error: cannot find symbol
-        if (mi.getInstructionCount() < 1) throw new RuntimeException("empty onCreate");
-              ^
-  symbol:   method getInstructionCount()
-  location: variable mi of type MutableMethodImplementation
-tools/DexFastPatch.java:37: error: cannot find symbol
-        String first = mi.getInstruction(0).getOpcode().name();
-                         ^
-  symbol:   method getInstruction(int)
-  location: variable mi of type MutableMethodImplementation
-tools/DexFastPatch.java:40: error: incompatible types: String cannot be converted to List
-                "Lcom/zyb/modmenu/ModMenu;", "start", "Landroid/app/Activity;", "V");
-                                                      ^
-tools/DexFastPatch.java:41: error: constructor BuilderInstruction35c in class BuilderInstruction35c cannot be applied to given types;
-        mi.addInstruction(1, new BuilderInstruction35c(Opcode.INVOKE_STATIC, 1, 1, 0, 0, 0, ref));
-                             ^
-  required: Opcode,int,int,int,int,int,int,Reference
-  found:    Opcode,int,int,int,int,int,ImmutableMethodReference
-  reason: actual and formal argument lists differ in length
-tools/DexFastPatch.java:53: error: cannot find symbol
-        for (int i = 0; i < mi.getInstructionCount(); i++) {
-                              ^
-  symbol:   method getInstructionCount()
-  location: variable mi of type MutableMethodImplementation
-tools/DexFastPatch.java:54: error: cannot find symbol
-            Instruction insn = mi.getInstruction(i);
-                                 ^
-  symbol:   method getInstruction(int)
-  location: variable mi of type MutableMethodImplementation
-tools/DexFastPatch.java:56: error: cannot find symbol
-            if (insn.getOpcode() == Opcode.IPUT_OBJECT && insn instanceof ReferenceInstruction) {
-                                          ^
-  symbol:   variable IPUT_OBJECT
-  location: class Opcode
-tools/DexFastPatch.java:67: error: cannot find symbol
-            ins.add(new BuilderInstruction22c(Opcode.IGET_OBJECT, 2, p0,
-                                                    ^
-  symbol:   variable IGET_OBJECT
-  location: class Opcode
-tools/DexFastPatch.java:69: error: cannot find symbol
-            ins.add(new BuilderInstruction21c(Opcode.SGET_OBJECT, 3, boolTrue));
-                                                    ^
-  symbol:   variable SGET_OBJECT
-  location: class Opcode
-tools/DexFastPatch.java:70: error: cannot find symbol
-            ins.add(new BuilderInstruction22c(Opcode.IPUT_OBJECT, 3, 2,
-                                                    ^
-  symbol:   variable IPUT_OBJECT
-  location: class Opcode
-tools/DexFastPatch.java:72: error: cannot find symbol
-            ins.add(new BuilderInstruction22c(Opcode.IPUT_OBJECT, 3, 2,
-                                                    ^
-  symbol:   variable IPUT_OBJECT
-  location: class Opcode
-tools/DexFastPatch.java:74: error: cannot find symbol
-            ins.add(new BuilderInstruction11n(Opcode.CONST_4, 4, 1));
-                                                    ^
-  symbol:   variable CONST_4
-  location: class Opcode
-tools/DexFastPatch.java:75: error: cannot find symbol
-            ins.add(new BuilderInstruction22c(Opcode.IPUT_BOOLEAN, 4, 2,
-                                                    ^
-  symbol:   variable IPUT_BOOLEAN
-  location: class Opcode
-tools/DexFastPatch.java:79: error: cannot find symbol
-                mi.addInstruction(pos + k, ins.get(k));
-                  ^
-  symbol:   method addInstruction(int,BuilderInstruction)
-  location: variable mi of type MutableMethodImplementation
-tools/DexFastPatch.java:91: error: cannot find symbol
-            for (Method m : c.getMethods()) {
-                             ^
-  symbol:   method getMethods()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:93: error: cannot find symbol
-                    Method nm = new ImmutableMethod(m.getDefiningClass(), m.getName(), m.getParameters(),
-                                    ^
-  symbol:   class ImmutableMethod
-  location: class DexFastPatch
-tools/DexFastPatch.java:95: error: cannot find symbol
-                            patchMain(m), m.getParameterAnnotations());
-                                           ^
-  symbol:   method getParameterAnnotations()
-  location: variable m of type Method
-tools/DexFastPatch.java:97: error: cannot find symbol
-                    for (Method x : c.getMethods()) ms.add(x.equals(m) ? nm : x);
-                                     ^
-  symbol:   method getMethods()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:98: error: cannot find symbol
-                    return new ImmutableClassDef(type, c.getAccessFlags(), c.getSuperclass(),
-                               ^
-  symbol:   class ImmutableClassDef
-  location: class DexFastPatch
-tools/DexFastPatch.java:99: error: cannot find symbol
-                            c.getInterfaces(), c.getSourceFile(), c.getAnnotations(), c.getFields(), ms);
-                                                                                       ^
-  symbol:   method getFields()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:105: error: cannot find symbol
-            for (Method m : c.getMethods()) {
-                             ^
-  symbol:   method getMethods()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:107: error: cannot find symbol
-                    Method nm = new ImmutableMethod(m.getDefiningClass(), m.getName(), m.getParameters(),
-                                    ^
-  symbol:   class ImmutableMethod
-  location: class DexFastPatch
-tools/DexFastPatch.java:109: error: cannot find symbol
-                            patchHolder(m), m.getParameterAnnotations());
-                                             ^
-  symbol:   method getParameterAnnotations()
-  location: variable m of type Method
-tools/DexFastPatch.java:111: error: cannot find symbol
-                    for (Method x : c.getMethods()) ms.add(x.equals(m) ? nm : x);
-                                     ^
-  symbol:   method getMethods()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:112: error: cannot find symbol
-                    return new ImmutableClassDef(type, c.getAccessFlags(), c.getSuperclass(),
-                               ^
-  symbol:   class ImmutableClassDef
-  location: class DexFastPatch
-tools/DexFastPatch.java:113: error: cannot find symbol
-                            c.getInterfaces(), c.getSourceFile(), c.getAnnotations(), c.getFields(), ms);
-                                                                                       ^
-  symbol:   method getFields()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:121: error: cannot find symbol
-            for (Field f : c.getFields()) {
-                            ^
-  symbol:   method getFields()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:122: error: bad operand types for binary operator '&'
-                if (f.getName().equals("C") && (f.getAccessFlags() & AccessFlags.FINAL) != 0) {
-                                                                   ^
-  first type:  int
-  second type: AccessFlags
-tools/DexFastPatch.java:123: error: cannot find symbol
-                    fs.add(new ImmutableField(f.getDefiningClass(), f.getName(), f.getType(),
-                               ^
-  symbol:   class ImmutableField
-  location: class DexFastPatch
-tools/DexFastPatch.java:124: error: bad operand type AccessFlags for unary operator '~'
-                            f.getAccessFlags() & ~AccessFlags.FINAL, f.getInitialValue(), f.getAnnotations()));
-                                                 ^
-tools/DexFastPatch.java:131: error: cannot find symbol
-            return new ImmutableClassDef(type, c.getAccessFlags(), c.getSuperclass(),
-                       ^
-  symbol:   class ImmutableClassDef
-  location: class DexFastPatch
-tools/DexFastPatch.java:132: error: cannot find symbol
-                    c.getInterfaces(), c.getSourceFile(), c.getAnnotations(), fs, c.getMethods());
-                                                                                   ^
-  symbol:   method getMethods()
-  location: variable c of type ClassDef
-tools/DexFastPatch.java:139: error: cannot find symbol
-        DexFile dex = DexFileFactory.loadDexFile(new File(args[0]), 31);
-        ^
-  symbol:   class DexFile
-  location: class DexFastPatch
-tools/DexFastPatch.java:139: error: cannot find symbol
-        DexFile dex = DexFileFactory.loadDexFile(new File(args[0]), 31);
-                      ^
-  symbol:   variable DexFileFactory
-  location: class DexFastPatch
-tools/DexFastPatch.java:148: error: cannot find symbol
-        DexPool pool = new DexPool(dex.getOpcodes());
-        ^
-  symbol:   class DexPool
-  location: class DexFastPatch
-tools/DexFastPatch.java:148: error: cannot find symbol
-        DexPool pool = new DexPool(dex.getOpcodes());
-                           ^
-  symbol:   class DexPool
-  location: class DexFastPatch
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-42 errors
+-rw-r--r-- 1 runner runner 12460 Jan  1 17:09 /tmp/classes8.dex
+      882  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderDebugItem.class
+     1361  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderExceptionHandler$1.class
+      890  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderExceptionHandler$2.class
+      523  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderExceptionHandler.class
+     1463  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderInstruction.class
+     1949  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderOffsetInstruction.class
+      571  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderSwitchPayload.class
+     2280  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/BuilderTryBlock.class
+      413  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/ItemWithLocation.class
+      749  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/Label.class
+      582  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/LocatedDebugItems.class
+      971  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/LocatedItems$1$1.class
+     1685  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/LocatedItems$1.class
+     1225  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/LocatedItems.class
+      556  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/LocatedLabels.class
+     2480  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/MethodImplementationBuilder.class
+      942  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/MethodLocation.class
+      905  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/MutableMethodImplementation$1.class
+     1210  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/MutableMethodImplementation$2.class
+      487  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/MutableMethodImplementation$SwitchPayloadReferenceLabel.class
+    27291  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/MutableMethodImplementation.class
+      514  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/SwitchLabelElement.class
+      741  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderEndLocal.class
+      439  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderEpilogueBegin.class
+      608  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderLineNumber.class
+      437  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderPrologueEnd.class
+      750  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderRestartLocal.class
+     1051  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderSetSourceFile.class
+     1841  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/debug/BuilderStartLocal.class
+     1369  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderArrayPayload.class
+      777  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction10t.class
+      723  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction10x.class
+     1561  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction11n.class
+      973  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction11x.class
+     1076  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction12x.class
+     2569  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction20bc.class
+      777  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction20t.class
+     1452  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction21c.class
+     1626  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction21ih.class
+     1569  1970-01-01 00:00   com/android/tools/smali/dexlib2/builder/instruction/BuilderInstruction21lh.class
+grep: write error: Broken pipe
