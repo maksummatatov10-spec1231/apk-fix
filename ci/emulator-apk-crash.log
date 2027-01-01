@@ -1,150 +1,150 @@
-01-01 16:41:17.423   322   322 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
-01-01 16:41:17.426   322   322 I AndroidRuntime: Using default boot image
-01-01 16:41:17.426   322   322 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:41:17.429   322   322 I zygote64: option[0]=-Xzygote
-01-01 16:41:17.429   322   322 I zygote64: option[1]=exit
-01-01 16:41:17.429   322   322 I zygote64: option[2]=vfprintf
-01-01 16:41:17.429   322   322 I zygote64: option[3]=sensitiveThread
-01-01 16:41:17.429   322   322 I zygote64: option[4]=-verbose:gc
-01-01 16:41:17.429   322   322 I zygote64: option[5]=-XX:PerfettoHprof=true
-01-01 16:41:17.429   322   322 I zygote64: option[6]=-XX:PerfettoJavaHeapStackProf=true
-01-01 16:41:17.429   322   322 I zygote64: option[7]=-Xprimaryzygote
-01-01 16:41:17.429   322   322 I zygote64: option[8]=-Xms8m
-01-01 16:41:17.429   322   322 I zygote64: option[9]=-Xmx512m
-01-01 16:41:17.429   322   322 I zygote64: option[10]=-XX:HeapGrowthLimit=192m
-01-01 16:41:17.429   322   322 I zygote64: option[11]=-XX:HeapMinFree=512k
-01-01 16:41:17.429   322   322 I zygote64: option[12]=-XX:HeapMaxFree=8m
-01-01 16:41:17.429   322   322 I zygote64: option[13]=-XX:HeapTargetUtilization=0.75
-01-01 16:41:17.429   322   322 I zygote64: option[14]=-Xusejit:true
-01-01 16:41:17.429   322   322 I zygote64: option[15]=-Xjitsaveprofilinginfo
-01-01 16:41:17.429   322   322 I zygote64: option[16]=-XMadviseWillNeedVdexFileSize:104857600
-01-01 16:41:17.429   322   322 I zygote64: option[17]=-XMadviseWillNeedOdexFileSize:104857600
-01-01 16:41:17.429   322   322 I zygote64: option[18]=-XMadviseWillNeedArtFileSize:4294967295
-01-01 16:41:17.429   322   322 I zygote64: option[19]=-XjdwpOptions:suspend=n,server=y
-01-01 16:41:17.429   322   322 I zygote64: option[20]=-XjdwpProvider:default
-01-01 16:41:17.429   322   322 I zygote64: option[21]=-Xopaque-jni-ids:swapable
-01-01 16:41:17.429   322   322 I zygote64: option[22]=-Xlockprofthreshold:500
-01-01 16:41:17.429   322   322 I zygote64: option[23]=-Xcompiler-option
-01-01 16:41:17.429   322   322 I zygote64: option[24]=--instruction-set-variant=x86_64
+01-01 16:50:26.018   326   326 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 16:50:26.200     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+01-01 16:50:26.203     0     0 I init    : starting service 'neuralnetworks_hal_service_sample_float_fast'...
+01-01 16:50:26.020   172   172 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 16:50:26.020   345   345 I Gralloc4: mapper 4.x is not supported
+01-01 16:50:26.020   345   345 D HostConnection: createUnique: call
+01-01 16:50:26.020   326   326 I AndroidRuntime: Using default boot image
+01-01 16:50:26.020   326   326 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:50:26.020   345   345 D HostConnection: HostConnection::get() New Host Connection established 0x789615356550, tid 345
+01-01 16:50:26.021   345   345 D goldfish-address-space: allocate: Ask for block of size 0x100
+01-01 16:50:26.021   345   345 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3ffffe000 size 0x2000
+01-01 16:50:26.024   172   172 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+01-01 16:50:26.024   345   345 W Gralloc4: allocator 4.x is not supported
+01-01 16:50:26.025   326   326 I zygote64: option[0]=-Xzygote
+01-01 16:50:26.025   326   326 I zygote64: option[1]=exit
+01-01 16:50:26.025   326   326 I zygote64: option[2]=vfprintf
+01-01 16:50:26.025   326   326 I zygote64: option[3]=sensitiveThread
+01-01 16:50:26.025   326   326 I zygote64: option[4]=-verbose:gc
+01-01 16:50:26.025   326   326 I zygote64: option[5]=-XX:PerfettoHprof=true
+01-01 16:50:26.025   326   326 I zygote64: option[6]=-XX:PerfettoJavaHeapStackProf=true
+01-01 16:50:26.025   326   326 I zygote64: option[7]=-Xprimaryzygote
+01-01 16:50:26.025   326   326 I zygote64: option[8]=-Xms8m
+01-01 16:50:26.025   326   326 I zygote64: option[9]=-Xmx512m
+01-01 16:50:26.025   326   326 I zygote64: option[10]=-XX:HeapGrowthLimit=192m
+01-01 16:50:26.025   326   326 I zygote64: option[11]=-XX:HeapMinFree=512k
+01-01 16:50:26.025   326   326 I zygote64: option[12]=-XX:HeapMaxFree=8m
+01-01 16:50:26.025   326   326 I zygote64: option[13]=-XX:HeapTargetUtilization=0.75
+01-01 16:50:26.025   326   326 I zygote64: option[14]=-Xusejit:true
+01-01 16:50:26.025   326   326 I zygote64: option[15]=-Xjitsaveprofilinginfo
+01-01 16:50:26.025   326   326 I zygote64: option[16]=-XMadviseWillNeedVdexFileSize:104857600
+01-01 16:50:26.025   326   326 I zygote64: option[17]=-XMadviseWillNeedOdexFileSize:104857600
+01-01 16:50:26.025   326   326 I zygote64: option[18]=-XMadviseWillNeedArtFileSize:4294967295
+01-01 16:50:26.025   326   326 I zygote64: option[19]=-XjdwpOptions:suspend=n,server=y
 --
-01-01 16:41:30.752   854   854 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-01-01 16:41:30.947     0     0 I init    : Control message: Processed ctl.interface_start for 'android.hardware.gnss@2.0::IGnss/default' from pid: 174 (/system/bin/hwservicemanager)
-01-01 16:41:30.957     0     0 I init    : Control message: Processed ctl.interface_start for 'android.hardware.gnss@2.0::IGnss/default' from pid: 174 (/system/bin/hwservicemanager)
-01-01 16:41:30.766   520   896 I CCodec  : setting up 'default' as default (vendor) store
-01-01 16:41:30.767   483   881 V C2Store : in init
-01-01 16:41:30.767   483   881 V C2Store : loading dll
-01-01 16:41:30.767   909   909 I HidlLazyUtils: Registering HAL: android.hardware.gnss@2.0::IGnss with name: default
-01-01 16:41:30.767   909   909 I HidlServiceManagement: Registered android.hardware.gnss@2.0::IGnss/default
-01-01 16:41:30.767   909   909 I HidlServiceManagement: Removing namespace from process name android.hardware.gnss@2.0-service.ranchu to gnss@2.0-service.ranchu.
-01-01 16:41:30.768   174   174 I hwservicemanager: Notifying android.hardware.gnss@2.0::IGnss/default they have clients: 1
-01-01 16:41:30.768   909   909 I HidlLazyUtils: Process has 1 (of 1 available) client(s) in use after notification android.hardware.gnss@2.0::IGnss/default has clients: 1
-01-01 16:41:30.768   520   896 I CCodec  : Created component [c2.android.vorbis.decoder]
-01-01 16:41:30.769   520   896 D CCodecConfig: read media type: audio/vorbis
-01-01 16:41:30.769   174   174 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-01-01 16:41:30.771   750   884 D BluetoothDatabase: compactLastConnectionTime: Compacting metadata after load
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-01-01 16:41:30.776   520   896 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-01-01 16:41:30.776   520   896 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
-01-01 16:41:30.776   520   896 D CCodecConfig: c2 config diff is Dict {
-01-01 16:41:30.776   520   896 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-01-01 16:41:30.776   520   896 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+01-01 16:50:38.973   844   844 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 16:50:38.982   322   363 I netd    : trafficSwapActiveStatsMap() <22.86ms>
+01-01 16:50:38.983   322   363 I netd    : tetherGetStats() -> {[]} <0.43ms>
+01-01 16:50:38.984   520   562 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:38.985   520   686 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:38.985   520   686 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:38.985   520   686 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:38.985   520   686 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:38.987   520   562 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:38.989   911   911 I WebViewZygoteInit: Starting WebViewZygoteInit
+01-01 16:50:38.989   880   880 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+01-01 16:50:38.990   880   880 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+01-01 16:50:38.992   753   882 I RoleControllerServiceImpl: Adding package as default/fallback role holder, package: com.google.android.apps.wellbeing, role: android.app.role.SYSTEM_WELLBEING
+01-01 16:50:38.994   520   877 I ActivityManager: Process WebViewLoader-x86_64 (pid 844) has died: psvc PER 
+01-01 16:50:38.996   326   326 I Zygote  : Process 844 exited cleanly (0)
+01-01 16:50:38.997   753   882 W Role    : Cannot get ApplicationInfo for default holder: com.google.android.as
+01-01 16:50:38.998   753   882 W Role    : Cannot get ApplicationInfo for default holder: com.google.android.as
+01-01 16:50:39.000   753   882 I RoleControllerServiceImpl: Adding package as default/fallback role holder, package: com.google.android.projection.gearhead, role: android.app.role.SYSTEM_AUTOMOTIVE_PROJECTION
+01-01 16:50:39.006   322   363 I netd    : trafficSwapActiveStatsMap() <18.63ms>
+01-01 16:50:39.006   322   363 I netd    : tetherGetStats() -> {[]} <0.22ms>
+01-01 16:50:39.009   520   562 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:39.010   520   562 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:39.010   520   686 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:39.010   520   686 W BestClock: java.time.DateTimeException: Missing NTP fix
+01-01 16:50:39.015   520   878 D CompatibilityChangeReporter: Compat change id reported: 157233955; UID 10133; state: ENABLED
+01-01 16:50:39.018   322   363 I netd    : trafficSwapActiveStatsMap() <8.04ms>
 --
-01-01 16:41:59.797  3723  3723 D AndroidRuntime: Shutting down VM
+01-01 16:51:15.383  3619  3619 D AndroidRuntime: Shutting down VM
 --------- beginning of crash
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: FATAL EXCEPTION: main
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: Process: com.anthropic.claude, PID: 3723
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: java.lang.VerifyError: Verifier rejected class com.zyb.modmenu.ModMenu: void com.zyb.modmenu.ModMenu.actionClick(int) failed to verify: void com.zyb.modmenu.ModMenu.actionClick(int): [0x2C] 'this' argument 'Reference: android.app.Activity' not instance of 'Unresolved Reference: android.content.Activity'
-01-01 16:41:59.799  3723  3723 E AndroidRuntime:  void com.zyb.modmenu.ModMenu.refresh(): [0xFFFFFFFF] register index out of range (1 >= 1)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime:  void com.zyb.modmenu.ModMenu.toast(java.lang.CharSequence) failed to verify: void com.zyb.modmenu.ModMenu.toast(java.lang.CharSequence): [0x6] Rejecting invocation, expected 2 argument registers, method signature has 3 or more (declaration of 'com.zyb.modmenu.ModMenu' appears in /data/app/~~ahOAbSW9IQD-Dqh6xDoDCQ==/com.anthropic.claude-z3FfpzS9bg4Ag4JFKJVy8w==/base.apk)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at com.zyb.modmenu.ModMenu.start(Unknown Source:0)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at com.anthropic.claude.mainactivity.MainActivity.onCreate(Unknown Source:2)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8051)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8031)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1329)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2210)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7839)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-01-01 16:41:59.799  3723  3723 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
-01-01 16:41:59.812  3723  3756 E Claude  : DI: single<i96.d> declared in Root failed in a Root scope: IllegalAccessError: com.anthropic.claude.core.telemetry.SilentException: DI: single<i96.d> declared in Root failed in a Root scope: IllegalAccessError
-01-01 16:41:59.812  3723  3756 E Claude  : 	at i05.cc.invoke(SourceFile:518)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at d37.dh.invoke(Unknown Source:487)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at e83.j.BK(Unknown Source:51)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at g32.b2.F(Unknown Source:353)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at g32.b2.G(Unknown Source:45)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at i52.b.invoke(SourceFile:617)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at g32.b2.F(Unknown Source:90)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at g32.b2.G(Unknown Source:45)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at d59.r.invokeSuspend(Unknown Source:90)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at q20.b.resumeWith(Unknown Source:10)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at q50.bj.run(Unknown Source:111)
-01-01 16:41:59.812  3723  3756 E Claude  : 	at q58.b.run(Unknown Source:104)
-01-01 16:41:59.850  3723  3758 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10145; state: ENABLED
-01-01 16:41:59.854   958   958 D CarrierConfigLoader: mHandler: EVENT_PACKAGE_CHANGED phoneId: 0
-01-01 16:41:59.864   321   350 I netd    : trafficSwapActiveStatsMap() <28.61ms>
-01-01 16:41:59.874   321   350 I netd    : tetherGetStats() -> {[]} <0.32ms>
-01-01 16:41:59.890   520   918 D ConnectivityService: requestNetwork for uid/pid:10145/3723 activeRequest: null callbackRequest: 84 [NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: com.anthropic.claude] ]] callback flags: 0 priority: 2147483647
-01-01 16:41:59.898   520   703 D ConnectivityService: NetReassign [85 : null → 100]
-01-01 16:41:59.898   520   520 W Looper  : Slow dispatch took 213ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@90de01f m=0
-01-01 16:41:59.898   520   520 W Looper  : Slow delivery took 250ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@c2c0f6c m=0
-01-01 16:41:59.911   520   817 W PackageManager: Cannot suspend the platform package: android
-01-01 16:41:59.911   520   817 W PackageManager: Cannot suspend package "com.google.android.permissioncontroller": required for permissions management
-01-01 16:41:59.911   520   817 W PackageManager: Cannot suspend package "com.android.dialer": is the default dialer
-01-01 16:41:59.911   520   817 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
---
-01-01 16:42:11.748  4915  4935 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-01-01 16:42:11.749   322   322 I Zygote  : Process 3009 exited due to signal 9 (Killed)
-01-01 16:42:11.750  4859  4899 D EGL_emulation: eglMakeCurrent: 0x740570eab890: ver 3 0 (tinfo 0x74078bdbc080) (first time)
-01-01 16:42:11.752  2845  2877 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798821725560
-01-01 16:42:11.756  4678  4694 D BackupCallingPrefCtrl: Not supported by framework. subId = 1
-01-01 16:42:11.757   520   689 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4915) has died: cch+5 CEM 
-01-01 16:42:11.757   322   322 I Zygote  : Process 4915 exited cleanly (0)
-01-01 16:42:11.760   321   350 I netd    : trafficSwapActiveStatsMap() <18.40ms>
-01-01 16:42:11.766   321   350 I netd    : tetherGetStats() -> {[]} <0.42ms>
-01-01 16:42:11.773  1363  1363 I AppBase : AppBase.onTrimMemory():782 onTrimMemory(): 5
-01-01 16:42:11.774  1363  1363 I GoogleInputMethodService: GoogleInputMethodService.onTrimMemory():4623 onTrimMemory(): 5
-01-01 16:42:11.778   321   350 I netd    : bandwidthSetGlobalAlert(2097152) <0.06ms>
-01-01 16:42:11.780   520   689 W ServiceManager: Permission failure: android.permission.HIGH_SAMPLING_RATE_SENSORS from uid=10113 pid=4859
-01-01 16:42:11.782   520   689 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
-01-01 16:42:11.783   520   572 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
-01-01 16:42:11.785   321   350 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.44ms>
-01-01 16:42:11.786   520   572 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10120; state: DISABLED
-01-01 16:42:11.786   321   350 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.29ms>
-01-01 16:42:11.788   520   574 I libprocessgroup: Successfully killed process cgroup uid 10113 pid 4915 in 0ms
-01-01 16:42:11.804  2845  2876 D asog    : Starting download: https://c.tenor.com/lngU4P3JhMMAAAAk/tenor.gif
-01-01 16:42:11.804  2845  2876 V asog    : Is http uri, downloading (uri: https://c.tenor.com/lngU4P3JhMMAAAAk/tenor.gif)
-01-01 16:42:11.817  4678  4694 D BackupCallingPrefCtrl: Not supported by framework. subId = 1
-01-01 16:42:11.821  1726  1726 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task UPDATE_GSERVICES_CONFIG.
-01-01 16:42:11.823  1726  2187 I A       : Updating Gservices keys
-01-01 16:42:11.831  1145  3820 I GmsModuleFndr: Beginning GMS chimera module scan
-01-01 16:42:11.836  1052  3704 I Herrevad: [269] aofk.a: updateListenState
---
-01-01 16:42:25.399  5692  5709 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-01-01 16:42:25.409   520  1232 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5692) has died: cch+5 CEM 
-01-01 16:42:25.410   322   322 I Zygote  : Process 5692 exited cleanly (0)
-01-01 16:42:25.602     0     0 I binder  : undelivered transaction 364339, process died.
-01-01 16:42:25.412   321  5716 D resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10102 0}
-01-01 16:42:25.412   321  5716 D resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
-01-01 16:42:25.412   321  5716 D resolv  : android_getaddrinfofornetcontext: explore_numeric: ai_family=10 ai_socktype=1 ai_protocol=6
-01-01 16:42:25.412   321  5716 D resolv  : explore_numeric_scope
-01-01 16:42:25.412   321  5716 D resolv  : android_getaddrinfofornetcontext: explore_numeric: ai_family=2 ai_socktype=1 ai_protocol=6
-01-01 16:42:25.412   321  5716 D resolv  : explore_numeric_scope
-01-01 16:42:25.412   321  5716 I ResolverController: No valid NAT64 prefix (100, <unspecified>/0)
-01-01 16:42:25.417  5042  5042 I A       : Trimming objects from memory, since app is in the background.
-01-01 16:42:25.421  1363  1363 I AppBase : AppBase.onTrimMemory():782 onTrimMemory(): 5
-01-01 16:42:25.422  1363  1363 I GoogleInputMethodService: GoogleInputMethodService.onTrimMemory():4623 onTrimMemory(): 5
-01-01 16:42:25.425   520   574 I libprocessgroup: Successfully killed process cgroup uid 10113 pid 5692 in 0ms
-01-01 16:42:25.430  2845  2869 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: Process: com.anthropic.claude, PID: 3619
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: java.lang.IllegalAccessError: Final field 'i96.f.C' cannot be written to by method 'void i96.g.<init>(i95.p, i68.bm, f24.wf)' (declaration of 'i96.g' appears in /data/app/~~Sb88zabxt7sfFeoRiSVuJw==/com.anthropic.claude-_Fhhi_f5fslrrwYlvCjs4Q==/base.apk!classes2.dex)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i96.g.<init>(Unknown Source:172)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i95.s.invoke(Unknown Source:1439)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g32.b2.F(Unknown Source:90)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g32.b2.G(Unknown Source:45)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g33.b.C(Unknown Source:22)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at com.anthropic.claude.app.main.q.C(Unknown Source:174)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i24.d7.invoke(SourceFile:175)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e05.ww.invoke(Unknown Source:305)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.B(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(SourceFile:64)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g61.b8.D(SourceFile:314)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g61.b8.G(SourceFile:88)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i24.d7.invoke(SourceFile:239)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e39.bw.invoke(Unknown Source:1192)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at d36.bp.invoke(SourceFile:870)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at d36.gn.D(SourceFile:177)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at f12.bc_.invoke(SourceFile:431)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e39.gr.X(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e39.bw.invoke(Unknown Source:976)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e64.ck.invoke(Unknown Source:916)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at d36.bp.invoke(SourceFile:159)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at j63.f21.G(Unknown Source:686)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e64.ck.invoke(Unknown Source:70)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at l17.m.invoke(Unknown Source:225)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at l28.nx.B(SourceFile:146)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at l17.m.invoke(Unknown Source:266)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at d1.fq.R(Unknown Source:7)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at m4.cj.B(Unknown Source:61)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e87.kx.invoke(Unknown Source:88)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at m4.cn.B(SourceFile:194)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at l18.w.invoke(SourceFile:48)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at g7.c.B1(Unknown Source:4)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.k.D(Unknown Source:16)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at m4.cl.B(Unknown Source:405)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at e39.bw.invoke(Unknown Source:116)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.C(Unknown Source:43)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.d.invoke(Unknown Source:8)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at i9.k.F(Unknown Source:14)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.bg.W(Unknown Source:87)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.w.R(Unknown Source:45)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.d6.B(Unknown Source:77)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at h9.w.B6(Unknown Source:41)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at l62.kz.invoke(SourceFile:1322)
+01-01 16:51:15.383  3619  3619 E AndroidRuntime: 	at m4.ff.C(Unknown Source:33)
