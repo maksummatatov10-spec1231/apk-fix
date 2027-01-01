@@ -1,0 +1,85 @@
+DECOMPILE_RC=0
+I: Using Apktool 3.1.0 on target2.apk with 4 threads
+I: Baksmaling classes.dex...
+I: Baksmaling classes2.dex...
+I: Baksmaling classes3.dex...
+I: Copying raw resources.arsc...
+I: Copying raw AndroidManifest.xml...
+I: Baksmaling classes4.dex...
+I: Baksmaling classes5.dex...
+I: Baksmaling classes6.dex...
+I: Baksmaling classes7.dex...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+/tmp/t2/smali_classes2/i96/g.smali:125:    const-string v1, "getInternalSettingsBubbleEnabled()Z"
+/tmp/t2/smali_classes2/i96/g.smali:427:    const-string v0, "internal_settings_bubble_enabled"
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:1:.class public final Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:16:    name = "UsageSimulationScreen"
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:21:.field public static final INSTANCE:Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:23:.field public static final a:Ljava/lang/String; = "com.anthropic.claude.settings.internal.InternalSettingsAppScreen.UsageSimulationScreen\no"
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:30:    new-instance v0, Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:32:    const-string v1, "UsageSimulationScreen"
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen.smali:38:    sput-object v0, Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;->INSTANCE:Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen.smali:23:        Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;
+/tmp/t2/smali_classes6/com/anthropic/claude/settings/internal/InternalSettingsAppScreen.smali:47:.field public static final M:Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen; = null
+/tmp/t2/smali_classes6/j12/bx.smali:66:    sget-object v0, Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;->INSTANCE:Lcom/anthropic/claude/settings/internal/InternalSettingsAppScreen$UsageSimulationScreen;
+/tmp/t2/smali_classes6/j69/f.smali:1470:    const-string v11, "Experience: Bypass rate-limit/cooldown rules"
+76389
+=== MainActivity ===
+107:.method public constructor <init>()V
+455:.method public static final BJ(Lcom/anthropic/claude/mainactivity/MainActivity;Ljava/lang/String;Ljava/lang/Boolean;)V
+492:.method public static BM()Ljava/lang/String;
+535:.method public static BQ(Lk96/m;)Ljava/util/List;
+609:.method public final B0()Lg90/m;
+623:.method public B1()Ld55/cb;
+631:.method public final B2()Lg61/m;
+645:.method public final B3()Li95/p;
+659:.method public final B4()Li24/dt;
+673:.method public final B5()Lg69/m;
+687:.method public final B6()I
+703:.method public final B7(Landroid/content/Intent;Lq29/b;)V
+1294:.method public B8()Z
+1392:.method public final B9(I)Z
+1496:.method public final BB(Ljava/lang/NullPointerException;)Z
+1670:.method public final BC(Landroid/content/Intent;Z)V
+1847:.method public final BD(Lk96/m;)Z
+1906:.method public final BF()V
+1981:.method public final BG()V
+2422:.method public final BH()Ljava/lang/String;
+2828:.method public final BK(Ljava/lang/String;Z)V
+2864:.method public final BL(Lk96/m;Ljava/lang/String;Ljava/lang/String;)V
+3054:.method public final BN(Landroid/content/Intent;ILandroid/os/Bundle;)V
+3079:.method public final BP()V
+3146:.method public final J()V
+3152:.method public final N(Z)V
+3181:.method public final S()V
+3211:.method public final W(Lh9/n;I)V
+3404:.method public final X()Z
+3437:.method public final Z()Lc65/x;
+3451:.method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+3551:.method public final onApplyThemeResource(Landroid/content/res/Resources$Theme;IZ)V
+3581:.method public final onAttachedToWindow()V
+3596:.method public final onConfigurationChanged(Landroid/content/res/Configuration;)V
+3662:.method public final onCreate(Landroid/os/Bundle;)V
+3862:    invoke-super {v1, v4}, Lcom/anthropic/claude/ui/composeactivity/b;->onCreate(Landroid/os/Bundle;)V
+4243:    invoke-super {v1, v15}, Lcom/anthropic/claude/ui/composeactivity/b;->onCreate(Landroid/os/Bundle;)V
+4371:    invoke-super {v1, v15}, Lcom/anthropic/claude/ui/composeactivity/b;->onCreate(Landroid/os/Bundle;)V
+4497:    invoke-super/range {p0 .. p1}, Lcom/anthropic/claude/ui/composeactivity/b;->onCreate(Landroid/os/Bundle;)V
+6899:    const-string v0, "MainActivity: began to load the session in onCreate"
+REBUILD_RC=0
+I: Using Apktool 3.1.0 on t2 with 4 threads
+I: Smaling smali folder into classes.dex...
+I: Smaling smali_classes2 folder into classes2.dex...
+I: Smaling smali_classes3 folder into classes3.dex...
+I: Copying raw AndroidManifest.xml...
+I: Copying raw resources.arsc...
+I: Smaling smali_classes4 folder into classes4.dex...
+I: Smaling smali_classes5 folder into classes5.dex...
+I: Smaling smali_classes6 folder into classes6.dex...
+I: Smaling smali_classes7 folder into classes7.dex...
+I: Building apk file...
+I: Importing assets...
+I: Importing unknown files...
+I: Built apk into: /tmp/t2_rebuilt.apk
+-rw-r--r-- 1 runner runner 76205367 Jan  1 16:10 /tmp/t2_rebuilt.apk
