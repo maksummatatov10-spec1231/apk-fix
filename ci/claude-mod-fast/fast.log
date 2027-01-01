@@ -1,0 +1,16 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 14.82M 100 14.82M   0      0 62.47M      0                              0100 14.82M 100 14.82M   0      0 62.45M      0                              0100 14.82M 100 14.82M   0      0 62.43M      0                              0
+APK ready 74428765
+menu-only kit ready: 9 classes
+Exception in thread "main" brut.androlib.exceptions.AndrolibException: brut.yaml.YamlSyntaxException: YAML syntax error on line 1: Missing key.
+	at brut.androlib.ApkBuilder.build(SourceFile:104)
+	at brut.apktool.Main.main(SourceFile:615)
+Caused by: brut.yaml.YamlSyntaxException: YAML syntax error on line 1: Missing key.
+	at brut.yaml.YamlPullParser.nextLine(SourceFile:198)
+	at brut.yaml.YamlPullParser.readObject(SourceFile:276)
+	at brut.androlib.meta.ApkInfo.load(SourceFile:63)
+	at brut.androlib.ApkBuilder.build(SourceFile:76)
+	... 1 more
