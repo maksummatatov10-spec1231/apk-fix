@@ -26,15 +26,8 @@ def main():
         add[name] = open(path, 'rb').read()
     manifest = open(a.manifest, 'rb').read()
 
-    # equal-length telemetry endpoint neutralization in all dexes
-    subs = [
-        (b'browser-intake-us5-datadoghq.com', b'0' * len('browser-intake-us5-datadoghq.com')),
-        (b'o0.ingest.sentry.io', b'0' * len('o0.ingest.sentry.io')),
-        (b'docs.sentry.io', b'0' * len('docs.sentry.io')),
-    ]
+    # Dex bytes are copied untouched: editing literals at byte level breaks the dex checksum/SHA-1.
     def neutralize(data):
-        for x, y in subs:
-            data = data.replace(x, y)
         return data
 
     zin = zipfile.ZipFile(a.base, 'r')
