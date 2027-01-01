@@ -395,6 +395,12 @@ def main():
     htext = force_flag_in_constructor(htext, 'N')
     htext = force_flag_in_constructor(htext, 'Q')
     holder.write_text(htext)
+    # Li96/f;->C is declared final; drop final so the holder can override its default
+    prop = find_smali('i96/f.smali')
+    ptext = prop.read_text()
+    ptext = must_replace(ptext, '.field public final C:Ljava/lang/Object;',
+                         '.field public C:Ljava/lang/Object;', 'i96/f C field')
+    prop.write_text(ptext)
     print('forced internalSettingsBubbleEnabled + forceOkHttp')
 
     # 4) hook MainActivity.onCreate
