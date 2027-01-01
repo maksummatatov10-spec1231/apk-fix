@@ -1,0 +1,77 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: target2.apk
+compressionType: false
+doNotCompress:
+- classes.dex
+- resources.arsc
+- META-INF/version-control-info.textproto
+- META-INF/services/c47.g
+- META-INF/services/c47.h
+- META-INF/services/io.grpc.LoadBalancerProvider
+- META-INF/services/io.grpc.NameResolverProvider
+- META-INF/services/q50.b4
+- META-INF/services/q51.b
+- assets/datadog.buildId
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- png
+- res/drawable-night-xxhdpi-v8/claude_appwidget_preview.webp
+- res/drawable-night-xxhdpi-v8/code_sessions_appwidget_preview.webp
+- res/drawable-night-xxhdpi-v8/code_shortcuts_widget_preview.webp
+- res/drawable-night-xxhdpi-v8/made_widget_sample_large.webp
+- res/drawable-night-xxhdpi-v8/made_widget_sample_small.webp
+- res/drawable-night-xxhdpi-v8/made_widget_sample_tall.webp
+- res/drawable-night-xxhdpi-v8/made_widget_sample_wide.webp
+- res/drawable-night-xxhdpi-v8/usage_appwidget_preview.webp
+- res/drawable-xxhdpi-v4/claude_appwidget_preview.webp
+- res/drawable-xxhdpi-v4/code_sessions_appwidget_preview.webp
+- res/drawable-xxhdpi-v4/code_shortcuts_widget_preview.webp
+- res/drawable-xxhdpi-v4/made_widget_sample_large.webp
+- res/drawable-xxhdpi-v4/made_widget_sample_small.webp
+- res/drawable-xxhdpi-v4/made_widget_sample_tall.webp
+- res/drawable-xxhdpi-v4/made_widget_sample_wide.webp
+- res/drawable-xxhdpi-v4/usage_appwidget_preview.webp
+- ogg
+- res/raw/login_overview_frames.bin
+isFrameworkApk: false
+packageInfo: null
+sdkInfo: null
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  age-signals.properties: '8'
+  app-update.properties: '8'
+  billing-ktx.properties: '8'
+  billing.properties: '8'
+  common.properties: '8'
+  core-common.properties: '8'
+  firebase-encoders-json.properties: '8'
+  firebase-encoders-proto.properties: '8'
+  firebase-encoders.properties: '8'
+  firebase-iid-interop.properties: '8'
+  firebase-measurement-connector.properties: '8'
+  googleid.properties: '8'
+  integrity.properties: '8'
+  language-id-common.properties: '8'
+  places.properties: '8'
+  play-services-auth-api-phone.properties: '8'
+  play-services-auth-base.properties: '8'
+  play-services-auth-blockstore.properties: '8'
+  play-services-auth.properties: '8'
+  play-services-base.properties: '8'
+  play-services-basement.properties: '8'
+  play-services-cloud-messaging.properties: '8'
+  play-services-cronet.properties: '8'
+  play-services-fido.properties: '8'
+  play-services-identity-credentials.properties: '8'
+  play-services-location.properties: '8'
+  play-services-maps.properties: '8'
+  play-services-mlkit-language-id.properties: '8'
+  play-services-stats.properties: '8'
+  play-services-tasks.properties: '8'
+  play-services-wearable.properties: '8'
+  review.properties: '8'
+  stamp-cert-sha256: '8'
+usesFramework: null
+version: 2.4.1
+versionInfo: null

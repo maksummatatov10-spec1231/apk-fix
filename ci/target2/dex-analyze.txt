@@ -1,0 +1,49 @@
+{
+  "dexes": {
+    "classes.dex": {
+      "strings": 44187,
+      "types": 25492,
+      "methods": 65092,
+      "classes": 9112
+    },
+    "classes2.dex": {
+      "strings": 47396,
+      "types": 24052,
+      "methods": 62863,
+      "classes": 8765
+    },
+    "classes3.dex": {
+      "strings": 43616,
+      "types": 21390,
+      "methods": 51479,
+      "classes": 9111
+    },
+    "classes4.dex": {
+      "strings": 46114,
+      "types": 28513,
+      "methods": 61078,
+      "classes": 10793
+    },
+    "classes5.dex": {
+      "strings": 46043,
+      "types": 26438,
+      "methods": 60732,
+      "classes": 12190
+    },
+    "classes6.dex": {
+      "strings": 54176,
+      "types": 28253,
+      "methods": 64883,
+      "classes": 13524
+    },
+    "classes7.dex": {
+      "strings": 45522,
+      "types": 22298,
+      "methods": 62109,
+      "classes": 12894
+    }
+  },
+  "total_classes": 76389,
+  "unique_android_types": 1283,
+  "unique_android_methods": 9054
+}

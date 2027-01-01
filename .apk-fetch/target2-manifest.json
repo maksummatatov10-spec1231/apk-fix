@@ -1,0 +1,22 @@
+{
+  "name": "target2.apk",
+  "size": 74428765,
+  "md5": "c0bd55b052144778508ce4733691033e",
+  "parts": [
+    {
+      "file": "part_00.bin",
+      "size": 31457280,
+      "sha": "d61225f6ad1b1a5421397779f55ccd893018bca8"
+    },
+    {
+      "file": "part_01.bin",
+      "size": 31457280,
+      "sha": "e46f4ec8386ca27ec1c48cf2a47367fb7be6bfd0"
+    },
+    {
+      "file": "part_02.bin",
+      "size": 11514205,
+      "sha": "9f12715c015b9e4925a6b40673ab29cc3d4b4529"
+    }
+  ]
+}
