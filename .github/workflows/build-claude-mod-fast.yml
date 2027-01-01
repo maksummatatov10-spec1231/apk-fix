@@ -28,7 +28,8 @@ jobs:
           curl -fsSL -o /tmp/apktool.jar \
             https://github.com/iBotPeaches/Apktool/releases/download/v3.1.0/apktool_3.1.0.jar
           TOOL=/tmp/apktool.jar
-          unzip -l $TOOL | grep -E 'smali/(baksmali|smali)/Main\.class|dexlib2/writer/io/FileDataStore' || true
+          unzip -l $TOOL | awk '{print $4}' | grep -iE 'baksmali|/smali/|Disassembl|Assembl' | head -60 > /tmp/jar_smali.txt || true
+          cat /tmp/jar_smali.txt
 
           # --- fetch target2 APK from blob parts (same as previous pipeline) ---
           python3 - <<'PY'
@@ -137,7 +138,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p ci/claude-mod-fast
-          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt /tmp/fast.log /tmp/menu_build.log; do
+          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt /tmp/fast.log /tmp/menu_build.log /tmp/jar_smali.txt; do
             [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$(basename "$f")" || true
           done
           for f in /tmp/bak/*.log; do [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$(basename "$f")" || true; done
