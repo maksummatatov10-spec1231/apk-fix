@@ -1,0 +1,150 @@
+name: Fetch & analyze incoming APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-new-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download APK from Google Drive
+        shell: bash
+        env:
+          ID: "1ijhIfVFIG8DJyhZV6r4PTQ3sBzzVZu8f"
+          OUT: "incoming.apk"
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          ok=0
+          for url in \
+            "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" \
+            "https://drive.google.com/uc?export=download&id=${ID}&confirm=t" \
+            "https://drive.google.com/uc?export=download&id=${ID}" \
+            "https://drive.usercontent.google.com/download?id=${ID}&export=download" ; do
+            echo "== trying: ${url}"
+            rm -f "$OUT"
+            curl -fSL --retry 3 --retry-delay 3 --connect-timeout 30 \
+              -A "$UA" -c /tmp/gcookies.txt -b /tmp/gcookies.txt \
+              "$url" -o "$OUT" 2>&1 | tail -n 3 || true
+            if [ -f "$OUT" ]; then
+              sz=$(stat -c%s "$OUT" 2>/dev/null || echo 0)
+              magic=$(head -c 4 "$OUT" | od -A n -t x1 | tr -d ' \n')
+              echo "   size=${sz} magic=${magic}"
+              if [ "$magic" = "504b0304" ] && [ "$sz" -gt 1000000 ]; then
+                ok=1
+                break
+              fi
+            fi
+          done
+          if [ "$ok" = 0 ]; then
+            echo "DOWNLOAD_FAILED"
+            exit 1
+          fi
+          {
+            echo "size=$(stat -c%s "$OUT")"
+            echo "md5=$(md5sum "$OUT" | cut -d' ' -f1)"
+            echo "sha256=$(sha256sum "$OUT" | cut -d' ' -f1)"
+          } | tee ci-hashes.txt
+
+      - name: Inspect archive, manifest and signature
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p ci/incoming-apk
+          cp ci-hashes.txt ci/incoming-apk/hashes.txt
+          unzip -l incoming.apk > ci/incoming-apk/contents.txt
+          unzip -Z1 incoming.apk | grep -E '^assets/|^lib/' | head -200 > ci/incoming-apk/assets-libs.txt || true
+          unzip -Z1 incoming.apk | grep -E '^classes[0-9]*\.dex$' > ci/incoming-apk/dex-list.txt || true
+
+          AAPT="$(find "$ANDROID_HOME" -name aapt2 -o -name aapt 2>/dev/null | head -1)"
+          echo "aapt=${AAPT:-none}" > ci/incoming-apk/tools.txt
+          if [ -n "$AAPT" ]; then
+            "$AAPT" dump badging incoming.apk > ci/incoming-apk/badging.txt 2>&1 || true
+            "$AAPT" dump permissions incoming.apk > ci/incoming-apk/permissions.txt 2>&1 || true
+          fi
+          APKSIGNER="$(find "$ANDROID_HOME" -name apksigner 2>/dev/null | head -1)"
+          echo "apksigner=${APKSIGNER:-none}" >> ci/incoming-apk/tools.txt
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose --print-certs incoming.apk > ci/incoming-apk/signature.txt 2>&1 || true
+            "$APKSIGNER" verify --verbose --min-sdk-version 31 incoming.apk > ci/incoming-apk/signature-min31.txt 2>&1 || true
+            "$APKSIGNER" verify --verbose --min-sdk-version 32 incoming.apk > ci/incoming-apk/signature-min32.txt 2>&1 || true
+          fi
+          ZIPALIGN="$(find "$ANDROID_HOME" -name zipalign 2>/dev/null | head -1)"
+          if [ -n "$ZIPALIGN" ]; then
+            "$ZIPALIGN" -c -v 4 incoming.apk > ci/incoming-apk/zipalign.txt 2>&1 || true
+          fi
+
+          java -jar tools/apktool_2.4.1.jar d -r -f -o /tmp/in_dec incoming.apk > ci/incoming-apk/apktool.log 2>&1 || true
+          if [ -f /tmp/in_dec/AndroidManifest.xml ]; then
+            cp /tmp/in_dec/AndroidManifest.xml ci/incoming-apk/AndroidManifest.xml
+            cp /tmp/in_dec/apktool.yml ci/incoming-apk/apktool.yml
+          fi
+          find /tmp/in_dec -maxdepth 2 -type d 2>/dev/null | sort > ci/incoming-apk/smali-dirs.txt || true
+          find /tmp/in_dec -name '*.smali' 2>/dev/null | wc -l > ci/incoming-apk/smali-count.txt || true
+          head -40 ci/incoming-apk/badging.txt 2>/dev/null || true
+          cat ci/incoming-apk/hashes.txt
+
+      - name: Upload APK parts as git blobs
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf parts && mkdir parts
+          split -b 30m -d --additional-suffix=.bin incoming.apk parts/part_
+          python3 - <<'PY'
+          import base64, json, os, glob, hashlib, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          api = f"https://api.github.com/repos/{repo}"
+
+          def req(method, url, data=None):
+              h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                   "Content-Type": "application/json"}
+              r = urllib.request.Request(url, data=data, headers=h, method=method)
+              with urllib.request.urlopen(r, timeout=600) as resp:
+                  return json.loads(resp.read().decode())
+
+          manifest = {
+              "name": "incoming.apk",
+              "size": os.path.getsize("incoming.apk"),
+              "md5": hashlib.md5(open("incoming.apk", "rb").read()).hexdigest(),
+              "parts": [],
+          }
+          for p in sorted(glob.glob("parts/part_*.bin")):
+              data = open(p, "rb").read()
+              res = req("POST", f"{api}/git/blobs",
+                        json.dumps({"content": base64.b64encode(data).decode(), "encoding": "base64"}).encode())
+              manifest["parts"].append({"file": os.path.basename(p), "size": len(data), "sha": res["sha"]})
+              print("uploaded", p, len(data), res["sha"], flush=True)
+
+          os.makedirs(".apk-fetch", exist_ok=True)
+          with open(".apk-fetch/incoming-manifest.json", "w") as f:
+              json.dump(manifest, f, indent=2)
+          print("manifest parts:", len(manifest["parts"]))
+          PY
+
+      - name: Commit report
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -f ci-hashes.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/incoming-apk .apk-fetch/incoming-manifest.json
+          git commit -m "CI report: incoming APK analysis" || true
+          git push origin HEAD
