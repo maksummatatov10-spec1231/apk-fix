@@ -1,0 +1,110 @@
+name: Build Claude Mod (internal settings + mod menu)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ["ci/claude-mod.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare APK + apktool 3.1
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-21-jdk-headless
+          curl -fSL -o /tmp/apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v3.1.0/apktool_3.1.0.jar
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          api = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/"
+          m = json.load(open(".apk-fetch/target2-manifest.json"))
+          with open("target2.apk", "wb") as out:
+              for p in m["parts"]:
+                  req = urllib.request.Request(api + p["sha"], headers={
+                      "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      out.write(base64.b64decode(json.loads(r.read().decode())["content"]))
+          print("reassembled", os.path.getsize("target2.apk"))
+          PY
+          java -jar /tmp/apktool.jar d -r -f -o /tmp/t2 target2.apk > /tmp/dec.log 2>&1
+          tail -8 /tmp/dec.log
+
+      - name: Apply mod patches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/make_mod_claude.py --smali-dir /tmp/t2
+          java -jar /tmp/apktool.jar b -f -o /tmp/claude-mod-raw.apk /tmp/t2 > /tmp/build.log 2>&1
+          tail -10 /tmp/build.log
+          python3 tools/patch_claude.py --in /tmp/claude-mod-raw.apk --out /tmp/claude-mod-priv.apk \
+            --strip-permission android.permission.health. \
+            --strip-permission android.permission.ACCESS_FINE_LOCATION \
+            --strip-permission android.permission.ACCESS_COARSE_LOCATION \
+            --strip-permission android.permission.READ_CALENDAR \
+            --strip-permission android.permission.WRITE_CALENDAR \
+            --strip-permission android.permission.DETECT_SCREEN_CAPTURE \
+            --strip-permission android.permission.DETECT_SCREEN_RECORDING \
+            --strip-permission android.permission.RECEIVE_BOOT_COMPLETED
+          python3 tools/patch_manifest.py --input /tmp/claude-mod-priv.apk \
+            --output /tmp/claude-mod-manifest.apk \
+            --permission android.permission.SYSTEM_ALERT_WINDOW \
+            --service com.zyb.modmenu.ModMenuService
+
+      - name: Align, sign, verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          ZIPALIGN="$(find "$SDK" -name zipalign 2>/dev/null | head -1)"
+          APKSIGNER="$(find "$SDK" -name apksigner 2>/dev/null | head -1)"
+          AAPT="$(find "$SDK" -name aapt2 -o -name aapt 2>/dev/null | head -1)"
+          "$ZIPALIGN" -p -f 4 /tmp/claude-mod-manifest.apk Claude-Mod.apk
+          "$APKSIGNER" sign --ks ci/keys/modmenu.ks \
+            --ks-pass pass:modmenu123 --key-pass pass:modmenu123 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            Claude-Mod.apk
+          "$APKSIGNER" verify --verbose --print-certs Claude-Mod.apk > ci-claude-mod-signature.txt 2>&1
+          "$AAPT" dump badging Claude-Mod.apk > ci-claude-mod-badging.txt 2>&1
+          head -4 ci-claude-mod-badging.txt
+          md5sum Claude-Mod.apk | tee ci-claude-mod-md5.txt
+          ls -l Claude-Mod.apk
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create v1.0-claude-mod --title "Claude MOD (Internal Settings + Мод-меню)" \
+            --notes "Мод на Claude 1.261230.19: принудительно включены Internal Settings (GrowthBook override editor, endpoint selection, usage/network simulation) и OkHttp, отключена телеметрия Datadog/Sentry, убраны лишние разрешения, установлено русское мод-меню с плавающей кнопкой и скроллом (очистка кэша, настройки приложения, скрыть/показать меню)." \
+            Claude-Mod.apk || gh release upload v1.0-claude-mod Claude-Mod.apk --clobber
+
+      - name: Commit report
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci/claude-mod
+          for f in /tmp/dec.log /tmp/build.log ci-claude-mod-signature.txt ci-claude-mod-badging.txt ci-claude-mod-md5.txt; do
+            [ -f "$f" ] && cp "$f" "ci/claude-mod/$(basename "$f")" || true
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/claude-mod
+          git commit -m "CI report: Claude mod build" || true
+          git push origin HEAD
