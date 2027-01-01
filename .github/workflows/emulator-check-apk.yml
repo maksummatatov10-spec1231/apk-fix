@@ -125,6 +125,9 @@ jobs:
           adb shell dumpsys window windows | grep -iE "Window #|ModMenu" | head -20
           adb shell dumpsys activity activities | grep -iE "ResumedActivity" | head -3
           echo "=== logcat crash check"
+          adb logcat -d > out/logcat.txt
+          grep -iE -A25 "FATAL EXCEPTION|AndroidRuntime|VerifyError|NoSuchFieldError|NoSuchMethodError|ClassNotFoundException" out/logcat.txt | head -150 > out/crash.log || true
+          cat out/crash.log
           adb logcat -d | grep -iE "FATAL|AndroidRuntime|VerifyError" | head -20
           CRASH=$(adb logcat -d | grep -cE "FATAL EXCEPTION|VerifyError|NoSuchFieldError|NoSuchMethodError" || true)
           if [ "${CRASH:-0}" -gt 0 ]; then
@@ -148,6 +151,7 @@ jobs:
             echo "=== emulator.log tail"; tail -20 out/emulator.log 2>/dev/null
           } > out/session.log
           bash tools/report.sh out/session.log ci/emulator-apk-session.log
+          [ -s out/crash.log ] && bash tools/report.sh out/crash.log ci/emulator-apk-crash.log || true
           mkdir -p ci/emulator-apk
           for f in out/boot1.png out/boot2.png out/boot3.png; do
             [ -s "$f" ] && bash tools/report.sh "$f" "ci/emulator-apk/$(basename "$f")"
