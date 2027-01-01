@@ -20,7 +20,8 @@ TELEMETRY = [
 def main():
     root = Path(sys.argv[1])
     main_file = None
-    for cand in root.glob('*/' + MAIN):
+    cand = root / MAIN
+    if cand.exists():
         main_file = cand
     if main_file is None:
         sys.exit(3)
