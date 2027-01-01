@@ -54,11 +54,12 @@ jobs:
             echo "=== target methods ==="
             grep -rnE '^\.method |^\.field public static final V|setEnabled|V:\[Lp77/h;' ci/claude-hooks/ | grep -E 'i59_f|i59_g|j07_bw|g64_w|V:|setEnabled' | head -60
             echo "=== telem candidates ==="
-            find /tmp/t2/smali* -name '*.smali' | xargs grep -l 'browser-intake-us5-datadoghq.com' 2>/dev/null | head -10
+            find /tmp/t2/smali* -name '*.smali' | xargs grep -l 'browser-intake-us5-datadoghq.com' 2>/dev/null | head -10 || true
           } > ci/claude-hooks/summary.txt
           cat ci/claude-hooks/summary.txt
 
       - name: Commit
+        if: always()
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
