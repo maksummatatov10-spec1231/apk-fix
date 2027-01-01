@@ -40,7 +40,7 @@ def strip_hz_methods(text):
         '.method public static setAllStars(I)V':
             '.method public static setAllStars(I)V\n    .locals 0\n\n    return-void\n.end method\n',
         '.method public static refresh()V':
-            '.method public static refresh()V\n    .locals 1\n\n    sget-object v0, Lcom/zyb/modmenu/ModMenu;->coinText:Landroid/widget/TextView;\n\n    if-nez v0, :cond_0\n\n    const-string v1, "Claude MOD | Internal: ON"\n\n    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V\n\n    :cond_0\n    return-void\n.end method\n',
+            '.method public static refresh()V\n    .locals 2\n\n    sget-object v0, Lcom/zyb/modmenu/ModMenu;->coinText:Landroid/widget/TextView;\n\n    if-nez v0, :cond_0\n\n    const-string v1, "Claude MOD | Internal: ON"\n\n    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V\n\n    :cond_0\n    return-void\n.end method\n',
     }
     for sig, body in stubs.items():
         assert sig in text, 'missing stub target ' + sig
@@ -84,7 +84,7 @@ ACTION_CODE = r'''
     :cond_0
     const/4 v1, 0x0
 
-    invoke-static {v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {v0, p0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0
 
@@ -177,7 +177,7 @@ ACTION_CODE = r'''
 
     sget-object v2, Lcom/zyb/modmenu/ModMenu;->lastActivity:Landroid/app/Activity;
 
-    invoke-virtual {v2, v0}, Landroid/content/Activity;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {v2, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
     return-void
 
