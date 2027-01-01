@@ -186,7 +186,7 @@ ACTION_CODE = r'''
 
     if-ne p0, v0, :cond_4
 
-    const-string v0, "\u041d\u0430\u0436\u043c\u0438 \u043e\u0440\u0430\u043d\u0436\u0435\u0432\u044b\u0439 bubble Claude \u2192 Internal Settings"
+    const-string v0, "\u041b\u0438\u043c\u0438\u0442\u044b \u0438 Max \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u044e\u0442\u0441\u044f \u043d\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 (Play Integrity), \u0432 \u0430\u043f\u043a\u0435 \u0438\u0445 \u043d\u0435\u0442"
 
     invoke-static {v0}, Lcom/zyb/modmenu/ModMenu;->toast(Ljava/lang/CharSequence;)V
 
@@ -350,7 +350,7 @@ def main():
                 btns = '\n'.join([
                     button('Очистить кэш', 0x1),
                     button('Настройки приложения', 0x2),
-                    button('Внутренние настройки', 0x3),
+                    button('О лимитах и подписке', 0x3),
                     button('Скрыть меню', 0x4),
                     button('Показать меню', 0x5),
                 ])
@@ -410,7 +410,7 @@ def main():
             btns = '\n'.join([
                 button('Очистить кэш', 0x1),
                 button('Настройки приложения', 0x2),
-                button('Внутренние настройки', 0x3),
+                button('О лимитах и подписке', 0x3),
                 button('Скрыть меню', 0x4),
                 button('Показать меню', 0x5),
             ])

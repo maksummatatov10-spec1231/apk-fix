@@ -53,8 +53,6 @@ jobs:
           javac -cp /tmp/apktool.jar -d /tmp tools/DexFastPatch.java
           unzip -p target2.apk classes.dex > /tmp/in_main.dex
           java -cp /tmp:/tmp/apktool.jar DexFastPatch /tmp/in_main.dex /tmp/out_main.dex main
-          unzip -p target2.apk classes2.dex > /tmp/in_holder.dex
-          java -cp /tmp:/tmp/apktool.jar DexFastPatch /tmp/in_holder.dex /tmp/out_holder.dex holder
           date +%s > /tmp/t3
 
           # 3. Manifest: privacy + overlay permission + service
@@ -74,7 +72,6 @@ jobs:
           # 4. ZIP-level assembly
           python3 tools/build_fast_apk.py --base target2.apk --manifest /tmp/man.apk \
             --replace-dex classes.dex:/tmp/out_main.dex \
-            --replace-dex classes2.dex:/tmp/out_holder.dex \
             --add-dex classes8.dex:/tmp/classes8.dex \
             --out /tmp/fast-unsigned.apk
           date +%s > /tmp/t4
