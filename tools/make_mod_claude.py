@@ -341,7 +341,7 @@ def main():
     args = ap.parse_args()
     if args.menu_only:
         root = Path(args.menu_only)
-        pkg = root / 'com/zyb/modmenu'
+        pkg = root / 'smali' / 'com/zyb/modmenu'
         pkg.mkdir(parents=True, exist_ok=True)
         for src_file in sorted(list(TEMPLATE_DIR.glob('*.smali')) + list(TEMPLATE_DIR.glob('*.smali.tmpl'))):
             name = src_file.name[:-5] if src_file.name.endswith('.tmpl') else src_file.name
