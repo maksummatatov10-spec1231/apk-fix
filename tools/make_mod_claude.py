@@ -336,8 +336,56 @@ def force_flag_in_constructor(text, field):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--smali-dir', required=True, help='apktool decoded root (contains smali*, AndroidManifest.xml)')
+    ap.add_argument('--smali-dir', help='apktool decoded root (contains smali*, AndroidManifest.xml)')
+    ap.add_argument('--menu-only', help='write ONLY com/zyb/modmenu/*.smali into this root (fast path)')
     args = ap.parse_args()
+    if args.menu_only:
+        root = Path(args.menu_only)
+        pkg = root / 'com/zyb/modmenu'
+        pkg.mkdir(parents=True, exist_ok=True)
+        for src_file in sorted(list(TEMPLATE_DIR.glob('*.smali')) + list(TEMPLATE_DIR.glob('*.smali.tmpl'))):
+            name = src_file.name[:-5] if src_file.name.endswith('.tmpl') else src_file.name
+            text = src_file.read_text()
+            if name == 'ModMenu.smali':
+                btns = '\n'.join([
+                    button('Очистить кэш', 0x1),
+                    button('Настройки приложения', 0x2),
+                    button('Внутренние настройки', 0x3),
+                    button('Скрыть меню', 0x4),
+                    button('Показать меню', 0x5),
+                ])
+                togs = '\n'.join([
+                    toggle('Скрыть бабл', 0x1, False),
+                    toggle('Удерживать меню', 0x2, False),
+                ])
+                text = (text.replace('__APP_NAME__', 'Claude')
+                            .replace('__BUTTONS__', btns)
+                            .replace('__TOGGLES__', togs))
+                text = strip_hz_methods(text)
+                text = text.rstrip() + '\n' + ACTION_CODE
+            elif name in ('ModMenu$1.smali', 'ModMenu$3.smali'):
+                continue
+            (pkg / name).write_text(text)
+        (pkg / 'ModMenu$1.smali').write_text(NEW_LISTENER_1)
+        (pkg / 'ModMenu$3.smali').write_text(NEW_LISTENER_3)
+        probs = check_modmenu_fields.verify(str(pkg))
+        if probs:
+            for x in probs: print('FAIL', x)
+            raise SystemExit('menu-only check failed')
+        (root / 'apktool.yml').write_text(
+            '!!brut.androlib.meta.MetaInfo\n'
+            'apkFileName: menu.apk\n'
+            'compressionType: false\n'
+            'doNotCompress: []\n'
+            'isFrameworkApk: false\n'
+            'usesFramework: null\n'
+            'sdkInfo: null\n'
+            'packageInfo: null\n'
+            'version: 3.1.0\n')
+        print('menu-only kit ready:', len(list(pkg.glob('*.smali'))), 'classes')
+        return
+    if not args.smali_dir:
+        raise SystemExit('provide --smali-dir or --menu-only')
     root = Path(args.smali_dir)
     smali_dirs = sorted(d for d in root.glob('smali*') if d.is_dir())
     if not smali_dirs:

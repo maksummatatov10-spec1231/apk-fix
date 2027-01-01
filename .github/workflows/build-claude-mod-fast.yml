@@ -1,0 +1,120 @@
+name: Build Claude MOD FAST (dexlib2 surgical patch)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/a1a8a9e0-apk-fix]
+    paths: ["ci/claude-mod-fast.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fast patch (no full apktool round-trip)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          date +%s > /tmp/t0
+          java -version 2>&1 | head -1
+          curl -fSL -o /tmp/apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v3.1.0/apktool_3.1.0.jar
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GITHUB_TOKEN"]
+          api = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/"
+          m = json.load(open(".apk-fetch/target2-manifest.json"))
+          with open("target2.apk", "wb") as out:
+              for p in m["parts"]:
+                  req = urllib.request.Request(api + p["sha"], headers={
+                      "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      out.write(base64.b64decode(json.loads(r.read().decode())["content"]))
+          print("APK ready", os.path.getsize("target2.apk"))
+          PY
+          date +%s > /tmp/t1
+
+          # 1. Build ONLY the 9 mod-menu classes into classes8.dex
+          python3 tools/make_mod_claude.py --menu-only /tmp/menu
+          java -jar /tmp/apktool.jar b -f -o /tmp/menu.apk /tmp/menu > /tmp/menu.log 2>&1 || { tail -30 /tmp/menu.log; exit 1; }
+          unzip -p /tmp/menu.apk classes.dex > /tmp/classes8.dex
+          ls -l /tmp/classes8.dex
+          date +%s > /tmp/t2
+
+          # 2. Surgical dex patching via dexlib2 (2 dex files only)
+          javac -cp /tmp/apktool.jar -d /tmp tools/DexFastPatch.java
+          unzip -p target2.apk classes.dex > /tmp/in_main.dex
+          java -cp /tmp:/tmp/apktool.jar DexFastPatch /tmp/in_main.dex /tmp/out_main.dex main
+          unzip -p target2.apk classes2.dex > /tmp/in_holder.dex
+          java -cp /tmp:/tmp/apktool.jar DexFastPatch /tmp/in_holder.dex /tmp/out_holder.dex holder
+          date +%s > /tmp/t3
+
+          # 3. Manifest: privacy + overlay permission + service
+          python3 tools/patch_claude.py --in target2.apk --out /tmp/priv.apk \
+            --strip-permission android.permission.health. \
+            --strip-permission android.permission.ACCESS_FINE_LOCATION \
+            --strip-permission android.permission.ACCESS_COARSE_LOCATION \
+            --strip-permission android.permission.READ_CALENDAR \
+            --strip-permission android.permission.WRITE_CALENDAR \
+            --strip-permission android.permission.DETECT_SCREEN_CAPTURE \
+            --strip-permission android.permission.DETECT_SCREEN_RECORDING \
+            --strip-permission android.permission.RECEIVE_BOOT_COMPLETED
+          python3 tools/patch_manifest.py --input /tmp/priv.apk --output /tmp/man.apk \
+            --permission android.permission.SYSTEM_ALERT_WINDOW \
+            --service com.zyb.modmenu.ModMenuService
+
+          # 4. ZIP-level assembly
+          python3 tools/build_fast_apk.py --base target2.apk --manifest /tmp/man.apk \
+            --replace-dex classes.dex:/tmp/out_main.dex \
+            --replace-dex classes2.dex:/tmp/out_holder.dex \
+            --add-dex classes8.dex:/tmp/classes8.dex \
+            --out /tmp/fast-unsigned.apk
+          date +%s > /tmp/t4
+
+          # 5. Align + sign
+          SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          ZIPALIGN="$(find "$SDK" -name zipalign 2>/dev/null | head -1)"
+          APKSIGNER="$(find "$SDK" -name apksigner 2>/dev/null | head -1)"
+          AAPT="$(find "$SDK" -name aapt2 -o -name aapt 2>/dev/null | head -1)"
+          "$ZIPALIGN" -p -f 4 /tmp/fast-unsigned.apk Claude-Mod.apk
+          "$APKSIGNER" sign --ks ci/keys/modmenu.ks \
+            --ks-pass pass:modmenu123 --key-pass pass:modmenu123 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            Claude-Mod.apk
+          "$APKSIGNER" verify --verbose Claude-Mod.apk > fast-signature.txt 2>&1
+          "$AAPT" dump badging Claude-Mod.apk > fast-badging.txt 2>&1
+          md5sum Claude-Mod.apk | tee fast-md5.txt
+          echo "TIMINGS: fetch=$((t1-t0))s menu=$((t2-t1))s dexpatch=$((t3-t2))s zip=$((t4-t3))s total=$(( $(date +%s) - t0 ))s" | tee fast-timings.txt
+
+      - name: Update release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v1.0-claude-mod Claude-Mod.apk --clobber
+
+      - name: Commit report
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci/claude-mod-fast
+          for f in fast-signature.txt fast-badging.txt fast-md5.txt fast-timings.txt menu.log; do
+            [ -f "$f" ] && cp "$f" "ci/claude-mod-fast/$f" || true
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add ci/claude-mod-fast
+          git commit -m "CI report: Claude FAST dexlib2 build" || true
+          git push origin HEAD
