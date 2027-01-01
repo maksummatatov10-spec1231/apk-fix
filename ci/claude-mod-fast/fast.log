@@ -60,10 +60,10 @@ com/android/tools/smali/dexlib2/base/BaseAnnotation.class
 com/android/tools/smali/dexlib2/base/BaseAnnotationElement$1.class
 com/android/tools/smali/dexlib2/base/BaseAnnotationElement.class
 APK ready 74428765
-TIME fetch 6s
+TIME fetch 7s
 menu-only kit ready: 9 classes
--rw-r--r-- 1 runner runner 12460 Jan  1 17:17 /tmp/classes8.dex
-TIME menu 9s
+-rw-r--r-- 1 runner runner 12460 Jan  1 17:19 /tmp/classes8.dex
+TIME menu 10s
 classes.dex
 classes2.dex
 classes3.dex
@@ -71,5 +71,12 @@ classes4.dex
 classes5.dex
 classes6.dex
 classes7.dex
-TIME baksmali 9s
+TIME decode 14s
+/tmp/bak/classes.dex.d: 0 smali
+/tmp/bak/classes2.dex.d: 0 smali
+/tmp/bak/classes3.dex.d: 0 smali
+/tmp/bak/classes4.dex.d: 0 smali
+/tmp/bak/classes5.dex.d: 0 smali
+/tmp/bak/classes6.dex.d: 0 smali
+/tmp/bak/classes7.dex.d: 0 smali
 MainActivity not found in any dex
