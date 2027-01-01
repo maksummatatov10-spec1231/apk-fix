@@ -1,0 +1,2 @@
+aapt=/usr/local/lib/android/sdk/build-tools/37.0.0/aapt
+apksigner=/usr/local/lib/android/sdk/build-tools/37.0.0/apksigner

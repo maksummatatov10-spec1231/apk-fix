@@ -1,0 +1,22 @@
+{
+  "name": "incoming.apk",
+  "size": 64707439,
+  "md5": "81bb79f8bcc13df59ad48ae23d4d3050",
+  "parts": [
+    {
+      "file": "part_00.bin",
+      "size": 31457280,
+      "sha": "d08fb2d99e1621933e0772e2d2416779d489afc1"
+    },
+    {
+      "file": "part_01.bin",
+      "size": 31457280,
+      "sha": "812014298c39dc2aa911bd8a7c17f9bd0567a3a0"
+    },
+    {
+      "file": "part_02.bin",
+      "size": 1792879,
+      "sha": "78abf3340eed59891db6a73928fc054f0adc7d26"
+    }
+  ]
+}
