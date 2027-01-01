@@ -1,0 +1,11 @@
+=== target methods ===
+ci/claude-hooks/i59_f.smali:14:.method static constructor <clinit>()V
+ci/claude-hooks/i59_f.smali:32:.method public final toString()Ljava/lang/String;
+ci/claude-hooks/g64_w.smali:14:.method public constructor <init>(Lg64/q;)V
+ci/claude-hooks/j07_bw.smali:16:.method public constructor <init>(ILjava/lang/String;)V
+ci/claude-hooks/j07_bw.smali:30:.method public final B40()Ljava/lang/Object;
+ci/claude-hooks/i59_g.smali:14:.method public constructor <init>(Ljava/lang/String;)V
+ci/claude-hooks/i59_g.smali:26:.method public final equals(Ljava/lang/Object;)Z
+ci/claude-hooks/i59_g.smali:58:.method public final hashCode()I
+=== telem candidates ===
+/tmp/t2/smali/d37/bh.smali
